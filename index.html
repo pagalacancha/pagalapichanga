@@ -170,6 +170,16 @@ input[type=checkbox]{width:22px;height:22px;margin:0;accent-color:var(--pri);fle
 .notif.nueva .t::before{content:"";display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--red);margin-right:6px;vertical-align:middle}
 .edad{margin-top:6px;padding:12px 14px;border-radius:12px;background:var(--priSoft);color:var(--priInk);font-weight:700}
 .ficha{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+/* v2.1: hoja deslizable, galletas, próximos partidos */
+#modal .grab{width:56px;height:6px;margin:6px auto 16px;cursor:grab;position:relative}
+#modal .grab::after{content:"";position:absolute;inset:-14px -40px}
+#modal .sheet{touch-action:pan-y;transition:transform .2s}
+#modal .sheet.drag{transition:none}
+#modal .sheet.out{transform:translateY(110%)}
+.gal{font-size:12px;color:var(--mute)}
+.galletas{background:var(--field);border-radius:14px;padding:10px 12px;margin-top:12px}
+.galletas .li{padding:8px 0}
+.status.info{background:var(--blueSoft);color:var(--blue)}
 </style>
 </head>
 <body>
@@ -192,14 +202,23 @@ let installEvt = null;
 let loginMode = 'in';
 
 const APP = 'PLP: Paga la Pichanga';
-const VERSION_APP = '2.0';
+const VERSION_APP = '2.1';
+const GALLETAS_MAX = 7;
 const POS_A = { defensa: 'Defensa', medio: 'Medio campo', delantero: 'Delantero' };
 const POS_B = { centro: 'Centro', derecha: 'Derecha', izquierda: 'Izquierda' };
 const PIES = { derecho: 'Derecho', izquierdo: 'Izquierdo' };
 const PAGO = {   // estado del pago de un jugador en un partido
   pagado: { e: '✅', t: 'Pagó', c: 'ok' }, revision: { e: '⏳', t: 'En revisión', c: 'pend' },
-  parcial: { e: '◐', t: 'Pago parcial', c: 'debe' }, debe: { e: '❌', t: 'Debe', c: 'debe' }
+  parcial: { e: '◐', t: 'Pago parcial', c: 'debe' }, debe: { e: '❌', t: 'Debe', c: 'debe' },
+  // Partidos ABIERTOS: no hay deuda todavía, sólo pagos anticipados.
+  anticipado: { e: '💵', t: 'Pago anticipado', c: 'ok' }
 };
+/** Estado de pago que se muestra: en partidos abiertos no existe "debe" ni "parcial"; "pagó" es "pago anticipado". */
+function pagoVisible(i, p) {
+  if (!i.pago) return '';
+  if (p && p.estado === 'abierto') return i.pago === 'pagado' ? 'anticipado' : i.pago === 'revision' ? 'revision' : '';
+  return i.pago;
+}
 let PUSH = 'off';      // notificaciones en este celular: 'no' (no se puede) · 'off' · 'on' · 'denegado' · 'demo'
 const LOGO = `<img class="logo" src="logo.png" alt="PLP · Paga la Pichanga">`;
 
@@ -316,10 +335,52 @@ function act(action, args, after) {
 /* ---------- modal ---------- */
 function modal(html) {
   const m = $('#modal');
-  m.innerHTML = `<div class="bg" onclick="closeModal()"></div><div class="sheet" role="dialog"><div class="grab"></div>${html}</div>`;
+  m.innerHTML = `<div class="bg" onclick="closeModal()"></div><div class="sheet" role="dialog"><div class="grab" onclick="cerrarHoja()" aria-label="Cerrar"></div>${html}</div>`;
   m.className = 'on';
+  arrastrable(m.querySelector('.sheet'));
+  if (salirT) { clearTimeout(salirT); salirT = null; guardiaAtras(); }   // pulsó atrás una vez y luego abrió algo
 }
 function closeModal() { const m = $('#modal'); m.className = ''; m.innerHTML = ''; FILE = null; }
+const modalAbierto = () => $('#modal').classList.contains('on');
+/** Cierra la hoja con animación hacia abajo. */
+function cerrarHoja() {
+  const s = document.querySelector('#modal .sheet');
+  if (!s) return closeModal();
+  s.classList.remove('drag'); s.style.transform = ''; s.classList.add('out');
+  setTimeout(closeModal, 180);
+}
+/** Deslizar la hoja hacia abajo (desde arriba del contenido) la cierra. */
+function arrastrable(s) {
+  let y0 = null, dy = 0;
+  s.addEventListener('touchstart', e => {
+    // Sólo si el contenido está arriba del todo (si no, el dedo hace scroll normal).
+    y0 = s.scrollTop <= 0 && e.touches.length === 1 ? e.touches[0].clientY : null; dy = 0;
+  }, { passive: true });
+  s.addEventListener('touchmove', e => {
+    if (y0 == null) return;
+    dy = e.touches[0].clientY - y0;
+    if (dy <= 0) { s.style.transform = ''; return; }
+    if (e.cancelable) e.preventDefault();
+    s.classList.add('drag'); s.style.transform = `translateY(${dy}px)`;
+  }, { passive: false });
+  s.addEventListener('touchend', () => {
+    if (y0 == null) return;
+    s.classList.remove('drag');
+    if (dy > 90) cerrarHoja(); else s.style.transform = '';
+    y0 = null;
+  });
+}
+/* Botón atrás (Android): cierra la hoja abierta; en la pantalla principal hay que pulsarlo 2 veces para salir.
+ * El historial queda siempre así: [base, app]. Al pulsar atrás se vuelve a "base" y aquí se decide. */
+let salirT = null;
+function guardiaAtras() { history.pushState({ plp: 'app' }, ''); }
+addEventListener('popstate', () => {
+  if (modalAbierto()) { cerrarHoja(); guardiaAtras(); return; }
+  if (salirT) return;   // segunda pulsación: ya estamos en "base", la siguiente sale de la app
+  toast('Pulsa atrás otra vez para salir');
+  // Si no vuelve a pulsar en 2 segundos, se restaura la protección.
+  salirT = setTimeout(() => { salirT = null; guardiaAtras(); }, 2000);
+});
 function ask(title, text, ok, danger) {
   return new Promise(res => {
     A._ask = v => { closeModal(); res(v); };
@@ -390,10 +451,14 @@ const edad = nac => {
   const [y, m, d] = nac.split('-').map(Number), [hy, hm, hd] = S.d.hoy.split('-').map(Number);
   return hy - y - ((hm < m || (hm === m && hd < d)) ? 1 : 0);
 };
-/** Debe más de N partidos (los pagos en revisión cuentan como pagados) y ningún admin lo habilitó. */
-const bloqueadoJ = (j, precio) => j.rol !== 'admin' && !j.permitirDeuda && (j.deuda - j.pendiente) > S.d.config.maxPartidosDeuda * (precio || S.d.config.precio);
-const yoBloqueado = p => bloqueadoJ(Object.assign({}, S.d.me, { deuda: S.d.saldo.deuda, pendiente: S.d.saldo.pendiente }), p && p.precio);
-const markPago = i => i.pago ? `<span class="pg" title="${PAGO[i.pago].t}">${PAGO[i.pago].e}</span>` : '';
+/** Debe más de N partidos y ningún admin lo habilitó. Sólo cuenta la deuda de partidos cerrados (y cargos manuales),
+ *  sin sus galletas; los pagos en revisión cuentan como pagados (deudaBloqueo lo calcula el servidor). */
+const bloqueadoJ = (j, precio) => j.rol !== 'admin' && !j.permitirDeuda && (j.deudaBloqueo || 0) > S.d.config.maxPartidosDeuda * (precio || S.d.config.precio);
+const yoBloqueado = p => bloqueadoJ(Object.assign({}, S.d.me, S.d.saldo), p && p.precio);
+const markPago = (i, p) => { const k = pagoVisible(i, p || partidoById(i.partidoId)); return k ? `<span class="pg" title="${PAGO[k].t}">${PAGO[k].e}</span>` : ''; };
+const nombreIns = i => (i.galleta ? '🍪 ' : '') + i.nombre;
+/** Inscripciones de abiertos todavía no agendables. */
+const cerradoAgenda = p => p.estado === 'abierto' && p.abreEl && S.d.hoy < p.abreEl;
 const sinLeer = () => (S.d.notificaciones || []).filter(n => !n.leida).length;
 /** "34 años · 1,78 m · 80 kg · Medio campo · Centro · Pie derecho" */
 function fichaTxt(j) {
@@ -422,7 +487,7 @@ function render() {
 function viewNav() {
   const pend = isAdmin() ? S.d.movimientos.filter(m => m.estado === 'pendiente').length : 0;
   const t = (id, e, label, badge) => `<button class="${S.tab === id ? 'on' : ''}" onclick="A.tab('${id}')"><span class="e">${e}</span>${label}${badge ? `<span class="badge">${badge}</span>` : ''}</button>`;
-  return `<nav>${t('partidos', '⚽', 'Partidos')}${t('cuenta', '💰', 'Mi cuenta', S.d.saldo.deuda > 0 ? '!' : '')}${isAdmin() ? t('admin', '🛠️', 'Admin', pend) : ''}${t('perfil', '👤', 'Perfil')}</nav>`;
+  return `<nav>${t('partidos', '⚽', 'Partidos')}${t('cuenta', '💰', 'Mi cuenta', deudaCerrada(S.d.saldo) > 0 ? '!' : '')}${isAdmin() ? t('admin', '🛠️', 'Admin', pend) : ''}${t('perfil', '👤', 'Perfil')}</nav>`;
 }
 A.tab = t => { S.tab = t; render(); scrollTo(0, 0); };
 
@@ -495,6 +560,7 @@ function viewPartidos() {
   let h = bannerInstalar() + bannerNotif();
   if (!abiertos.length) h += `<div class="card empty"><div class="e">⚽</div><p><b>No hay partidos programados</b></p>
     ${isAdmin() ? `<button class="btn pri" onclick="A.nuevoPartido()">Crear partido</button>` : '<p class="small">Cuando el administrador cree uno aparecerá aquí.</p>'}</div>`;
+  else h += `<h3 class="sec">Próximos partidos</h3>`;
   h += abiertos.map(cardPartido).join('');
   if (prev.length) {
     h += `<h3 class="sec">Partidos anteriores</h3><div class="card list">` + prev.map(p => {
@@ -502,54 +568,96 @@ function viewPartidos() {
       const cob = insOf(p.id).filter(i => i.pago), pag = cob.filter(i => i.pago === 'pagado').length;
       const yo = mia ? { titular: 'Jugaste', cancelado_tarde: 'Cancelaste tarde', espera: 'En espera', cancelado: 'Cancelaste' }[mia.estado] : '';
       const miPago = mia && mia.pago ? ' ' + PAGO[mia.pago].e : '';
-      return `<div class="li tap" onclick="A.plantilla('${p.id}')"><div class="grow"><div class="t">${fechaCorta(p.fecha)} · ${esc(p.hora)}${p.video ? ' 🎥' : ''}</div>
+      return `<div class="li tap" onclick="A.plantilla('${p.id}')"><div class="grow"><div class="t">${fechaCorta(p.fecha)} · ${esc(p.hora)}${p.videos.length ? ' 🎥' : ''}</div>
         <div class="small mute">${p.estado === 'suspendido' ? '🚫 Suspendido' : `${pag}/${cob.length} pagaron · ${money(p.precio)}`}${yo ? ' · ' + yo + miPago : ''}</div></div><span class="mute">›</span></div>`;
     }).join('') + `</div>`;
   }
   return h;
 }
 
+const RECORDATORIO_ANTICIPADO = 'Recuerda que puedes pagar tu partido de forma anticipada';
+const activa = i => i.estado === 'titular' || i.estado === 'espera';
+/** "🍪 Pedro (Juan)" en las listas: la galleta y quién la invitó. */
+const nombreLista = i => esc(nombreIns(i)) + (i.galleta ? `<span class="gal"> (${esc(i.invitadoPorNombre)})</span>` : '');
+
 function cardPartido(p) {
   const L = insOf(p.id), me = S.d.me.id;
   const tit = L.filter(i => i.estado === 'titular'), esp = L.filter(i => i.estado === 'espera'), tarde = L.filter(i => i.estado === 'cancelado_tarde');
   const mia = L.find(i => i.jugadorId === me && i.estado !== 'cancelado');
   const started = empezo(p), lleno = tit.length >= p.cupo, libres = Math.max(0, p.cupo - tit.length);
-  const w = started ? 'Jugado · pendiente de cierre' : cuando(p.fecha);
+  const agenda = cerradoAgenda(p);
+  const w = started ? 'Jugado · pendiente de cierre' : agenda ? 'Próximamente' : cuando(p.fecha);
   let status = '';
-  if (mia && mia.estado === 'titular') status = `<div class="status ok">✅ Estás anotado · ${money(p.precio)} sumados a tu cuenta</div>`;
+  if (mia && mia.estado === 'titular') status = `<div class="status ok">✅ Estás anotado · ${money(p.precio)} sumados a tu cuenta${mia.pago === 'pagado' ? ' · 💵 pagado por anticipado' : ''}</div>`;
   else if (mia && mia.estado === 'espera') status = `<div class="status warn">⏳ Estás en lista de espera (#${esp.indexOf(mia) + 1}) · se cobra sólo si entras</div>`;
   else if (mia && mia.estado === 'cancelado_tarde') status = `<div class="status bad">⚠️ Cancelaste el mismo día: igual debes pagar ${money(p.precio)}</div>`;
   let accion;
   if (started) accion = `<p class="mute small center">El partido ya comenzó.${isAdmin() ? ' Ciérralo para confirmar quién paga.' : ''}</p>`;
-  else if (mia && (mia.estado === 'titular' || mia.estado === 'espera')) accion = `<button class="btn red full" onclick="A.cancelar('${p.id}')">Cancelar mi cupo</button>`;
-  else if (yoBloqueado(p)) accion = `<div class="status bad">🚫 Debes ${money(S.d.saldo.deuda - S.d.saldo.pendiente)}: más de ${S.d.config.maxPartidosDeuda} partidos.
+  else if (mia && activa(mia)) accion = `<button class="btn red full" onclick="A.cancelar('${p.id}')">Cancelar mi cupo</button>`;
+  else if (agenda) accion = `<div class="status info">🔒 Se puede agendar desde el ${fechaLarga(p.abreEl).toLowerCase()}</div>`;
+  else if (yoBloqueado(p)) accion = `<div class="status bad">🚫 Debes ${money(S.d.saldo.deudaBloqueo)}: más de ${S.d.config.maxPartidosDeuda} partidos.
       Para anotarte, paga e informa tu pago (o pide a un administrador que te habilite).</div>
     <button class="btn pri full big" onclick="A.pagar()">💸 Informar un pago</button>`;
   else accion = `<button class="btn pri full big" onclick="A.anotar('${p.id}')">${lleno ? '⏳ Anotarme en lista de espera' : '⚽ Me anoto'}</button>`;
-  const li = (i, cls) => `<li class="${i.jugadorId === me ? 'me ' : ''}${cls || ''}">${esc(i.nombre)}${i.jugadorId === me ? ' (tú)' : ''}${markPago(i)}</li>`;
+  const li = (i, cls) => `<li class="${i.jugadorId === me || i.invitadoPor === me ? 'me ' : ''}${cls || ''}">${nombreLista(i)}${i.jugadorId === me ? ' (tú)' : ''}${markPago(i, p)}</li>`;
+  // Mis galletas (si el admin las permite en este partido)
+  const mias = L.filter(i => i.invitadoPor === me && activa(i));
+  const galletas = p.galletas && !started && !agenda ? `<div class="galletas">
+      <div class="row"><b class="grow">🍪 Mis galletas ${mias.length ? `(${mias.length}/${GALLETAS_MAX})` : ''}</b>
+        ${mias.length < GALLETAS_MAX ? `<button class="btn sm" onclick="A.invitarGalleta('${p.id}')">➕ Invitar</button>` : ''}</div>
+      ${mias.map(g => `<div class="li"><div class="grow">🍪 ${esc(g.nombre)}${g.estado === 'espera' ? ' <span class="pill pend">espera</span>' : ''}</div>
+        <button class="btn sm" onclick="A.renombrarGalleta('${p.id}','${g.jugadorId}')" aria-label="Cambiar nombre">✏️</button>
+        <button class="btn sm red" onclick="A.cancelarGalleta('${p.id}','${g.jugadorId}')">Cancelar</button></div>`).join('')}
+      ${mias.length ? '' : `<p class="small mute" style="margin:4px 0 0">Invita hasta ${GALLETAS_MAX} amigos que no están en el grupo. Tú pagas su partido (no cuenta para tu límite de deuda).</p>`}
+    </div>` : '';
+  const mioSinPagar = L.some(i => (i.jugadorId === me || i.invitadoPor === me) && i.estado === 'titular' && i.pago !== 'pagado' && i.pago !== 'revision');
   return `<div class="card">
     ${w ? `<div class="pt-when">${w}</div>` : ''}
     ${p.nombrePropio ? `<div class="pt-name">${esc(p.nombrePropio)}</div>` : ''}
     <div class="pt-day">${fechaLarga(p.fecha)}</div>
     <div class="mute">🕗 ${esc(p.hora)}${p.lugar ? ' · 📍 ' + esc(p.lugar) : ''}</div>
     ${p.nota ? `<p class="small">${esc(p.nota)}</p>` : ''}
-    <div class="chips"><span class="chip g">${money(p.precio)} por jugador</span><span class="chip">${tit.length}/${p.cupo} anotados</span>${esp.length ? `<span class="chip">${esp.length} en espera</span>` : ''}</div>
+    <div class="chips"><span class="chip g">${money(p.precio)} por jugador</span><span class="chip">${tit.length}/${p.cupo} anotados</span>${esp.length ? `<span class="chip">${esp.length} en espera</span>` : ''}${p.galletas ? '<span class="chip">🍪 con galletas</span>' : ''}</div>
     <div class="meter"><i style="width:${Math.min(100, tit.length / p.cupo * 100)}%"></i></div>
     <div class="small mute">${lleno ? 'Cupos completos' : 'Quedan ' + libres + ' cupo' + (libres === 1 ? '' : 's')}</div>
     ${status}
     <div style="margin-top:12px">${accion}</div>
+    ${galletas}
+    ${!started && !agenda ? `<div class="status info small">💡 ${RECORDATORIO_ANTICIPADO}${mioSinPagar ? ` <button class="btn sm" style="margin-left:6px" onclick="A.pagar()">Pagar ahora</button>` : ''}</div>` : ''}
     <div class="sub">Titulares</div>
     <ol class="roster">${tit.map(i => li(i)).join('')}${'<li class="free">libre</li>'.repeat(libres)}</ol>
     ${esp.length ? `<div class="sub">Lista de espera</div><ol class="roster">${esp.map(i => li(i)).join('')}</ol>` : ''}
     ${tarde.length ? `<div class="sub">Cancelaron el mismo día (pagan igual)</div><ol class="roster">${tarde.map(i => li(i, 'x')).join('')}</ol>` : ''}
     ${p.datosTransferencia ? `<details style="margin-top:10px"><summary>🏦 Datos para transferir</summary><pre class="datos">${esc(p.datosTransferencia)}</pre>
       <button class="btn sm" onclick="A.copiar(partidoById('${p.id}').datosTransferencia)">📋 Copiar datos</button></details>` : ''}
-    ${tit.length || tarde.length ? `<p class="small mute" style="margin:8px 0 0">✅ pagó · ⏳ en revisión · ◐ parcial · ❌ debe</p>` : ''}
+    ${tit.length || tarde.length ? `<p class="small mute" style="margin:8px 0 0">💵 pago anticipado · ⏳ pago en revisión</p>` : ''}
     <div class="btns"><button class="btn sm" onclick="A.compartir('${p.id}')">📲 Compartir lista</button>
       <button class="btn sm" onclick="A.plantilla('${p.id}')">💰 Pagos</button>
       ${isAdmin() ? `<button class="btn sm" onclick="A.gestionar('${p.id}')">🛠️ Gestionar</button>` : ''}</div>
   </div>`;
 }
+
+/* ---------- galletas (invitados sin cuenta; los paga quien los invita) ---------- */
+A.invitarGalleta = pid => {
+  const p = partidoById(pid);
+  modal(`<h2>🍪 Invitar galleta</h2><p class="mute small">Un amigo que no está en el grupo. <b>Tú pagas su partido</b> (${money(p.precio)}):
+    se suma a tu cuenta, pero no cuenta para tu límite de deuda. Puedes cambiarle el nombre o cancelarlo.</p>
+    <label>Nombre de tu galleta<input id="g_nombre" maxlength="30" autocomplete="off" placeholder="Ej: Pedro (amigo de la U)"></label>
+    <button class="btn pri full big" style="margin-top:16px" onclick="act('invitarGalleta',{partidoId:'${pid}',nombre:val('g_nombre')})">Invitar</button>`);
+};
+A.renombrarGalleta = (pid, gid) => {
+  const g = insOf(pid).find(i => i.jugadorId === gid);
+  modal(`<h2>🍪 Editar galleta</h2><label>Nombre<input id="g_nombre" maxlength="30" autocomplete="off" value="${esc(g.nombre)}"></label>
+    <button class="btn pri full big" style="margin-top:16px" onclick="act('renombrarGalleta',{partidoId:'${pid}',galletaId:'${gid}',nombre:val('g_nombre')})">Guardar</button>`);
+};
+A.cancelarGalleta = async (pid, gid) => {
+  const p = partidoById(pid), g = insOf(pid).find(i => i.jugadorId === gid);
+  const tarde = g.estado === 'titular' && S.d.hoy >= p.fecha;
+  const ok = await ask('¿Cancelar a ' + g.nombre + '?',
+    tarde ? `Hoy es el día del partido: si lo cancelas <b>igual pagas ${money(p.precio)}</b>.`
+      : `Su cupo queda libre${g.estado === 'titular' ? ` y se anula el cobro de ${money(p.precio)}` : ''}.`, 'Sí, cancelar', true);
+  if (ok) act('cancelarGalleta', { partidoId: pid, galletaId: gid });
+};
 
 /* ---------- plantilla de pagos (solo lectura, para todos) ---------- */
 function filasPago(pid) {
@@ -562,49 +670,72 @@ function filasPago(pid) {
 A.plantilla = pid => {
   const p = partidoById(pid);
   if (!p) return;
-  const { cob, nocob, pag, rev, falta } = filasPago(pid), me = S.d.me.id;
-  const estado = p.estado === 'abierto' ? (empezo(p) ? 'Jugado · por cerrar' : 'Abierto') : p.estado === 'cerrado' ? '✅ Cerrado' : '🚫 Suspendido';
+  const { cob, nocob, pag, rev, falta } = filasPago(pid), me = S.d.me.id, abierto = p.estado === 'abierto';
+  const estado = abierto ? (empezo(p) ? 'Jugado · por cerrar' : 'Abierto') : p.estado === 'cerrado' ? '✅ Cerrado' : '🚫 Suspendido';
   const fila = i => {
-    const x = PAGO[i.pago];
-    const txt = i.pago === 'debe' || i.pago === 'parcial' ? `${x.t} ${money(i.debe)}` : x.t;
-    return `<div class="li"><div class="grow"><div class="t"${i.jugadorId === me ? ' style="color:var(--priInk)"' : ''}>${esc(i.nombre)}${i.jugadorId === me ? ' (tú)' : ''}</div>
-      ${i.estado === 'cancelado_tarde' ? '<div class="small mute">Canceló el mismo día</div>' : ''}</div><span class="pill ${x.c}">${x.e} ${txt}</span></div>`;
+    const k = pagoVisible(i, p), x = k ? PAGO[k] : null;
+    const txt = !x ? '' : k === 'debe' || k === 'parcial' ? `${x.t} ${money(i.debe)}` : x.t;
+    const mio = i.jugadorId === me || i.invitadoPor === me;
+    const sub = [i.galleta ? `Galleta de ${esc(i.invitadoPorNombre)} · la paga ${i.invitadoPor === me ? 'tú' : esc(i.invitadoPorNombre)}` : '',
+      i.estado === 'cancelado_tarde' ? 'Canceló el mismo día' : ''].filter(Boolean).join(' · ');
+    return `<div class="li"><div class="grow"><div class="t"${mio ? ' style="color:var(--priInk)"' : ''}>${esc(nombreIns(i))}${i.jugadorId === me ? ' (tú)' : ''}</div>
+      ${sub ? `<div class="small mute">${sub}</div>` : ''}</div>${x ? `<span class="pill ${x.c}">${x.e} ${txt}</span>` : '<span class="small mute">—</span>'}</div>`;
   };
-  const adm = isAdmin() ? `<details style="margin-top:14px"${p.estado === 'cerrado' && !p.video ? ' open' : ''}><summary>🛠️ Opciones de administrador</summary>
-      ${p.estado === 'cerrado' ? `<label>Link del video del partido<input id="v_url" type="url" inputmode="url" maxlength="500" value="${esc(p.video)}" placeholder="https://youtube.com/…"></label>
-        <button class="btn full" style="margin-top:8px" onclick="act('videoPartido',{id:'${pid}',video:val('v_url')},()=>A.plantilla('${pid}'))">🎥 Guardar video</button>` : ''}
-      ${p.estado === 'abierto' ? `<button class="btn full" style="margin-top:8px" onclick="A.gestionar('${pid}')">🛠️ Gestionar partido</button>`
+  const videos = p.videos.map((v, k) => `<a class="btn pri full" style="display:block;text-align:center;text-decoration:none;margin-top:8px" href="${esc(v)}" target="_blank" rel="noopener">🎥 Ver video${p.videos.length > 1 ? ' ' + (k + 1) : ' del partido'}</a>`).join('');
+  const adm = isAdmin() ? `<details style="margin-top:14px"${p.estado === 'cerrado' && !p.videos.length ? ' open' : ''}><summary>🛠️ Opciones de administrador</summary>
+      ${p.estado === 'cerrado' ? `<div class="sub">Videos del partido (${p.videos.length})</div>
+        ${p.videos.map((v, k) => `<div class="li"><div class="grow small" style="word-break:break-all">${k + 1}. ${esc(v)}</div>
+          <button class="btn sm red" onclick="A.quitarVideo('${pid}',${k})">Quitar</button></div>`).join('')}
+        <label>Agregar link de video<input id="v_url" type="url" inputmode="url" maxlength="500" placeholder="https://youtube.com/…"></label>
+        <button class="btn full" style="margin-top:8px" onclick="A.agregarVideo('${pid}')">➕ Agregar video</button>` : ''}
+      ${abierto ? `<button class="btn full" style="margin-top:8px" onclick="A.gestionar('${pid}')">🛠️ Gestionar partido</button>`
         : `<button class="btn full" style="margin-top:8px" onclick="A.gestionarCerrado('${pid}')">🏦 Cambiar datos para transferir</button>`}</details>` : '';
+  const mioSinPagar = cob.some(i => (i.jugadorId === me || i.invitadoPor === me) && i.pago !== 'pagado' && i.pago !== 'revision');
   modal(`<h2>${esc(p.nombre)}</h2>
     <p class="mute" style="margin:0">${fechaLarga(p.fecha)} · ${esc(p.hora)}${p.lugar ? ' · 📍 ' + esc(p.lugar) : ''}</p>
     <p class="small mute" style="margin:4px 0 0">${estado} · ${money(p.precio)} por jugador · solo lectura</p>
-    ${p.video ? `<a class="btn pri full" style="display:block;text-align:center;text-decoration:none;margin-top:12px" href="${esc(p.video)}" target="_blank" rel="noopener">🎥 Ver video del partido</a>` : ''}
+    ${videos}
     ${p.estado === 'suspendido' ? '<p class="status ok">Partido suspendido: no se le cobra a nadie.</p>' : `
-    <div class="resumen"><div class="ok"><b>${pag}</b>pagaron</div><div><b>${rev}</b>en revisión</div><div class="${falta > 0 ? 'bad' : 'ok'}"><b>${money(falta)}</b>por cobrar</div></div>
+    ${abierto ? `<div class="status info">💡 ${RECORDATORIO_ANTICIPADO}</div>
+      <div class="resumen"><div class="ok"><b>${pag}</b>pagaron por anticipado</div><div><b>${rev}</b>en revisión</div><div><b>${cob.length}</b>con cobro</div></div>`
+      : `<div class="resumen"><div class="ok"><b>${pag}</b>pagaron</div><div><b>${rev}</b>en revisión</div><div class="${falta > 0 ? 'bad' : 'ok'}"><b>${money(falta)}</b>por cobrar</div></div>`}
     <div class="list" style="padding:0">${cob.length ? cob.map(fila).join('') : '<p class="mute">Nadie tiene cobro en este partido.</p>'}</div>
-    ${nocob.length ? `<div class="sub">Sin cobro</div><p class="small mute" style="margin:4px 0">${nocob.map(i => esc(i.nombre)).join(' · ')}</p>` : ''}
+    ${nocob.length ? `<div class="sub">Sin cobro</div><p class="small mute" style="margin:4px 0">${nocob.map(i => esc(nombreIns(i))).join(' · ')}</p>` : ''}
     ${p.datosTransferencia ? `<details style="margin-top:10px"><summary>🏦 Datos para transferir</summary><pre class="datos">${esc(p.datosTransferencia)}</pre>
       <button class="btn sm" onclick="A.copiar(partidoById('${pid}').datosTransferencia)">📋 Copiar datos</button></details>` : ''}
     <button class="btn full" style="margin-top:12px" onclick="A.recordarPagos('${pid}')">📲 Enviar recordatorio de pago</button>
-    ${cob.some(i => i.jugadorId === me && i.pago !== 'pagado' && i.pago !== 'revision') ? `<button class="btn pri full" style="margin-top:8px" onclick="A.pagar()">💸 Informar mi pago</button>` : ''}
+    ${mioSinPagar ? `<button class="btn pri full" style="margin-top:8px" onclick="A.pagar()">${abierto ? '💵 Pagar por anticipado' : '💸 Informar mi pago'}</button>` : ''}
     <p class="small mute center">Se actualiza sola cuando el administrador aprueba los pagos. Los pagos se descuentan primero de la deuda más antigua.</p>`}
     ${adm}`);
 };
-/** Texto para WhatsApp con quién pagó y quién debe ese partido. */
-A.recordarPagos = pid => {
-  const p = partidoById(pid), { cob, pag } = filasPago(pid);
-  let t = `💰 *Pagos · ${p.nombre}*\n📅 ${fechaLarga(p.fecha)} · ${p.hora}\n💵 ${money(p.precio)} por jugador\n\n`;
-  t += cob.map(i => `${PAGO[i.pago].e} ${i.nombre}` + (i.pago === 'debe' || i.pago === 'parcial' ? ` · debe ${money(i.debe)}` : i.pago === 'revision' ? ' · en revisión' : '')).join('\n');
-  t += `\n\nPagaron ${pag} de ${cob.length}.`;
-  if (p.datosTransferencia) t += `\n\n🏦 *Datos para transferir*\n${p.datosTransferencia}`;
-  t += `\n\n👉 Informa tu pago aquí: ${appUrl()}`;
+A.agregarVideo = pid => {
+  const v = val('v_url');
+  if (!v) return toast('Pega el link del video', 'err');
+  act('videoPartido', { id: pid, videos: partidoById(pid).videos.concat([v]) }, () => A.plantilla(pid));
+};
+A.quitarVideo = (pid, k) => act('videoPartido', { id: pid, videos: partidoById(pid).videos.filter((v, i) => i !== k) }, () => A.plantilla(pid));
+const compartirTexto = t => {
   if (navigator.share && /Android|iPhone|iPad/i.test(navigator.userAgent)) navigator.share({ text: t }).catch(() => { });
   else open(wa(t), '_blank');
+};
+/** Lista de PAGO del partido para WhatsApp: quién pagó y quién debe (en abiertos: quién pagó por anticipado). */
+A.recordarPagos = pid => {
+  const p = partidoById(pid), { cob, pag } = filasPago(pid), abierto = p.estado === 'abierto';
+  let t = `💰 *PAGO* partido ${p.nombre}\n📅 ${fechaLarga(p.fecha)} · ${p.hora}\n💵 ${money(p.precio)} por jugador\n\n`;
+  t += cob.map(i => {
+    const k = pagoVisible(i, p);
+    return `${k ? PAGO[k].e : '▫️'} ${nombreIns(i)}` + (i.galleta ? ` (paga ${i.invitadoPorNombre})` : '') +
+      (k === 'debe' || k === 'parcial' ? ` · debe ${money(i.debe)}` : k === 'revision' ? ' · en revisión' : k === 'anticipado' ? ' · pago anticipado' : '');
+  }).join('\n');
+  t += abierto ? `\n\nPagaron por anticipado ${pag} de ${cob.length}.\n💡 ${RECORDATORIO_ANTICIPADO}.` : `\n\nPagaron ${pag} de ${cob.length}.`;
+  if (p.datosTransferencia) t += `\n\n🏦 *Datos para transferir*\n${p.datosTransferencia}`;
+  t += `\n\n👉 Informa tu pago aquí: ${appUrl()}`;
+  compartirTexto(t);
 };
 A.anotar = pid => act('inscribir', { partidoId: pid });
 A.cancelar = async pid => {
   const p = partidoById(pid);
-  const mia = insOf(pid).find(i => i.jugadorId === S.d.me.id && (i.estado === 'titular' || i.estado === 'espera'));
+  const mia = insOf(pid).find(i => i.jugadorId === S.d.me.id && activa(i));
   const tarde = mia && mia.estado === 'titular' && S.d.hoy >= p.fecha;
   const ok = await ask(tarde ? '¿Cancelar hoy?' : '¿Cancelar tu cupo?',
     tarde ? `Hoy es el día del partido: si cancelas <b>igual debes pagar ${money(p.precio)}</b>.`
@@ -612,25 +743,32 @@ A.cancelar = async pid => {
     'Sí, cancelar', true);
   if (ok) act('cancelar', { partidoId: pid });
 };
+/** Lista del PRÓXIMO partido para WhatsApp. */
 A.compartir = pid => {
   const p = partidoById(pid), L = insOf(pid);
   const tit = L.filter(i => i.estado === 'titular'), esp = L.filter(i => i.estado === 'espera');
-  let t = `⚽ *${fechaLarga(p.fecha)} · ${p.hora}*\n` + (p.lugar ? `📍 ${p.lugar}\n` : '') + `💰 ${money(p.precio)} por jugador\n\n`;
-  for (let k = 0; k < p.cupo; k++) t += `${k + 1}. ${tit[k] ? tit[k].nombre : ''}\n`;
-  if (esp.length) t += `\n⏳ Espera:\n` + esp.map((i, k) => `${k + 1}. ${i.nombre}`).join('\n') + '\n';
-  t += `\n👉 Anótate aquí: ${appUrl()}`;
-  if (navigator.share && /Android|iPhone|iPad/i.test(navigator.userAgent)) navigator.share({ text: t }).catch(() => { });
-  else open(wa(t), '_blank');
+  const n = i => nombreIns(i) + (i.galleta ? ` (${i.invitadoPorNombre})` : '');
+  let t = `⚽ *PRÓXIMO partido* · ${p.nombre}\n📅 ${fechaLarga(p.fecha)} · ${p.hora}\n` + (p.lugar ? `📍 ${p.lugar}\n` : '') + `💰 ${money(p.precio)} por jugador\n`;
+  if (cerradoAgenda(p)) t += `🔒 Se puede agendar desde el ${fechaLarga(p.abreEl).toLowerCase()}\n`;
+  t += '\n';
+  for (let k = 0; k < p.cupo; k++) t += `${k + 1}. ${tit[k] ? n(tit[k]) : ''}\n`;
+  if (esp.length) t += `\n⏳ Espera:\n` + esp.map((i, k) => `${k + 1}. ${n(i)}`).join('\n') + '\n';
+  t += `\n💡 ${RECORDATORIO_ANTICIPADO}.\n👉 Anótate aquí: ${appUrl()}`;
+  compartirTexto(t);
 };
 
 /* ---------- mi cuenta ---------- */
+/** "Debes" = sólo partidos cerrados (y cargos manuales). Los partidos abiertos van aparte: se pueden pagar por anticipado. */
 function heroSaldo(s) {
-  const d = s.deuda;
+  const d = s.deudaCerrada != null ? s.deudaCerrada : s.deuda;
   return `<div class="hero ${d > 0 ? 'bad' : d < 0 ? 'inf' : 'ok'}">
     <div class="lbl">${d > 0 ? 'Debes' : d < 0 ? 'Saldo a favor' : 'Estás al día'}</div>
     <div class="big">${d === 0 ? '✅' : money(Math.abs(d))}</div>
+    ${s.deudaGalletas > 0 ? `<div class="small">🍪 incluye ${money(s.deudaGalletas)} de tus galletas</div>` : ''}
+    ${s.porJugar > 0 ? `<div class="small">📅 Próximos partidos: ${money(s.porJugar)} (puedes pagarlos por anticipado)</div>` : ''}
     ${s.pendiente > 0 ? `<div class="small">⏳ ${money(s.pendiente)} en revisión</div>` : ''}</div>`;
 }
+const deudaCerrada = j => j.deudaCerrada != null ? j.deudaCerrada : j.deuda;
 function rowMov(m, adminView) {
   const cargo = m.tipo === 'cargo';
   const muerto = m.estado === 'anulado' || m.estado === 'rechazado';
@@ -661,14 +799,17 @@ function viewCuenta() {
   const movs = S.d.misMovimientos.slice().sort((a, b) => b.fecha.localeCompare(a.fecha));
   S.datos = datosParaMi();
   return heroSaldo(s) + (yoBloqueado() ? `<div class="status bad">🚫 Debes más de ${S.d.config.maxPartidosDeuda} partidos: no puedes anotarte en otro
-      hasta que pagues e informes tu pago (o un administrador te habilite).</div>` : '') + `
+      hasta que pagues e informes tu pago (o un administrador te habilite).</div>` : '') +
+    (s.porJugar > 0 ? `<div class="status info">💡 ${RECORDATORIO_ANTICIPADO}</div>` : '') + `
     <button class="btn pri full big" onclick="A.pagar()">💸 Informar un pago</button>
     ${S.datos.length ? `<h3 class="sec">Datos para transferir</h3>` + S.datos.map((g, k) => `<div class="card">
       ${g.partidos.length ? `<div class="small mute">Partido${g.partidos.length > 1 ? 's' : ''}: ${g.partidos.map(p => fechaCorta(p.fecha)).join(' · ')}</div>` : ''}
       <pre class="datos">${esc(g.texto)}</pre><button class="btn sm" onclick="A.copiar(S.datos[${k}].texto)">📋 Copiar datos</button></div>`).join('') : ''}
     <h3 class="sec">Historial</h3>
     <div class="card list">${movs.length ? movs.map(m => rowMov(m, false)).join('') : '<p class="mute center">Aún no tienes movimientos.</p>'}</div>
-    <p class="small mute center">Cada partido al que te anotas suma un cargo (si cancelas antes del día del partido, se anula). Tus pagos se descuentan cuando el administrador los aprueba.</p>`;
+    <p class="small mute center">Cada partido al que te anotas (tú o tus galletas 🍪) suma un cargo; si cancelas antes del día del partido, se anula.
+      Mientras el partido está abierto puedes pagarlo por anticipado; cuando se cierra, lo que falte pasa a ser deuda.
+      Tus pagos se descuentan cuando el administrador los aprueba.</p>`;
 }
 A.copiar = texto => { navigator.clipboard && navigator.clipboard.writeText(texto || '').then(() => toast('Datos copiados 📋'), () => toast('No se pudo copiar', 'err')); };
 A.verDatos = pid => {
@@ -869,18 +1010,19 @@ A.rechazar = id => modal(`<h2>Rechazar pago</h2><label>Motivo (opcional, lo ver�
   <div class="btns"><button class="btn" onclick="closeModal()">Volver</button><button class="btn red" onclick="act('revisarPago',{id:'${id}',aprobar:false,motivo:val('r_mot')})">Rechazar</button></div>`);
 
 function admJugadores() {
-  const js = S.d.jugadores.slice().sort((a, b) => (b.activo === 'si') - (a.activo === 'si') || b.deuda - a.deuda || a.nombre.localeCompare(b.nombre));
-  const total = js.reduce((s, j) => s + Math.max(0, j.deuda), 0);
-  const deudores = js.filter(j => j.deuda > 0).length;
+  const js = S.d.jugadores.slice().sort((a, b) => (b.activo === 'si') - (a.activo === 'si') || deudaCerrada(b) - deudaCerrada(a) || a.nombre.localeCompare(b.nombre));
+  const total = js.reduce((s, j) => s + Math.max(0, deudaCerrada(j)), 0), prox = js.reduce((s, j) => s + (j.porJugar || 0), 0);
+  const deudores = js.filter(j => deudaCerrada(j) > 0).length;
   return `<div class="hero ${total > 0 ? 'bad' : 'ok'}"><div class="lbl">Total por cobrar</div><div class="big">${money(total)}</div>
-      <div class="small">${deudores} jugador${deudores === 1 ? '' : 'es'} con deuda</div></div>
+      <div class="small">${deudores} jugador${deudores === 1 ? '' : 'es'} con deuda de partidos cerrados</div>
+      ${prox > 0 ? `<div class="small">📅 + ${money(prox)} de próximos partidos (aún no es deuda)</div>` : ''}</div>
     <div class="btns" style="margin-bottom:14px"><button class="btn pri sm" onclick="A.nuevoJugador()">➕ Agregar jugador</button>
       <button class="btn sm" onclick="A.compartirDeudas()">📲 Compartir deudas</button></div>
     <input placeholder="🔎 Buscar jugador" oninput="A.filtrar(this.value)">
     <div class="card list" style="margin-top:10px">${js.map(j => `<div class="li tap" data-n="${esc(j.nombre.toLowerCase())}" onclick="A.jugador('${j.id}')">
-      <div class="grow"><div class="t">${esc(j.nombre)} ${j.rol === 'admin' ? '<span class="tag">ADMIN</span>' : ''}${j.activo !== 'si' ? '<span class="tag">INACTIVO</span>' : ''}${bloqueadoJ(j) ? '<span class="tag red">BLOQUEADO</span>' : ''}${j.permitirDeuda && j.deuda - j.pendiente > S.d.config.maxPartidosDeuda * S.d.config.precio ? '<span class="tag ok">HABILITADO</span>' : ''}</div>
-      <div class="small mute">${j.pendiente > 0 ? '⏳ ' + money(j.pendiente) + ' en revisión' : esc(fmtTel(j.telefono))}</div></div>
-      <div class="amt ${j.deuda > 0 ? 'neg' : j.deuda < 0 ? 'inf' : 'pos'}">${j.deuda > 0 ? money(j.deuda) : j.deuda < 0 ? '+' + money(-j.deuda) : 'Al día'}</div></div>`).join('')}</div>`;
+      <div class="grow"><div class="t">${esc(j.nombre)} ${j.rol === 'admin' ? '<span class="tag">ADMIN</span>' : ''}${j.activo !== 'si' ? '<span class="tag">INACTIVO</span>' : ''}${bloqueadoJ(j) ? '<span class="tag red">BLOQUEADO</span>' : ''}${j.permitirDeuda && (j.deudaBloqueo || 0) > S.d.config.maxPartidosDeuda * S.d.config.precio ? '<span class="tag ok">HABILITADO</span>' : ''}</div>
+      <div class="small mute">${[j.pendiente > 0 ? '⏳ ' + money(j.pendiente) + ' en revisión' : esc(fmtTel(j.telefono)), j.porJugar > 0 ? '📅 ' + money(j.porJugar) + ' próximos' : ''].filter(Boolean).join(' · ')}</div></div>
+      <div class="amt ${deudaCerrada(j) > 0 ? 'neg' : deudaCerrada(j) < 0 ? 'inf' : 'pos'}">${deudaCerrada(j) > 0 ? money(deudaCerrada(j)) : deudaCerrada(j) < 0 ? '+' + money(-deudaCerrada(j)) : 'Al día'}</div></div>`).join('')}</div>`;
 }
 A.nuevoJugador = () => modal(`<h2>Agregar jugador</h2>
   <p class="mute small">El jugador entra a la app con este nombre y este teléfono.</p>
@@ -889,14 +1031,14 @@ A.nuevoJugador = () => modal(`<h2>Agregar jugador</h2>
   <button class="btn pri full big" style="margin-top:16px" onclick="act('crearJugador',{nombre:val('j_nombre'),telefono:val('j_tel')},r=>A.jugador(r.id))">Agregar</button>`);
 A.filtrar = q => { q = q.toLowerCase(); document.querySelectorAll('[data-n]').forEach(e => e.style.display = e.dataset.n.includes(q) ? '' : 'none'); };
 A.compartirDeudas = () => {
-  const L = S.d.jugadores.filter(j => j.deuda > 0).sort((a, b) => b.deuda - a.deuda);
-  const t = `💰 *Deudas ${S.d.config.nombreGrupo}*\n\n` + (L.length ? L.map(j => `• ${j.nombre}: ${money(j.deuda)}`).join('\n') : '¡Nadie debe! 🎉') + `\n\nPaga e informa tu pago aquí: ${appUrl()}`;
+  const L = S.d.jugadores.filter(j => deudaCerrada(j) > 0).sort((a, b) => deudaCerrada(b) - deudaCerrada(a));
+  const t = `💰 *Deudas ${S.d.config.nombreGrupo}*\n\n` + (L.length ? L.map(j => `• ${j.nombre}: ${money(deudaCerrada(j))}`).join('\n') : '¡Nadie debe! 🎉') + `\n\nPaga e informa tu pago aquí: ${appUrl()}`;
   open(wa(t), '_blank');
 };
 A.jugador = id => {
   const j = jugadorById(id);
   const movs = S.d.movimientos.filter(m => m.jugadorId === id).sort((a, b) => b.fecha.localeCompare(a.fecha));
-  const cobro = `Hola ${j.nombre} 👋 Tienes una deuda de ${money(j.deuda)} en ${S.d.config.nombreGrupo}. Puedes pagar e informar tu pago aquí: ${appUrl()}`;
+  const cobro = `Hola ${j.nombre} 👋 Tienes una deuda de ${money(deudaCerrada(j))} en ${S.d.config.nombreGrupo}. Puedes pagar e informar tu pago aquí: ${appUrl()}`;
   const ficha = fichaTxt(j);
   const maxP = S.d.config.maxPartidosDeuda;
   modal(`<h2>${esc(j.nombre)}</h2><p class="mute" style="margin-bottom:0">📞 ${esc(fmtTel(j.telefono))} ${j.rol === 'admin' ? '<span class="tag">ADMIN</span>' : ''}
@@ -908,7 +1050,7 @@ A.jugador = id => {
       <div class="grow"><div class="t">Permitir anotarse con deuda</div><div class="small mute">${bloqueadoJ(j) ? `🚫 Ahora <b>no puede anotarse</b>: debe más de ${maxP} partidos.`
         : j.permitirDeuda ? 'Habilitado: puede anotarse aunque deba.' : `Sin esto, no puede anotarse si debe más de ${maxP} partidos.`}</div></div></label>` : ''}
     <div class="btns"><button class="btn pri" onclick="A.movAdmin('${id}','pago')">💵 Registrar pago</button><button class="btn" onclick="A.movAdmin('${id}','cargo')">➕ Cargo</button></div>
-    ${j.deuda > 0 ? `<a class="btn full" style="display:block;text-align:center;text-decoration:none;margin-top:8px" target="_blank" href="${wa(cobro, j.telefono)}">💬 Cobrar por WhatsApp</a>` : ''}
+    ${deudaCerrada(j) > 0 ? `<a class="btn full" style="display:block;text-align:center;text-decoration:none;margin-top:8px" target="_blank" href="${wa(cobro, j.telefono)}">💬 Cobrar por WhatsApp</a>` : ''}
     <h3 class="sec">Movimientos</h3><div class="list" style="padding:0">${movs.length ? movs.map(m => rowMov(m, true)).join('') : '<p class="mute">Sin movimientos.</p>'}</div>
     ${j.rol === 'admin' ? '<p class="small mute" style="margin-top:14px">Administrador fijo: sus datos se cambian en el código (ADMINS).</p>'
     : `<details style="margin-top:14px"><summary>Opciones de la cuenta</summary>
@@ -944,13 +1086,13 @@ function admPartidos() {
     ${abiertos.length ? `<div class="card list">${abiertos.map(p => {
       const n = insOf(p.id).filter(i => i.estado === 'titular').length;
       return `<div class="li tap" onclick="A.gestionar('${p.id}')"><div class="grow"><div class="t">${fechaCorta(p.fecha)} · ${esc(p.hora)}
-        ${empezo(p) ? '<span class="pill pend">por cerrar</span>' : ''}</div><div class="small mute">${n}/${p.cupo} · ${money(p.precio)} c/u</div></div><span class="mute">›</span></div>`;
+        ${empezo(p) ? '<span class="pill pend">por cerrar</span>' : ''}${cerradoAgenda(p) ? `<span class="pill">🔒 abre ${fechaCorta(p.abreEl)}</span>` : ''}${p.galletas ? ' 🍪' : ''}</div><div class="small mute">${n}/${p.cupo} · ${money(p.precio)} c/u</div></div><span class="mute">›</span></div>`;
     }).join('')}</div>` : '<p class="mute center">No hay partidos abiertos.</p>'}
     <p class="small mute">El precio se carga a cada jugador cuando se anota. Puedes editar el partido hasta cerrarlo.
       Después de jugar, entra al partido y toca <b>“Cerrar partido”</b> para confirmar quién paga.</p>
     ${cerrados.length ? `<h3 class="sec">Cerrados y suspendidos</h3><div class="card list">${cerrados.map(p => `<div class="li tap" onclick="A.gestionar('${p.id}')">
       <div class="grow"><div class="t">${fechaCorta(p.fecha)} · ${esc(p.hora)} <span class="pill ${p.estado === 'cerrado' ? '' : 'anul'}">${p.estado}</span></div>
-      <div class="small mute">${p.estado === 'cerrado' ? `${filasPago(p.id).pag}/${filasPago(p.id).cob.length} pagaron · ${p.video ? '🎥 con video' : 'sin video'}` : 'No se cobra'}</div></div><span class="mute">›</span></div>`).join('')}</div>` : ''}`;
+      <div class="small mute">${p.estado === 'cerrado' ? `${filasPago(p.id).pag}/${filasPago(p.id).cob.length} pagaron · ${p.videos.length ? '🎥 ' + p.videos.length + ' video' + (p.videos.length > 1 ? 's' : '') : 'sin video'}` : 'No se cobra'}</div></div><span class="mute">›</span></div>`).join('')}</div>` : ''}`;
 }
 function formPartido(p) {
   const c = S.d.config;
@@ -962,6 +1104,9 @@ function formPartido(p) {
       <label>Cupo<input id="n_cupo" type="text" inputmode="numeric" value="${p.cupo}" oninput="A.hintPrecio()"></label></div>
     <label>Precio por jugador <span class="small">(costo ÷ ${c.dividirEntre}, redondeado a $${c.redondeo})</span>${inputMonto('n_precio', p.precio, 'oninput="A.hintPrecio()"')}</label>
     <p class="small mute" id="n_hint" style="margin:6px 0 0"></p>
+    <label>Se puede agendar desde <span class="small">(opcional · vacío = desde ya)</span><input id="n_abre" type="date" value="${esc(p.abreEl || '')}"></label>
+    <label class="li" style="margin:8px 0 0;color:var(--ink);font-weight:400"><input type="checkbox" id="n_gal" ${p.galletas ? 'checked' : ''}>
+      <div class="grow"><div class="t">🍪 Permitir galletas</div><div class="small mute">Cada jugador puede invitar hasta ${GALLETAS_MAX} (y las paga él).</div></div></label>
     <label>Nota (opcional)<input id="n_nota" maxlength="200" value="${esc(p.nota || '')}" placeholder="Ej: traer camiseta blanca y oscura"></label>
     ${campoDatos('n_datos', p.datosTransferencia)}`;
 }
@@ -974,14 +1119,14 @@ A.hintPrecio = () => {
   h.innerHTML = cupo && precio ? 'Si juegan ' + cupo + ': ' + cuentaCancha(cupo, precio, costo) : '';
 };
 const datosForm = () => ({ nombre: val('n_nombre'), fecha: val('n_fecha'), hora: val('n_hora'), lugar: val('n_lugar'), costoTotal: val('n_costo'), cupo: val('n_cupo'),
-  precio: val('n_precio'), nota: val('n_nota'), datosTransferencia: val('n_datos') });
+  precio: val('n_precio'), nota: val('n_nota'), datosTransferencia: val('n_datos'), abreEl: val('n_abre'), galletas: !!(document.getElementById('n_gal') || {}).checked });
 A.nuevoPartido = () => {
   const c = S.d.config;
   const ult = S.d.partidos.slice().sort(asc).pop();
   let fecha = ult ? addDays(ult.fecha, 7) : S.d.hoy;
   while (fecha < S.d.hoy) fecha = addDays(fecha, 7);
   const base = { nombrePropio: ult ? ult.nombrePropio : '', fecha, hora: ult ? ult.hora : c.hora, lugar: ult ? ult.lugar : c.lugar, costoTotal: c.costoCancha, cupo: c.cupo,
-    precio: precioDe(c.costoCancha), datosTransferencia: c.datosTransferencia };
+    precio: precioDe(c.costoCancha), datosTransferencia: c.datosTransferencia, abreEl: '', galletas: ult ? ult.galletas : false };
   modal(`<h2>Nuevo partido</h2>${formPartido(base)}
     <button class="btn pri full big" style="margin-top:16px" onclick="act('crearPartido', datosForm())">Crear partido</button>`);
   A.hintPrecio();
@@ -997,7 +1142,7 @@ A.gestionar = pid => {
   modal(`<h2>${fechaLarga(p.fecha)} · ${esc(p.hora)}</h2><p class="mute">${activos.filter(i => i.estado === 'titular').length}/${p.cupo} titulares · ${money(p.precio)} c/u</p>
     <div class="btns" style="margin-top:4px"><button class="btn" onclick="A.editarPartido('${pid}')">✏️ Editar partido</button>
       <button class="btn pri" onclick="A.cerrar('${pid}')">✅ Cerrar partido</button></div>
-    <h3 class="sec">Inscritos</h3><div class="list" style="padding:0">${L.length ? L.map(i => `<div class="li"><div class="grow">${esc(i.nombre)} ${etq[i.estado]}</div>
+    <h3 class="sec">Inscritos</h3><div class="list" style="padding:0">${L.length ? L.map(i => `<div class="li"><div class="grow">${nombreLista(i)} ${etq[i.estado]}</div>
       ${i.estado === 'titular' || i.estado === 'espera' ? `<button class="btn sm" onclick="act('adminQuitar',{partidoId:'${pid}',jugadorId:'${i.jugadorId}'},()=>A.gestionar('${pid}'))">Quitar</button>` : ''}</div>`).join('') : '<p class="mute">Nadie anotado todavía.</p>'}</div>
     ${libres.length ? `<label>Anotar a un jugador</label><div class="row"><select id="g_add" class="grow">${libres.map(j => `<option value="${j.id}">${esc(j.nombre)}</option>`).join('')}</select>
       <button class="btn" style="margin-top:6px" onclick="act('adminInscribir',{partidoId:'${pid}',jugadorId:val('g_add')},()=>A.gestionar('${pid}'))">Anotar</button></div>` : ''}
@@ -1030,7 +1175,7 @@ A.cerrar = pid => {
   modal(`<h2>Cerrar partido</h2><p class="mute">Los anotados ya tienen cargado <b>${money(p.precio)}</b>. Marca quiénes pagan: vienen marcados los titulares
     y los que cancelaron el mismo día. <b>Si desmarcas a alguien, se le anula el cobro.</b></p>
     <div class="list" style="padding:0">${L.map(i => `<label class="li" style="margin:0;color:var(--ink);font-weight:400"><input type="checkbox" class="cb" value="${i.jugadorId}" ${i.estado === 'titular' || i.estado === 'cancelado_tarde' ? 'checked' : ''} onchange="A.totCierre(${p.precio},${p.costoTotal || 0})">
-      <div class="grow"><div class="t">${esc(i.nombre)}</div><div class="small mute">${lbl[i.estado]}</div></div></label>`).join('')}</div>
+      <div class="grow"><div class="t">${esc(nombreIns(i))}</div><div class="small mute">${lbl[i.estado]}${i.galleta ? ' · galleta de ' + esc(i.invitadoPorNombre) + ' (la paga él)' : ''}</div></div></label>`).join('')}</div>
     <p id="c_tot" class="center"></p>
     <button class="btn pri full big" onclick="act('cerrarPartido',{id:'${pid}',cobrar:[...document.querySelectorAll('.cb:checked')].map(e=>e.value)})">Confirmar cierre</button>
     <p class="small mute center">Esto no se puede deshacer, pero puedes anular cargos individuales desde la ficha del jugador.</p>`);
@@ -1101,6 +1246,7 @@ document.addEventListener('visibilitychange', () => {
   // ?tab=cuenta: la usa la notificación para abrir directo en "Mi cuenta".
   const tab = new URLSearchParams(location.search).get('tab');
   if (tab && /^(partidos|cuenta|admin|perfil)$/.test(tab)) S.tab = tab;
+  history.replaceState({ plp: 'base' }, ''); guardiaAtras();   // para manejar el botón atrás
   await estadoPush();
   await load();
 })();

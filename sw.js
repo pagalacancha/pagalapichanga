@@ -1,8 +1,8 @@
-/* PLP: Paga la Pichanga · service worker
+﻿/* PLP: Paga la Pichanga · service worker
  * Guarda la app para que abra rápido y funcione como app instalada.
  * Los datos siempre se piden en línea a Apps Script (no se guardan aquí).
  * Si cambias index.html, sube el número de versión para forzar la actualización. */
-const VERSION = 'plp-v5';
+const VERSION = 'plp-v6';
 const SESION = 'plp-sesion';   // la app guarda aquí su sesión para que el aviso pueda pedir el texto
 const SHELL = ['./', './index.html', './manifest.json', './logo.png', './icon-192.png', './icon-512.png', './icon-maskable-512.png'];
 

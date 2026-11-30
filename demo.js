@@ -4,7 +4,7 @@
  *  cuentas: guarda todo en localStorage y usa la misma lógica de backend.js.
  *  Se carga sólo cuando API_URL está vacío o la URL tiene ?demo
  * ===================================================================== */
-var DEMO_KEY = (typeof DEMO_KEY !== 'undefined') ? DEMO_KEY : 'plp_demo_v2';
+var DEMO_KEY = (typeof DEMO_KEY !== 'undefined') ? DEMO_KEY : 'plp_demo_v21';
 var DEMO_SEED = (typeof DEMO_SEED !== 'undefined') ? DEMO_SEED : true;
 
 var Utilities = {
@@ -156,7 +156,7 @@ function seedDemo_(st) {
 
   // 1) Partido de hace 14 días: cerrado y cobrado, con video.
   partido('P1', dia(-14), 'cerrado');
-  st.update('Partidos', 'id', 'P1', { nombre: 'Pichanga de los jueves', video: 'https://www.youtube.com/', cerradoEn: dia(-14) + ' 22:00' });
+  st.update('Partidos', 'id', 'P1', { nombre: 'Pichanga de los jueves', video: 'https://www.youtube.com/\nhttps://drive.google.com/', cerradoEn: dia(-14) + ' 22:00' });
   J.slice(0, 12).forEach(function (j) { anota('P1', j, 'titular'); });
   t = Date.now() - 13.9 * 86400000;
   J.slice(0, 12).forEach(function (j) { mov({ jugadorId: j, tipo: 'cargo', monto: 5000, partidoId: 'P1', nota: 'Partido ' + fechaCorta_(dia(-14)) }); });
@@ -167,9 +167,16 @@ function seedDemo_(st) {
   J.slice(0, 12).forEach(function (j) { anota('P2', j, 'titular'); });
   anota('P2', J[13], 'cancelado_tarde');
 
-  // 3) Próximo partido: 9 anotados (el "Jugador Demo" no, para que pruebe anotarse).
+  // 3) Próximo partido: 9 anotados (el "Jugador Demo" no, para que pruebe anotarse) + 1 galleta de Pato.
   partido('P3', dia(2), 'abierto');
+  st.update('Partidos', 'id', 'P3', { galletas: 'si' });
   [0, 2, 3, 4, 5, 6, 7, 9, 10].forEach(function (k) { anota('P3', J[k], 'titular'); });
+  var gx = ts();
+  st.insert('Inscripciones', { id: 'IGAL1', partidoId: 'P3', jugadorId: 'GDEMO1', estado: 'titular', creado: gx, actualizado: gx, por: J[4], galleta: 'Primo de Pato', invitadoPor: J[4] });
+
+  // 4) Partido creado con anticipación: se puede agendar desde dentro de 5 días.
+  partido('P4', dia(9), 'abierto');
+  st.update('Partidos', 'id', 'P4', { nombre: 'Pichanga de fin de mes', abreEl: dia(5), galletas: 'si' });
 
   // Deuda acumulada de arrastre (Rodri debe más de 2 partidos: no puede anotarse) y un pago pendiente con comprobante.
   mov({ jugadorId: J[9], tipo: 'cargo', monto: 10000, nota: 'Saldo inicial' });
