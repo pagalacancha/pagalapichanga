@@ -4,7 +4,7 @@
  *  cuentas: guarda todo en localStorage y usa la misma lógica de backend.js.
  *  Se carga sólo cuando API_URL está vacío o la URL tiene ?demo
  * ===================================================================== */
-var DEMO_KEY = (typeof DEMO_KEY !== 'undefined') ? DEMO_KEY : 'plp_demo_v21';
+var DEMO_KEY = (typeof DEMO_KEY !== 'undefined') ? DEMO_KEY : 'plp_demo_v22';
 var DEMO_SEED = (typeof DEMO_SEED !== 'undefined') ? DEMO_SEED : true;
 
 var Utilities = {
@@ -172,7 +172,7 @@ function seedDemo_(st) {
   st.update('Partidos', 'id', 'P3', { galletas: 'si' });
   [0, 2, 3, 4, 5, 6, 7, 9, 10].forEach(function (k) { anota('P3', J[k], 'titular'); });
   var gx = ts();
-  st.insert('Inscripciones', { id: 'IGAL1', partidoId: 'P3', jugadorId: 'GDEMO1', estado: 'titular', creado: gx, actualizado: gx, por: J[4], galleta: 'Primo de Pato', invitadoPor: J[4] });
+  st.insert('Inscripciones', { id: 'IGAL1', partidoId: 'P3', jugadorId: 'GDEMO1', estado: 'titular', creado: gx, actualizado: gx, por: J[4], galleta: 'Primo de Pato', invitadoPor: J[4], posicion: 'delantero' });
 
   // 4) Partido creado con anticipación: se puede agendar desde dentro de 5 días.
   partido('P4', dia(9), 'abierto');
@@ -182,13 +182,34 @@ function seedDemo_(st) {
   mov({ jugadorId: J[9], tipo: 'cargo', monto: 10000, nota: 'Saldo inicial' });
   // Perfiles de ejemplo
   st.update('Jugadores', 'id', J[0], { nacimiento: '1990-03-15', altura: '1.78', peso: '80', posicionA: 'medio', posicionB: 'centro', pie: 'derecho' });
-  st.update('Jugadores', 'id', J[4], { nacimiento: '1995-08-02', altura: '1.70', peso: '68', posicionA: 'delantero', posicionB: 'izquierda', pie: 'izquierdo' });
+  st.update('Jugadores', 'id', J[4], { nacimiento: '1995-08-02', altura: '1.70', peso: '68', posicionA: 'delantero', posicionB: 'izquierda', pie: 'izquierdo', arquero: 'si' });
+  // Fotos/logos de ejemplo (v2.2)
+  [[J[4], '#0C7BDC', '#7cc4ff', '⚽'], [J[5], '#c62828', '#ffb199', 'NC'], [J[2], '#2F8C83', '#bff0e8', '🦁']].forEach(function (f) {
+    var u = fotoDemo_(f[1], f[2], f[3]);
+    if (u) guardarFoto_(st, { id: f[0] }, { foto: u });
+  });
   var comp = '';
   try { comp = st.saveFile('comprobante_demo.png', 'image/png', comprobanteDemo_()); } catch (e) { }
   mov({ jugadorId: J[7], tipo: 'pago', monto: 5000, metodo: 'transferencia', comprobanteId: comp, estado: 'pendiente', nota: 'Partido pasado', revisadoPor: '' });
 
   // La deuda corre desde que se anotan: cargo para los anotados de los partidos abiertos.
   migrarCargos_(st);
+}
+
+/** Dibuja una foto/logo de ejemplo para el demo (si hay canvas disponible). */
+function fotoDemo_(c1, c2, texto) {
+  if (typeof document === 'undefined') return '';
+  try {
+    var c = document.createElement('canvas');
+    c.width = c.height = 240;
+    var g = c.getContext('2d'), gr = g.createLinearGradient(0, 0, 240, 240);
+    gr.addColorStop(0, c2); gr.addColorStop(1, c1);
+    g.fillStyle = gr; g.fillRect(0, 0, 240, 240);
+    g.fillStyle = '#fff'; g.textAlign = 'center'; g.textBaseline = 'middle';
+    g.font = 'bold ' + (texto.length > 2 ? 70 : 110) + 'px sans-serif';
+    g.fillText(texto, 120, 128);
+    return c.toDataURL('image/jpeg', 0.85);
+  } catch (e) { return ''; }
 }
 
 /** Dibuja un comprobante falso para el demo (si hay canvas disponible). */

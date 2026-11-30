@@ -180,6 +180,32 @@ input[type=checkbox]{width:22px;height:22px;margin:0;accent-color:var(--pri);fle
 .galletas{background:var(--field);border-radius:14px;padding:10px 12px;margin-top:12px}
 .galletas .li{padding:8px 0}
 .status.info{background:var(--blueSoft);color:var(--blue)}
+/* v2.2: foto o logo de cada jugador */
+.av{display:inline-grid;place-items:center;flex:none;width:36px;height:36px;border-radius:50%;overflow:hidden;font-weight:750;font-size:14px;line-height:1;
+  vertical-align:middle;background:var(--field);color:var(--mute);user-select:none;font-style:normal;letter-spacing:0}
+.av img{width:100%;height:100%;object-fit:cover;display:block}
+.av.xs{width:22px;height:22px;font-size:9px;margin:-3px 6px 0 0}
+.av.sm{width:32px;height:32px;font-size:12px}
+.av.lg{width:72px;height:72px;font-size:26px}
+.av.nav{width:24px;height:24px;font-size:10px}
+.avbtn{position:relative;border:0;background:none;padding:0;cursor:pointer;flex:none;border-radius:50%}
+.avbtn .cam{position:absolute;right:-2px;bottom:-2px;width:28px;height:28px;border-radius:50%;background:var(--pri);color:var(--onPri);display:grid;place-items:center;font-size:14px;border:2px solid var(--card)}
+.fotoEd{display:block;width:260px;height:260px;margin:14px auto 4px;border-radius:50%;touch-action:none;cursor:grab;box-shadow:0 0 0 4px var(--priSoft),var(--shadow);background:var(--field)}
+.fotoEd:active{cursor:grabbing}
+input[type=range]{padding:0;background:none;border:0;accent-color:var(--pri)}
+[hidden]{display:none!important}
+/* v2.2: posición de la galleta (A / D / M / P) */
+.posL{display:inline-grid;place-items:center;min-width:19px;height:19px;padding:0 4px;border-radius:6px;font-size:11.5px;font-weight:850;font-style:normal;
+  color:#fff;margin-left:5px;vertical-align:1px;text-transform:uppercase;letter-spacing:0;line-height:1;text-decoration:none}
+.posL.p-arquero{background:#e65100}.posL.p-defensa{background:#1565c0}.posL.p-medio{background:#2e7d32}.posL.p-delantero{background:#c2185b}
+.seg.pos button{display:flex;flex-direction:column;align-items:center;gap:3px;font-size:12px;padding:8px 2px}
+.seg.pos .posL{margin:0;width:26px;height:26px;font-size:14px}
+.seg.pos button:not(.on) .posL{opacity:.55}
+/* En las listas de 2 columnas se acorta el nombre, pero la letra de posición y el estado de pago siempre se ven. */
+ol.roster li{display:flex;align-items:center}
+ol.roster li::before,ol.roster li>.av,ol.roster li>.posL,ol.roster li>.pg{flex:none}
+ol.roster li .nm{overflow:hidden;text-overflow:ellipsis;min-width:0;flex:0 1 auto}
+ol.roster li .gal{overflow:hidden;text-overflow:ellipsis;min-width:0;flex:0 3 auto;padding-left:3px}
 </style>
 </head>
 <body>
@@ -202,11 +228,18 @@ let installEvt = null;
 let loginMode = 'in';
 
 const APP = 'PLP: Paga la Pichanga';
-const VERSION_APP = '2.1';
+const VERSION_APP = '2.2';
 const GALLETAS_MAX = 7;
 const POS_A = { defensa: 'Defensa', medio: 'Medio campo', delantero: 'Delantero' };
 const POS_B = { centro: 'Centro', derecha: 'Derecha', izquierda: 'Izquierda' };
 const PIES = { derecho: 'Derecho', izquierdo: 'Izquierdo' };
+/** Posición de una galleta: se ve como una letra de color junto a su nombre. */
+const POS_GALLETA = { arquero: { l: 'A', t: 'Arquero' }, defensa: { l: 'D', t: 'Defensa' }, medio: { l: 'M', t: 'Medio campo' }, delantero: { l: 'P', t: 'Punta' } };
+const letraPos = i => i.galleta && POS_GALLETA[i.posicion]
+  ? `<b class="posL p-${i.posicion}" title="${POS_GALLETA[i.posicion].t}">${POS_GALLETA[i.posicion].l}</b>` : '';
+/** Selector A / D / M / P (opcional: tocar la elegida la desmarca). */
+const segPosGalleta = (id, actual) => `<div class="seg pos" id="${id}">${Object.keys(POS_GALLETA).map(k =>
+  `<button class="${k === actual ? 'on' : ''}" data-v="${k}" onclick="A.segT(this)"><b class="posL p-${k}">${POS_GALLETA[k].l}</b>${POS_GALLETA[k].t}</button>`).join('')}</div>`;
 const PAGO = {   // estado del pago de un jugador en un partido
   pagado: { e: '✅', t: 'Pagó', c: 'ok' }, revision: { e: '⏳', t: 'En revisión', c: 'pend' },
   parcial: { e: '◐', t: 'Pago parcial', c: 'debe' }, debe: { e: '❌', t: 'Debe', c: 'debe' },
@@ -308,7 +341,7 @@ function setToken(t) { S.token = t; if (t) localStorage.setItem(TK, t); else loc
 async function load(quiet) {
   if (!S.token) return render();
   setBusy(true);
-  try { S.d = await call('estado'); S.lastLoad = Date.now(); if (PUSH === 'on') guardarSesionSW(); }
+  try { S.d = await call('estado'); S.lastLoad = Date.now(); if (PUSH === 'on') guardarSesionSW(); sincronizarFotos(); }
   catch (e) { if (!quiet) toast(e.message, 'err'); }
   finally { setBusy(false); render(); }
 }
@@ -340,7 +373,7 @@ function modal(html) {
   arrastrable(m.querySelector('.sheet'));
   if (salirT) { clearTimeout(salirT); salirT = null; guardiaAtras(); }   // pulsó atrás una vez y luego abrió algo
 }
-function closeModal() { const m = $('#modal'); m.className = ''; m.innerHTML = ''; FILE = null; }
+function closeModal() { const m = $('#modal'); m.className = ''; m.innerHTML = ''; FILE = null; FOTO_ED = null; }
 const modalAbierto = () => $('#modal').classList.contains('on');
 /** Cierra la hoja con animación hacia abajo. */
 function cerrarHoja() {
@@ -464,8 +497,153 @@ const sinLeer = () => (S.d.notificaciones || []).filter(n => !n.leida).length;
 function fichaTxt(j) {
   const e = edad(j.nacimiento);
   return [e != null ? e + ' años' : '', j.altura ? String(j.altura).replace('.', ',') + ' m' : '', j.peso ? String(j.peso).replace('.', ',') + ' kg' : '',
-    POS_A[j.posicionA] || '', POS_B[j.posicionB] || '', j.pie ? 'Pie ' + PIES[j.pie].toLowerCase() : ''].filter(Boolean);
+    j.arquero ? '🧤 Arquero' : '', POS_A[j.posicionA] || '', POS_B[j.posicionB] || '', j.pie ? 'Pie ' + PIES[j.pie].toLowerCase() : ''].filter(Boolean);
 }
+
+/* ---------- foto o logo de cada jugador (v2.2) ----------
+ * El servidor manda en "estado" sólo la versión de cada foto (S.d.fotos = { id: versión }).
+ * Las imágenes se piden una vez con "fotos" y quedan guardadas en este celular. */
+const FOTOS_KEY = DEMO ? 'plp_demo_fotos' : 'plp_fotos';
+const FOTO_PX = 240, FOTO_MAX = 46000;   // tamaño de la imagen guardada · máximo de caracteres (el servidor acepta 48.000)
+let FOTOS = (() => { try { return JSON.parse(localStorage.getItem(FOTOS_KEY) || '{}') || {}; } catch (e) { return {}; } })();
+const guardarFotosCache = () => { try { localStorage.setItem(FOTOS_KEY, JSON.stringify(FOTOS)); } catch (e) { } };
+const tieneFoto = id => !!(S.d && S.d.fotos && S.d.fotos[id]);
+const fotoDe = id => tieneFoto(id) && FOTOS[id] ? FOTOS[id].u : '';
+let fotosSync = null;
+function sincronizarFotos() {
+  if (fotosSync) return fotosSync;
+  fotosSync = (async () => {
+    const v = (S.d && S.d.fotos) || {};
+    let cambio = false;
+    Object.keys(FOTOS).forEach(id => { if (!v[id]) { delete FOTOS[id]; cambio = true; } });   // la quitaron
+    const faltan = Object.keys(v).filter(id => !FOTOS[id] || FOTOS[id].v !== v[id]);
+    if (faltan.length) {
+      try {
+        const r = await call('fotos', { ids: faltan });
+        faltan.forEach(id => { if (r.fotos[id]) { FOTOS[id] = { v: v[id], u: r.fotos[id] }; cambio = true; } });
+      } catch (e) { /* sin conexión: se intenta en la próxima carga */ }
+    }
+    if (cambio) { guardarFotosCache(); if (S.d) render(); }
+  })().finally(() => { fotosSync = null; });
+  return fotosSync;
+}
+const iniciales = n => {
+  const p = String(n || '?').trim().split(/\s+/).filter(Boolean).map(w => Array.from(w)[0]);
+  return ((p[0] || '?') + (p.length > 1 ? p[p.length - 1] : '')).toUpperCase();
+};
+const tono = id => { let h = 7; for (const c of String(id)) h = (h * 31 + c.charCodeAt(0)) % 360; return h; };
+/** Círculo con la foto/logo del jugador; si no tiene, sus iniciales en un color fijo. Galletas: 🍪. */
+function avatar(id, nombre, cls, galleta) {
+  cls = 'av' + (cls ? ' ' + cls : '');
+  if (galleta) return `<span class="${cls}" style="background:#f8ead0" aria-hidden="true">🍪</span>`;
+  const u = fotoDe(id);
+  if (u) return `<span class="${cls}"><img src="${esc(u)}" alt="" loading="lazy"></span>`;
+  const h = tono(id);
+  return `<span class="${cls}" style="background:hsl(${h} 62% 89%);color:hsl(${h} 48% 28%)" aria-hidden="true">${esc(iniciales(nombre))}</span>`;
+}
+const avIns = (i, cls) => avatar(i.jugadorId, i.nombre, cls, i.galleta);
+
+/* Editor: arrastrar para encuadrar, zoom (hacia la izquierda entra la imagen completa, útil para logos) y color de fondo. */
+let FOTO_ED = null;
+A.elegirFoto = () => { const i = document.getElementById('ft_file'); if (i) { i.value = ''; i.click(); } };
+A.fotoElegida = async input => {
+  const f = input.files && input.files[0];
+  if (!f) return;
+  if (!/^image\//.test(f.type)) return toast('Elige una imagen (foto o logo)', 'err');
+  const url = URL.createObjectURL(f);
+  try {
+    const img = await new Promise((ok, ko) => { const i = new Image(); i.onload = () => ok(i); i.onerror = () => ko(new Error('No se pudo leer la imagen')); i.src = url; });
+    // Copia reducida (máx. 1200 px): el editor trabaja más liviano y no depende del archivo original.
+    const k = Math.min(1, 1200 / Math.max(img.naturalWidth, img.naturalHeight));
+    const src = document.createElement('canvas');
+    src.width = Math.max(1, Math.round(img.naturalWidth * k)); src.height = Math.max(1, Math.round(img.naturalHeight * k));
+    src.getContext('2d').drawImage(img, 0, 0, src.width, src.height);
+    abrirEditorFoto(src);
+  } catch (e) { toast(e.message, 'err'); }
+  finally { URL.revokeObjectURL(url); }
+};
+const FONDOS = { blanco: '#ffffff', negro: '#16202a', color: '' };   // '' = color de la paleta
+function abrirEditorFoto(src) {
+  const V = 260, w = src.width, h = src.height;
+  const sMin = V / Math.max(w, h), sCov = V / Math.min(w, h), sMax = sCov * 4;
+  // El deslizador va de 0 a 100 en escala logarítmica: 0 = imagen completa, el inicio = llena el círculo.
+  const t0 = sMax > sMin ? Math.round(100 * Math.log(sCov / sMin) / Math.log(sMax / sMin)) : 0;
+  FOTO_ED = { src, V, w, h, sMin, sMax, s: sCov, cx: 0, cy: 0, fondo: 'blanco' };
+  modal(`<h2>📷 Tu foto o logo</h2><p class="small mute" style="margin:0">Arrastra la imagen para encuadrarla y usa el zoom. Así se verá en las listas.</p>
+    <canvas id="fe_cv" class="fotoEd" width="${V * 2}" height="${V * 2}" aria-label="Vista previa"></canvas>
+    <label>Zoom<input id="fe_zoom" type="range" min="0" max="100" step="1" value="${t0}" oninput="A.fotoZoom(this.value)"></label>
+    <label>Fondo <span class="small">(se ve si la imagen no llena el círculo, ej. un logo)</span></label>
+    <div class="seg" id="fe_fondo"><button class="on" data-v="blanco" data-on="fotoFondo" onclick="A.seg(this)">⬜ Blanco</button>
+      <button data-v="negro" data-on="fotoFondo" onclick="A.seg(this)">⬛ Negro</button><button data-v="color" data-on="fotoFondo" onclick="A.seg(this)">🎨 Color app</button></div>
+    <div class="btns"><button class="btn" onclick="cerrarHoja()">Cancelar</button><button class="btn pri" onclick="A.guardarFoto()">Guardar foto</button></div>`);
+  const cv = document.getElementById('fe_cv');
+  // El dedo sobre la imagen la mueve (no desliza la hoja hacia abajo).
+  ['touchstart', 'touchmove', 'touchend'].forEach(ev => cv.addEventListener(ev, e => e.stopPropagation(), { passive: true }));
+  let p0 = null;
+  cv.addEventListener('pointerdown', e => { p0 = { x: e.clientX, y: e.clientY, cx: FOTO_ED.cx, cy: FOTO_ED.cy }; try { cv.setPointerCapture(e.pointerId); } catch (x) { } });
+  cv.addEventListener('pointermove', e => {
+    if (!p0 || !FOTO_ED) return;
+    const r = cv.getBoundingClientRect(), k = FOTO_ED.V / (r.width || FOTO_ED.V);
+    FOTO_ED.cx = p0.cx + (e.clientX - p0.x) * k; FOTO_ED.cy = p0.cy + (e.clientY - p0.y) * k;
+    limitarFoto(); pintarFoto();
+  });
+  const fin = () => { p0 = null; };
+  cv.addEventListener('pointerup', fin); cv.addEventListener('pointercancel', fin);
+  pintarFoto();
+}
+/** La imagen no se puede sacar del círculo: su centro se mueve sólo lo que sobra (o falta) para llenarlo. */
+function limitarFoto() {
+  const E = FOTO_ED, lx = Math.abs(E.w * E.s - E.V) / 2, ly = Math.abs(E.h * E.s - E.V) / 2;
+  E.cx = Math.max(-lx, Math.min(lx, E.cx)); E.cy = Math.max(-ly, Math.min(ly, E.cy));
+}
+function dibujarFoto(g, size) {
+  const E = FOTO_ED, k = size / E.V, dw = E.w * E.s, dh = E.h * E.s;
+  g.fillStyle = FONDOS[E.fondo] || getComputedStyle(document.documentElement).getPropertyValue('--pri').trim() || '#0C7BDC';
+  g.fillRect(0, 0, size, size);
+  g.imageSmoothingQuality = 'high';
+  g.drawImage(E.src, (E.V / 2 + E.cx - dw / 2) * k, (E.V / 2 + E.cy - dh / 2) * k, dw * k, dh * k);
+}
+function pintarFoto() { const cv = document.getElementById('fe_cv'); if (cv && FOTO_ED) dibujarFoto(cv.getContext('2d'), cv.width); }
+A.fotoZoom = t => {
+  const E = FOTO_ED; if (!E) return;
+  const s = E.sMin * Math.pow(E.sMax / E.sMin, Number(t) / 100), f = s / E.s;
+  E.cx *= f; E.cy *= f; E.s = s;   // zoom hacia el centro del círculo
+  limitarFoto(); pintarFoto();
+};
+A.fotoFondo = v => { if (FOTO_ED) { FOTO_ED.fondo = v; pintarFoto(); } };
+/** Imagen final: 240×240 en JPEG, bajando la calidad si hace falta para que quepa en una celda de la planilla. */
+function fotoFinal() {
+  const c = document.createElement('canvas');
+  c.width = c.height = FOTO_PX;
+  dibujarFoto(c.getContext('2d'), FOTO_PX);
+  let q = 0.86, u = c.toDataURL('image/jpeg', q);
+  while (u.length > FOTO_MAX && q > 0.35) { q -= 0.1; u = c.toDataURL('image/jpeg', q); }
+  return u.length > FOTO_MAX ? '' : u;
+}
+A.guardarFoto = () => {
+  if (!FOTO_ED) return;
+  const u = fotoFinal();
+  if (!u) return toast('No se pudo achicar la imagen. Prueba con otra.', 'err');
+  run(async () => {
+    const r = await call('guardarFoto', { foto: u });
+    FOTOS[S.d.me.id] = { v: r.fotoV, u }; guardarFotosCache();   // la propia no se vuelve a descargar
+    FOTO_ED = null; closeModal(); toast(r.mensaje);
+    await load(true);
+  });
+};
+A.quitarMiFoto = async () => {
+  if (!await ask('¿Quitar tu foto?', 'En las listas se verán tus iniciales.', 'Quitar', true)) return;
+  run(async () => {
+    const r = await call('guardarFoto', { foto: '' });
+    delete FOTOS[S.d.me.id]; guardarFotosCache(); toast(r.mensaje);
+    await load(true);
+  });
+};
+A.quitarFotoDe = async id => {
+  const j = jugadorById(id);
+  if (!await ask('¿Quitar la foto de ' + j.nombre + '?', 'Úsalo si la imagen no corresponde. El jugador puede poner otra.', 'Quitar', true)) return;
+  act('editarJugador', { id, quitarFoto: true }, () => A.jugador(id));
+};
 
 /* =====================================================================
  *  Vistas
@@ -487,7 +665,7 @@ function render() {
 function viewNav() {
   const pend = isAdmin() ? S.d.movimientos.filter(m => m.estado === 'pendiente').length : 0;
   const t = (id, e, label, badge) => `<button class="${S.tab === id ? 'on' : ''}" onclick="A.tab('${id}')"><span class="e">${e}</span>${label}${badge ? `<span class="badge">${badge}</span>` : ''}</button>`;
-  return `<nav>${t('partidos', '⚽', 'Partidos')}${t('cuenta', '💰', 'Mi cuenta', deudaCerrada(S.d.saldo) > 0 ? '!' : '')}${isAdmin() ? t('admin', '🛠️', 'Admin', pend) : ''}${t('perfil', '👤', 'Perfil')}</nav>`;
+  return `<nav>${t('partidos', '⚽', 'Partidos')}${t('cuenta', '💰', 'Mi cuenta', deudaCerrada(S.d.saldo) > 0 ? '!' : '')}${isAdmin() ? t('admin', '🛠️', 'Admin', pend) : ''}${t('perfil', fotoDe(S.d.me.id) ? avatar(S.d.me.id, S.d.me.nombre, 'nav') : '👤', 'Perfil')}</nav>`;
 }
 A.tab = t => { S.tab = t; render(); scrollTo(0, 0); };
 
@@ -560,7 +738,7 @@ function viewPartidos() {
   let h = bannerInstalar() + bannerNotif();
   if (!abiertos.length) h += `<div class="card empty"><div class="e">⚽</div><p><b>No hay partidos programados</b></p>
     ${isAdmin() ? `<button class="btn pri" onclick="A.nuevoPartido()">Crear partido</button>` : '<p class="small">Cuando el administrador cree uno aparecerá aquí.</p>'}</div>`;
-  else h += `<h3 class="sec">Próximos partidos</h3>`;
+  else h += `<h3 class="sec">Próximos partidos</h3>` + (isAdmin() ? `<button class="btn pri full" style="margin-bottom:14px" onclick="A.nuevoPartido()">➕ Crear partido</button>` : '');
   h += abiertos.map(cardPartido).join('');
   if (prev.length) {
     h += `<h3 class="sec">Partidos anteriores</h3><div class="card list">` + prev.map(p => {
@@ -578,7 +756,9 @@ function viewPartidos() {
 const RECORDATORIO_ANTICIPADO = 'Recuerda que puedes pagar tu partido de forma anticipada';
 const activa = i => i.estado === 'titular' || i.estado === 'espera';
 /** "🍪 Pedro (Juan)" en las listas: la galleta y quién la invitó. */
-const nombreLista = i => esc(nombreIns(i)) + (i.galleta ? `<span class="gal"> (${esc(i.invitadoPorNombre)})</span>` : '');
+const nombreLista = i => esc(nombreIns(i)) + letraPos(i) + (i.galleta ? `<span class="gal"> (${esc(i.invitadoPorNombre)})</span>` : '');
+/** Igual, para ir después del avatar (que ya muestra la 🍪). */
+const nombreListaAv = i => `<span class="nm">${esc(i.nombre)}</span>` + letraPos(i) + (i.galleta ? `<span class="gal">(${esc(i.invitadoPorNombre)})</span>` : '');
 
 function cardPartido(p) {
   const L = insOf(p.id), me = S.d.me.id;
@@ -599,13 +779,13 @@ function cardPartido(p) {
       Para anotarte, paga e informa tu pago (o pide a un administrador que te habilite).</div>
     <button class="btn pri full big" onclick="A.pagar()">💸 Informar un pago</button>`;
   else accion = `<button class="btn pri full big" onclick="A.anotar('${p.id}')">${lleno ? '⏳ Anotarme en lista de espera' : '⚽ Me anoto'}</button>`;
-  const li = (i, cls) => `<li class="${i.jugadorId === me || i.invitadoPor === me ? 'me ' : ''}${cls || ''}">${nombreLista(i)}${i.jugadorId === me ? ' (tú)' : ''}${markPago(i, p)}</li>`;
+  const li = (i, cls) => `<li class="${i.jugadorId === me || i.invitadoPor === me ? 'me ' : ''}${cls || ''}">${avIns(i, 'xs')}${nombreListaAv(i)}${i.jugadorId === me ? '<span style="flex:none;padding-left:4px">(tú)</span>' : ''}${markPago(i, p)}</li>`;
   // Mis galletas (si el admin las permite en este partido)
   const mias = L.filter(i => i.invitadoPor === me && activa(i));
   const galletas = p.galletas && !started && !agenda ? `<div class="galletas">
       <div class="row"><b class="grow">🍪 Mis galletas ${mias.length ? `(${mias.length}/${GALLETAS_MAX})` : ''}</b>
         ${mias.length < GALLETAS_MAX ? `<button class="btn sm" onclick="A.invitarGalleta('${p.id}')">➕ Invitar</button>` : ''}</div>
-      ${mias.map(g => `<div class="li"><div class="grow">🍪 ${esc(g.nombre)}${g.estado === 'espera' ? ' <span class="pill pend">espera</span>' : ''}</div>
+      ${mias.map(g => `<div class="li"><div class="grow">🍪 ${esc(g.nombre)}${letraPos(g)}${g.estado === 'espera' ? ' <span class="pill pend">espera</span>' : ''}</div>
         <button class="btn sm" onclick="A.renombrarGalleta('${p.id}','${g.jugadorId}')" aria-label="Cambiar nombre">✏️</button>
         <button class="btn sm red" onclick="A.cancelarGalleta('${p.id}','${g.jugadorId}')">Cancelar</button></div>`).join('')}
       ${mias.length ? '' : `<p class="small mute" style="margin:4px 0 0">Invita hasta ${GALLETAS_MAX} amigos que no están en el grupo. Tú pagas su partido (no cuenta para tu límite de deuda).</p>`}
@@ -643,12 +823,14 @@ A.invitarGalleta = pid => {
   modal(`<h2>🍪 Invitar galleta</h2><p class="mute small">Un amigo que no está en el grupo. <b>Tú pagas su partido</b> (${money(p.precio)}):
     se suma a tu cuenta, pero no cuenta para tu límite de deuda. Puedes cambiarle el nombre o cancelarlo.</p>
     <label>Nombre de tu galleta<input id="g_nombre" maxlength="30" autocomplete="off" placeholder="Ej: Pedro (amigo de la U)"></label>
-    <button class="btn pri full big" style="margin-top:16px" onclick="act('invitarGalleta',{partidoId:'${pid}',nombre:val('g_nombre')})">Invitar</button>`);
+    <label>¿En qué juega? <span class="small">(opcional)</span></label>${segPosGalleta('g_pos', '')}
+    <button class="btn pri full big" style="margin-top:16px" onclick="act('invitarGalleta',{partidoId:'${pid}',nombre:val('g_nombre'),posicion:segVal('g_pos')})">Invitar</button>`);
 };
 A.renombrarGalleta = (pid, gid) => {
   const g = insOf(pid).find(i => i.jugadorId === gid);
   modal(`<h2>🍪 Editar galleta</h2><label>Nombre<input id="g_nombre" maxlength="30" autocomplete="off" value="${esc(g.nombre)}"></label>
-    <button class="btn pri full big" style="margin-top:16px" onclick="act('renombrarGalleta',{partidoId:'${pid}',galletaId:'${gid}',nombre:val('g_nombre')})">Guardar</button>`);
+    <label>¿En qué juega? <span class="small">(opcional)</span></label>${segPosGalleta('g_pos', g.posicion)}
+    <button class="btn pri full big" style="margin-top:16px" onclick="act('renombrarGalleta',{partidoId:'${pid}',galletaId:'${gid}',nombre:val('g_nombre'),posicion:segVal('g_pos')})">Guardar</button>`);
 };
 A.cancelarGalleta = async (pid, gid) => {
   const p = partidoById(pid), g = insOf(pid).find(i => i.jugadorId === gid);
@@ -678,7 +860,7 @@ A.plantilla = pid => {
     const mio = i.jugadorId === me || i.invitadoPor === me;
     const sub = [i.galleta ? `Galleta de ${esc(i.invitadoPorNombre)} · la paga ${i.invitadoPor === me ? 'tú' : esc(i.invitadoPorNombre)}` : '',
       i.estado === 'cancelado_tarde' ? 'Canceló el mismo día' : ''].filter(Boolean).join(' · ');
-    return `<div class="li"><div class="grow"><div class="t"${mio ? ' style="color:var(--priInk)"' : ''}>${esc(nombreIns(i))}${i.jugadorId === me ? ' (tú)' : ''}</div>
+    return `<div class="li">${avIns(i, 'sm')}<div class="grow"><div class="t"${mio ? ' style="color:var(--priInk)"' : ''}>${esc(i.nombre)}${letraPos(i)}${i.jugadorId === me ? ' (tú)' : ''}</div>
       ${sub ? `<div class="small mute">${sub}</div>` : ''}</div>${x ? `<span class="pill ${x.c}">${x.e} ${txt}</span>` : '<span class="small mute">—</span>'}</div>`;
   };
   const videos = p.videos.map((v, k) => `<a class="btn pri full" style="display:block;text-align:center;text-decoration:none;margin-top:8px" href="${esc(v)}" target="_blank" rel="noopener">🎥 Ver video${p.videos.length > 1 ? ' ' + (k + 1) : ' del partido'}</a>`).join('');
@@ -747,7 +929,7 @@ A.cancelar = async pid => {
 A.compartir = pid => {
   const p = partidoById(pid), L = insOf(pid);
   const tit = L.filter(i => i.estado === 'titular'), esp = L.filter(i => i.estado === 'espera');
-  const n = i => nombreIns(i) + (i.galleta ? ` (${i.invitadoPorNombre})` : '');
+  const n = i => nombreIns(i) + (i.galleta && POS_GALLETA[i.posicion] ? ` *${POS_GALLETA[i.posicion].l}*` : '') + (i.galleta ? ` (${i.invitadoPorNombre})` : '');
   let t = `⚽ *PRÓXIMO partido* · ${p.nombre}\n📅 ${fechaLarga(p.fecha)} · ${p.hora}\n` + (p.lugar ? `📍 ${p.lugar}\n` : '') + `💰 ${money(p.precio)} por jugador\n`;
   if (cerradoAgenda(p)) t += `🔒 Se puede agendar desde el ${fechaLarga(p.abreEl).toLowerCase()}\n`;
   t += '\n';
@@ -837,10 +1019,14 @@ A.enviarPago = () => {
 function viewPerfil() {
   const me = S.d.me;
   const ios = /iPhone|iPad|iPod/i.test(navigator.userAgent);
-  return `<div class="card"><div class="row"><div style="font-size:40px">👤</div><div class="grow">
+  const conFoto = tieneFoto(me.id);
+  return `<div class="card"><div class="row"><button class="avbtn" onclick="A.elegirFoto()" aria-label="${conFoto ? 'Cambiar' : 'Poner'} foto o logo">${avatar(me.id, me.nombre, 'lg')}<span class="cam">📷</span></button><div class="grow">
       <div class="t" style="font-size:20px;font-weight:750">${esc(me.nombre)}</div>
       <div class="mute">${esc(fmtTel(me.telefono))} ${me.rol === 'admin' ? '<span class="tag">ADMIN</span>' : ''}</div></div></div>
-      <p class="small mute">Ingresas con tu nombre y tu teléfono. Si cambias de número, avísale a un administrador.</p></div>
+      <div class="btns"><button class="btn sm" onclick="A.elegirFoto()">📷 ${conFoto ? 'Cambiar foto o logo' : 'Poner foto o logo'}</button>
+        ${conFoto ? `<button class="btn sm red" style="flex:0 0 auto" onclick="A.quitarMiFoto()">Quitar</button>` : ''}</div>
+      <input type="file" id="ft_file" accept="image/*" hidden onchange="A.fotoElegida(this)">
+      <p class="small mute">Tu foto o logo aparece junto a tu nombre en las listas. Ingresas con tu nombre y tu teléfono; si cambias de número, avísale a un administrador.</p></div>
     <h3 class="sec">Mi ficha de jugador</h3>${formFicha(me)}
     <h3 class="sec">Notificaciones</h3><div class="card">${cardNotif()}</div>
     <h3 class="sec">Colores</h3><div class="card"><div class="small mute">Elige la paleta de la app (sólo cambia en este celular).</div>
@@ -871,6 +1057,9 @@ function formFicha(j) {
       <label>Edad<div class="edad" id="pf_edad">${e != null ? e + ' años' : '—'}</div></label></div>
     <div class="grid2"><label>Altura (m)<input id="pf_alt" type="text" inputmode="decimal" maxlength="5" value="${esc(String(j.altura || '').replace('.', ','))}" placeholder="1,75"></label>
       <label>Peso (kg)<input id="pf_peso" type="text" inputmode="decimal" maxlength="5" value="${esc(String(j.peso || '').replace('.', ','))}" placeholder="75"></label></div>
+    <label class="li" style="margin:14px 0 0;padding:10px 12px;border:1px solid var(--line);border-radius:12px;color:var(--ink);font-weight:400;cursor:pointer">
+      <input type="checkbox" id="pf_arq" ${j.arquero ? 'checked' : ''}><div class="grow"><div class="t">🧤 Arquero</div>
+      <div class="small mute">Márcalo si atajas. Igual puedes elegir tu posición en la cancha.</div></div></label>
     <label>Posición preferida</label>${segOpc('pf_posA', POS_A, j.posicionA)}
     <label>Lado de la cancha</label>${segOpc('pf_posB', POS_B, j.posicionB)}
     <label>Pie hábil</label>${segOpc('pf_pie', PIES, j.pie)}
@@ -881,7 +1070,7 @@ A.edadHint = () => {
   document.getElementById('pf_edad').textContent = e != null && e >= 0 ? e + ' años' : '—';
 };
 A.guardarFicha = () => act('guardarPerfil', { nacimiento: val('pf_nac'), altura: val('pf_alt'), peso: val('pf_peso'),
-  posicionA: segVal('pf_posA'), posicionB: segVal('pf_posB'), pie: segVal('pf_pie') });
+  posicionA: segVal('pf_posA'), posicionB: segVal('pf_posB'), pie: segVal('pf_pie'), arquero: document.getElementById('pf_arq').checked });
 
 /* ---------- notificaciones ---------- */
 A.notifs = () => {
@@ -1020,7 +1209,7 @@ function admJugadores() {
       <button class="btn sm" onclick="A.compartirDeudas()">📲 Compartir deudas</button></div>
     <input placeholder="🔎 Buscar jugador" oninput="A.filtrar(this.value)">
     <div class="card list" style="margin-top:10px">${js.map(j => `<div class="li tap" data-n="${esc(j.nombre.toLowerCase())}" onclick="A.jugador('${j.id}')">
-      <div class="grow"><div class="t">${esc(j.nombre)} ${j.rol === 'admin' ? '<span class="tag">ADMIN</span>' : ''}${j.activo !== 'si' ? '<span class="tag">INACTIVO</span>' : ''}${bloqueadoJ(j) ? '<span class="tag red">BLOQUEADO</span>' : ''}${j.permitirDeuda && (j.deudaBloqueo || 0) > S.d.config.maxPartidosDeuda * S.d.config.precio ? '<span class="tag ok">HABILITADO</span>' : ''}</div>
+      ${avatar(j.id, j.nombre, 'sm')}<div class="grow"><div class="t">${esc(j.nombre)} ${j.rol === 'admin' ? '<span class="tag">ADMIN</span>' : ''}${j.activo !== 'si' ? '<span class="tag">INACTIVO</span>' : ''}${bloqueadoJ(j) ? '<span class="tag red">BLOQUEADO</span>' : ''}${j.permitirDeuda && (j.deudaBloqueo || 0) > S.d.config.maxPartidosDeuda * S.d.config.precio ? '<span class="tag ok">HABILITADO</span>' : ''}</div>
       <div class="small mute">${[j.pendiente > 0 ? '⏳ ' + money(j.pendiente) + ' en revisión' : esc(fmtTel(j.telefono)), j.porJugar > 0 ? '📅 ' + money(j.porJugar) + ' próximos' : ''].filter(Boolean).join(' · ')}</div></div>
       <div class="amt ${deudaCerrada(j) > 0 ? 'neg' : deudaCerrada(j) < 0 ? 'inf' : 'pos'}">${deudaCerrada(j) > 0 ? money(deudaCerrada(j)) : deudaCerrada(j) < 0 ? '+' + money(-deudaCerrada(j)) : 'Al día'}</div></div>`).join('')}</div>`;
 }
@@ -1041,8 +1230,9 @@ A.jugador = id => {
   const cobro = `Hola ${j.nombre} 👋 Tienes una deuda de ${money(deudaCerrada(j))} en ${S.d.config.nombreGrupo}. Puedes pagar e informar tu pago aquí: ${appUrl()}`;
   const ficha = fichaTxt(j);
   const maxP = S.d.config.maxPartidosDeuda;
-  modal(`<h2>${esc(j.nombre)}</h2><p class="mute" style="margin-bottom:0">📞 ${esc(fmtTel(j.telefono))} ${j.rol === 'admin' ? '<span class="tag">ADMIN</span>' : ''}
+  modal(`<div class="row">${avatar(j.id, j.nombre, 'lg')}<div class="grow"><h2>${esc(j.nombre)}</h2><p class="mute" style="margin:0">📞 ${esc(fmtTel(j.telefono))} ${j.rol === 'admin' ? '<span class="tag">ADMIN</span>' : ''}
       · ${j.notificaciones ? '🔔 con notificaciones' : '🔕 sin notificaciones'}</p>
+      ${tieneFoto(id) ? `<button class="btn sm link" style="padding:4px 0" onclick="A.quitarFotoDe('${id}')">🗑️ Quitar su foto</button>` : ''}</div></div>
     ${ficha.length ? `<div class="ficha">${ficha.map(f => `<span class="chip">${esc(f)}</span>`).join('')}</div>` : '<p class="small mute">Aún no completa su ficha de jugador.</p>'}
     <div style="margin-top:12px">${heroSaldo(j)}</div>
     ${j.rol !== 'admin' ? `<label class="li" style="margin:0 0 8px;color:var(--ink);font-weight:400"><input type="checkbox" ${j.permitirDeuda ? 'checked' : ''}
