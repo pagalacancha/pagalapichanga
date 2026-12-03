@@ -4,7 +4,7 @@
  *  cuentas: guarda todo en localStorage y usa la misma lógica de backend.js.
  *  Se carga sólo cuando API_URL está vacío o la URL tiene ?demo
  * ===================================================================== */
-var DEMO_KEY = (typeof DEMO_KEY !== 'undefined') ? DEMO_KEY : 'plp_demo_v22';
+var DEMO_KEY = (typeof DEMO_KEY !== 'undefined') ? DEMO_KEY : 'plp_demo_v3';
 var DEMO_SEED = (typeof DEMO_SEED !== 'undefined') ? DEMO_SEED : true;
 
 var Utilities = {
@@ -194,6 +194,28 @@ function seedDemo_(st) {
 
   // La deuda corre desde que se anotan: cargo para los anotados de los partidos abiertos.
   migrarCargos_(st);
+
+  /* v3 · Equipos, resultados y calificaciones (anónimas) de los 2 partidos jugados. */
+  var equipo = function (pid, ks, e) { ks.forEach(function (k) { st.update('Inscripciones', 'id', 'I' + pid + J[k], { equipo: e }); }); };
+  equipo('P1', [0, 1, 2, 3, 4, 5], 'blanco'); equipo('P1', [6, 7, 8, 9, 10, 11], 'negro');
+  st.update('Partidos', 'id', 'P1', { golesBlanco: '4', golesNegro: '2' });
+  equipo('P2', [0, 2, 4, 6, 8, 10], 'blanco'); equipo('P2', [3, 5, 7, 9, 11], 'negro');   // el Jugador Demo (J101) aún no elige
+  st.update('Partidos', 'id', 'P2', { golesBlanco: '3', golesNegro: '5' });
+  // Tomas, Pato y Seba ya pagaron también el partido de hace 7 días (sus notas de ese partido cuentan).
+  [2, 4, 6].forEach(function (k) { mov({ jugadorId: J[k], tipo: 'pago', monto: 5000, metodo: 'efectivo' }); });
+  var nivel = [3, 3, 4, 3, 5, 4, 4, 2, 3, 3, 2, 3];   // "qué tan crack" es cada uno (J100…J111)
+  function califica(pid, de, a, crack) {
+    a.forEach(function (k) {
+      if (k === de) return;
+      var n = Math.max(1, Math.min(5, nivel[k] - ((de + k) % 3 === 0 ? 1 : 0)));
+      st.insert('Calificaciones', { id: 'C' + pid + de + '_' + k, partidoId: pid, deId: J[de], aId: J[k], coronas: n,
+        crack: k === crack ? 'si' : '', pagoId: '', creado: ts() });
+    });
+  }
+  var doce = [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11];
+  [0, 2, 3, 5, 6, 8].forEach(function (de) { califica('P1', de, doce, 4); });   // pagaron P1 → cuentan. El más crack: Pato
+  califica('P1', 4, doce, 2);                                                  // Pato vota por Tomas
+  [2, 4, 6].forEach(function (de) { califica('P2', de, doce, 5); });           // el más crack de la semana: Nico
 }
 
 /** Dibuja una foto/logo de ejemplo para el demo (si hay canvas disponible). */

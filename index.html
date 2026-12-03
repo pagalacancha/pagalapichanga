@@ -206,6 +206,77 @@ ol.roster li{display:flex;align-items:center}
 ol.roster li::before,ol.roster li>.av,ol.roster li>.posL,ol.roster li>.pg{flex:none}
 ol.roster li .nm{overflow:hidden;text-overflow:ellipsis;min-width:0;flex:0 1 auto}
 ol.roster li .gal{overflow:hidden;text-overflow:ellipsis;min-width:0;flex:0 3 auto;padding-left:3px}
+/* v3: todo lo que nombra a un jugador o un partido se puede tocar */
+.pl{cursor:pointer;border-radius:8px}.pl:active,.li.tap:active,ol.roster li.tap:active{opacity:.6}
+ol.roster li.tap{cursor:pointer}
+.go{cursor:pointer}.go::after{content:" ›";opacity:.6}
+.top h1{cursor:pointer}
+/* v3: corona del mejor evaluado (borde dorado + 👑) */
+.avc{position:relative;display:inline-flex;flex:none;vertical-align:middle}
+.avc>.av{box-shadow:0 0 0 2px #f2b705,0 0 8px rgba(242,183,5,.7)}
+.avc>.cr{position:absolute;left:50%;top:0;transform:translate(-50%,-58%) rotate(-10deg);font-size:15px;line-height:1;font-style:normal;pointer-events:none;filter:drop-shadow(0 1px 1px rgba(0,0,0,.35))}
+.avc.xs{margin:-3px 6px 0 0}.avc.xs>.av{margin:0}.avc.xs>.cr{font-size:10px}
+.avc.sm>.cr{font-size:13px}.avc.nav>.cr{font-size:10px}.avc.lg>.cr{font-size:28px}.avc.xl>.cr{font-size:36px}
+.avc.lg>.av,.avc.xl>.av{box-shadow:0 0 0 4px #f2b705,0 0 14px rgba(242,183,5,.75)}
+.av.xl{width:104px;height:104px;font-size:36px}
+/* v3: pestaña central "Pichanga" (destacada) */
+nav{align-items:flex-end}
+nav .ng{flex:1;display:flex;min-width:0}
+nav .pich{flex:0 0 84px;margin-top:-30px;gap:3px;color:var(--ink);font-weight:800}
+nav .pich .ball{width:62px;height:62px;border-radius:50%;display:grid;place-items:center;overflow:hidden;font-size:30px;
+  background:linear-gradient(135deg,var(--pri),var(--pri2));border:4px solid var(--card);box-shadow:0 4px 14px rgba(0,0,0,.28)}
+nav .pich .ball img{width:100%;height:100%;object-fit:cover;background:#fff}
+nav .pich.on{color:var(--priInk)}
+nav .pich.on .ball{box-shadow:0 0 0 3px #f2b705,0 4px 14px rgba(0,0,0,.28)}
+/* v3: pichanga */
+.pch{text-align:center;border-radius:24px;padding:20px 16px 16px;margin-bottom:14px;color:var(--onPri);
+  background:linear-gradient(135deg,var(--pri),var(--pri2));box-shadow:var(--shadow);position:relative}
+.pch .lg{width:104px;height:104px;border-radius:50%;margin:0 auto 10px;overflow:hidden;background:#fff;display:grid;place-items:center;font-size:52px;border:4px solid rgba(255,255,255,.85)}
+.pch .lg img{width:100%;height:100%;object-fit:cover}
+.pch h2{font-size:26px;letter-spacing:-.02em}
+.pch .ed{position:absolute;top:10px;right:10px;background:rgba(255,255,255,.2);color:inherit;border:0}
+.podio{display:grid;grid-template-columns:1fr 1.15fr 1fr;align-items:end;gap:6px;text-align:center;margin-top:6px}
+.podio>div{cursor:pointer;min-width:0;padding:12px 4px 8px;border-radius:16px 16px 6px 6px;background:var(--field)}
+.podio>div.p1{background:#fff4c2;padding-top:20px}
+.podio .md{font-size:22px;display:block;margin-top:4px}
+.podio .nm{font-weight:700;font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-top:6px}
+.podio .vl{font-size:13px;color:var(--mute)}
+.rk .pos{width:26px;text-align:center;font-weight:800;color:var(--mute);flex:none}
+.rk .li{padding:9px 0}
+.crack{display:flex;align-items:center;gap:14px;cursor:pointer}
+.crack .t2{font-size:20px;font-weight:800}
+.gridj{display:grid;grid-template-columns:repeat(auto-fill,minmax(78px,1fr));gap:12px 6px;padding:12px}
+.gridj>div{text-align:center;cursor:pointer;min-width:0}
+.gridj .nm{font-size:12.5px;font-weight:600;margin-top:4px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin:12px 0}
+.stats>div{background:var(--field);border-radius:14px;padding:8px 4px;text-align:center;font-size:12px;color:var(--mute)}
+.stats b{display:block;font-size:19px;color:var(--ink)}
+.pf-head{text-align:center;padding-top:14px}
+.pf-head h2{margin-top:8px}
+/* v3: calificar con coronas */
+.coronas{display:flex;gap:1px;margin-top:2px}
+.coronas button{border:0;background:none;font-size:23px;line-height:1;padding:2px;cursor:pointer;filter:grayscale(1);opacity:.28}
+.coronas button.on{filter:none;opacity:1}
+.mvp{border:1px solid var(--line);background:var(--field);border-radius:12px;padding:6px 9px;font-size:18px;cursor:pointer;filter:grayscale(1);opacity:.55;flex:none}
+.mvp.on{filter:none;opacity:1;background:#fff4c2;border-color:#f2b705}
+.calbox{background:var(--field);border-radius:16px;padding:4px 12px 12px;margin-top:14px;border:1px solid var(--line)}
+.calbox .li{padding:8px 0}
+.nota{font-weight:750;white-space:nowrap;font-variant-numeric:tabular-nums}
+/* v3: equipos y resultado */
+.marcador{display:flex;align-items:center;justify-content:center;gap:12px;background:var(--field);border-radius:16px;padding:12px;margin:12px 0 0;font-weight:700}
+.marcador b{font-size:28px;letter-spacing:.02em}
+.eqs{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px}
+.eqs>div{background:var(--field);border-radius:14px;padding:8px 10px;min-width:0}
+.eqs .h{font-weight:800;font-size:13px;margin-bottom:4px}
+.eqs .j{display:flex;align-items:center;gap:6px;padding:3px 0;font-size:14px;cursor:pointer;min-width:0}
+.eqs .j span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.seg.eq button{padding:6px 4px;font-size:14px}
+.seg.eq button.on[data-v=blanco]{background:#fff;color:#16202a;box-shadow:0 0 0 2px #16202a}
+.seg.eq button.on[data-v=negro]{background:#16202a;color:#fff;box-shadow:0 0 0 2px #16202a}
+.resumen div[data-f]{cursor:pointer;border:2px solid transparent}
+.resumen div.sel{border-color:var(--ink)}
+.res{font-size:11px;font-weight:800;border-radius:6px;padding:1px 6px;color:#fff}
+.res.G{background:#2e7d32}.res.E{background:#757575}.res.P{background:#c62828}
 </style>
 </head>
 <body>
@@ -228,7 +299,11 @@ let installEvt = null;
 let loginMode = 'in';
 
 const APP = 'PLP: Paga la Pichanga';
-const VERSION_APP = '2.2';
+const VERSION_APP = '3.0';
+/** v3: equipos de cada partido */
+const EQ = { blanco: { e: '⚪', t: 'Blanco' }, negro: { e: '⚫', t: 'Negro' } };
+const LOGO_ID = 'PICHANGA';   // el logo de la pichanga viaja junto a las fotos con este id
+const TABS = ['partidos', 'cuenta', 'pichanga', 'admin', 'perfil'];
 const GALLETAS_MAX = 7;
 const POS_A = { defensa: 'Defensa', medio: 'Medio campo', delantero: 'Delantero' };
 const POS_B = { centro: 'Centro', derecha: 'Derecha', izquierda: 'Izquierda' };
@@ -368,12 +443,13 @@ function act(action, args, after) {
 /* ---------- modal ---------- */
 function modal(html) {
   const m = $('#modal');
+  S.ultimo = null;   // v3: la hoja que la abre puede dejar aquí cómo volver a ella (ej: del perfil al partido)
   m.innerHTML = `<div class="bg" onclick="closeModal()"></div><div class="sheet" role="dialog"><div class="grab" onclick="cerrarHoja()" aria-label="Cerrar"></div>${html}</div>`;
   m.className = 'on';
   arrastrable(m.querySelector('.sheet'));
   if (salirT) { clearTimeout(salirT); salirT = null; guardiaAtras(); }   // pulsó atrás una vez y luego abrió algo
 }
-function closeModal() { const m = $('#modal'); m.className = ''; m.innerHTML = ''; FILE = null; FOTO_ED = null; }
+function closeModal() { const m = $('#modal'); m.className = ''; m.innerHTML = ''; FILE = null; FOTO_ED = null; CAL = null; S.ultimo = null; }
 const modalAbierto = () => $('#modal').classList.contains('on');
 /** Cierra la hoja con animación hacia abajo. */
 function cerrarHoja() {
@@ -500,6 +576,111 @@ function fichaTxt(j) {
     j.arquero ? '🧤 Arquero' : '', POS_A[j.posicionA] || '', POS_B[j.posicionB] || '', j.pie ? 'Pie ' + PIES[j.pie].toLowerCase() : ''].filter(Boolean);
 }
 
+/* ---------- v3: perfiles públicos, calificaciones (coronas de crack) y estadísticas ----------
+ * S.d.plantel = perfil público de todos · S.d.historial = partidos jugados con equipos, resultado y notas
+ * (sólo promedios: nadie ve quién calificó a quién). */
+const plantelById = id => (S.d.plantel || []).find(j => j.id === id);
+const nombreDe = id => { const j = plantelById(id); return j ? j.nombre : '?'; };
+const activoJ = id => { const j = plantelById(id); return !!(j && j.activo); };
+/** Envuelve un nombre o avatar para que al tocarlo abra el perfil del jugador (las galletas no tienen perfil). */
+const pl = (id, html) => id && !/^G/.test(id) && plantelById(id)
+  ? `<span class="pl" role="button" onclick="event.stopPropagation();event.preventDefault();A.perfil('${id}')">${html}</span>` : html;
+const notaTxt = n => n ? Number(n).toLocaleString('es', { minimumFractionDigits: 1, maximumFractionDigits: 1 }) : '—';
+let MEMO = { d: null };
+function memo(k, fn) { if (MEMO.d !== S.d) MEMO = { d: S.d }; return k in MEMO ? MEMO[k] : (MEMO[k] = fn()); }
+/** Los más votados como "el más crack" de un partido (empate: el de mejor nota; si siguen empatados, todos). */
+function cracksDe(h) {
+  const L = Object.entries(h.notas || {}), max = Math.max(0, ...L.map(([, x]) => x[2]));
+  if (!max) return [];
+  const c = L.filter(([, x]) => x[2] === max), mn = Math.max(...c.map(([, x]) => x[0]));
+  return c.filter(([, x]) => x[0] === mn).map(([id]) => id);
+}
+/** Resultado de un jugador en un partido: 'G' ganó · 'E' empató · 'P' perdió · '' sin equipo o sin resultado. */
+function resultadoDe(h, id) {
+  const e = h.equipo && h.equipo[id];
+  if (!h.goles || !e) return '';
+  const [b, n] = h.goles, mios = e === 'blanco' ? b : n, otros = e === 'blanco' ? n : b;
+  return mios > otros ? 'G' : mios < otros ? 'P' : 'E';
+}
+const RES = { G: 'Ganó', E: 'Empató', P: 'Perdió' };
+/* Períodos de calendario: la semana va de lunes a domingo y el mes es el mes calendario. */
+const PERIODOS = { semana: { t: 'Semana' }, mes: { t: 'Mes' }, historico: { t: 'Histórico' } };
+const lunesDe = f => addDays(f, -((dParse(f).getDay() + 6) % 7));
+const claveP = (per, f) => per === 'semana' ? lunesDe(f) : per === 'mes' ? f.slice(0, 7) : '';
+/** Semana o mes que se muestra: el actual; si todavía no tiene notas (ej: lunes), el último que tuvo. */
+const periodoVig = per => per === 'historico' ? '' : memo('pv_' + per, () => {
+  const act = claveP(per, S.d.hoy);
+  const K = (S.d.historial || []).filter(h => Object.values(h.notas || {}).some(x => x[1])).map(h => claveP(per, h.fecha)).filter(k => k <= act).sort();
+  return K.includes(act) || !K.length ? act : K[K.length - 1];
+});
+/** Texto del período: "esta semana · Lun 30 nov – Dom 6 dic", "semana pasada · …", "este mes · diciembre de 2026"… */
+function periodoTxt(per) {
+  if (per === 'historico') return 'todos los partidos';
+  const k = periodoVig(per), act = claveP(per, S.d.hoy);
+  if (per === 'mes') return (k === act ? 'este mes · ' : '') + dParse(k + '-01').toLocaleDateString('es', { month: 'long', year: 'numeric' });
+  return (k === act ? 'esta semana' : k === addDays(act, -7) ? 'semana pasada' : 'semana') + ` · ${fechaCorta(k)} – ${fechaCorta(addDays(k, 6))}`;
+}
+const enPeriodo = (h, per) => per === 'historico' || claveP(per, h.fecha) === periodoVig(per);
+const porNombre = (x, y) => nombreDe(x.id).localeCompare(nombreDe(y.id));
+/** Ranking de coronas: promedio de las notas del día de cada partido del período. */
+const ranking = per => memo('rk_' + per, () => {
+  const a = {};
+  (S.d.historial || []).filter(h => enPeriodo(h, per)).forEach(h => Object.entries(h.notas).forEach(([id, x]) => {
+    if (!x[1] || !activoJ(id)) return;
+    const o = a[id] || (a[id] = { id, s: 0, pj: 0, votos: 0 });
+    o.s += x[0]; o.pj++; o.votos += x[1];
+  }));
+  return Object.values(a).map(o => Object.assign(o, { prom: Math.round(o.s / o.pj * 100) / 100 }))
+    .sort((x, y) => y.prom - x.prom || y.pj - x.pj || y.votos - x.votos || porNombre(x, y));
+});
+/** El nº 1 del ranking de la semana (calendario): lleva la corona en su avatar. */
+const mejorEvaluado = () => S.d && S.d.historial ? memo('top', () => (ranking('semana')[0] || {}).id || '') : '';
+/** Votos de "el más crack" sumados en el período (el crack de la semana). Empate: el de mejor nota del período. */
+const cracksPeriodo = per => memo('cp_' + per, () => {
+  const a = {}, rk = ranking(per).map(r => r.id);
+  (S.d.historial || []).filter(h => enPeriodo(h, per)).forEach(h => Object.entries(h.notas).forEach(([id, x]) => { if (x[2] && activoJ(id)) a[id] = (a[id] || 0) + x[2]; }));
+  const pos = id => { const k = rk.indexOf(id); return k < 0 ? 999 : k; };
+  return Object.entries(a).map(([id, v]) => ({ id, v })).sort((x, y) => y.v - x.v || pos(x.id) - pos(y.id) || porNombre(x, y));
+});
+/** Cuántas veces cada uno fue el más crack del partido. */
+const vecesCrack = () => memo('vc', () => {
+  const a = {};
+  (S.d.historial || []).forEach(h => cracksDe(h).forEach(id => { if (activoJ(id)) a[id] = (a[id] || 0) + 1; }));
+  return Object.entries(a).map(([id, v]) => ({ id, v })).sort((x, y) => y.v - x.v || porNombre(x, y));
+});
+/** Partidos ganados / empatados / perdidos (de los partidos con equipos y resultado). */
+const ganadores = () => memo('gan', () => {
+  const a = {};
+  (S.d.historial || []).forEach(h => h.jugaron.forEach(id => {
+    const r = resultadoDe(h, id);
+    if (!r || !activoJ(id)) return;
+    (a[id] || (a[id] = { id, G: 0, E: 0, P: 0 }))[r]++;
+  }));
+  const pct = o => o.G / (o.G + o.E + o.P);
+  return Object.values(a).sort((x, y) => y.G - x.G || pct(y) - pct(x) || x.P - y.P || porNombre(x, y));
+});
+/** Estadísticas de un jugador (su perfil). */
+function statsJugador(id) {
+  const H = (S.d.historial || []).filter(h => h.jugaron.includes(id));
+  const o = { pj: H.length, G: 0, E: 0, P: 0, cracks: 0, s: 0, n: 0, H };
+  H.forEach(h => {
+    const r = resultadoDe(h, id), x = h.notas[id];
+    if (r) o[r]++;
+    if (cracksDe(h).includes(id)) o.cracks++;
+    if (x && x[1]) { o.s += x[0]; o.n++; }
+  });
+  o.prom = o.n ? Math.round(o.s / o.n * 100) / 100 : 0;
+  return o;
+}
+/** Partidos que jugué (de los últimos N días) en que todavía puedo calificar a mis compañeros o elegir mi equipo. */
+function porCalificar() {
+  const me = S.d.me.id, lim = addDays(S.d.hoy, -(S.d.config.diasCalificar || 30));
+  return (S.d.historial || []).filter(h => h.jugaron.includes(me) && h.fecha >= lim).map(h => {
+    const p = partidoById(h.id) || {}, voto = (S.d.misVotos || {})[h.id];
+    return { h, p, votar: !voto || voto === 'nula', elegirEquipo: p.equipos !== 'admin', sinEquipo: !h.equipo[me] };
+  }).filter(x => x.votar || (x.elegirEquipo && x.sinEquipo));
+}
+
 /* ---------- foto o logo de cada jugador (v2.2) ----------
  * El servidor manda en "estado" sólo la versión de cada foto (S.d.fotos = { id: versión }).
  * Las imágenes se piden una vez con "fotos" y quedan guardadas en este celular. */
@@ -532,20 +713,26 @@ const iniciales = n => {
   return ((p[0] || '?') + (p.length > 1 ? p[p.length - 1] : '')).toUpperCase();
 };
 const tono = id => { let h = 7; for (const c of String(id)) h = (h * 31 + c.charCodeAt(0)) % 360; return h; };
-/** Círculo con la foto/logo del jugador; si no tiene, sus iniciales en un color fijo. Galletas: 🍪. */
+/** Círculo con la foto/logo del jugador; si no tiene, sus iniciales en un color fijo. Galletas: 🍪.
+ *  v3: el mejor evaluado (nº 1 del ranking de la semana) lleva borde dorado y corona 👑. */
 function avatar(id, nombre, cls, galleta) {
-  cls = 'av' + (cls ? ' ' + cls : '');
-  if (galleta) return `<span class="${cls}" style="background:#f8ead0" aria-hidden="true">🍪</span>`;
-  const u = fotoDe(id);
-  if (u) return `<span class="${cls}"><img src="${esc(u)}" alt="" loading="lazy"></span>`;
-  const h = tono(id);
-  return `<span class="${cls}" style="background:hsl(${h} 62% 89%);color:hsl(${h} 48% 28%)" aria-hidden="true">${esc(iniciales(nombre))}</span>`;
+  const c = 'av' + (cls ? ' ' + cls : '');
+  if (galleta) return `<span class="${c}" style="background:#f8ead0" aria-hidden="true">🍪</span>`;
+  const u = fotoDe(id), h = tono(id);
+  const a = u ? `<span class="${c}"><img src="${esc(u)}" alt="" loading="lazy"></span>`
+    : `<span class="${c}" style="background:hsl(${h} 62% 89%);color:hsl(${h} 48% 28%)" aria-hidden="true">${esc(iniciales(nombre))}</span>`;
+  return id && id === mejorEvaluado() ? `<span class="avc ${cls || ''}" title="Mejor evaluado de la semana">${a}<i class="cr">👑</i></span>` : a;
 }
 const avIns = (i, cls) => avatar(i.jugadorId, i.nombre, cls, i.galleta);
 
 /* Editor: arrastrar para encuadrar, zoom (hacia la izquierda entra la imagen completa, útil para logos) y color de fondo. */
 let FOTO_ED = null;
-A.elegirFoto = () => { const i = document.getElementById('ft_file'); if (i) { i.value = ''; i.click(); } };
+let FOTO_DEST = 'yo';   // v3: 'yo' = mi foto · 'pichanga' = logo de la pichanga (admins)
+A.elegirFoto = dest => {
+  FOTO_DEST = dest === 'pichanga' ? 'pichanga' : 'yo';
+  const i = document.querySelector('#modal #ft_file') || document.getElementById('ft_file');
+  if (i) { i.value = ''; i.click(); }
+};
 A.fotoElegida = async input => {
   const f = input.files && input.files[0];
   if (!f) return;
@@ -558,18 +745,19 @@ A.fotoElegida = async input => {
     const src = document.createElement('canvas');
     src.width = Math.max(1, Math.round(img.naturalWidth * k)); src.height = Math.max(1, Math.round(img.naturalHeight * k));
     src.getContext('2d').drawImage(img, 0, 0, src.width, src.height);
-    abrirEditorFoto(src);
+    abrirEditorFoto(src, FOTO_DEST);
   } catch (e) { toast(e.message, 'err'); }
   finally { URL.revokeObjectURL(url); }
 };
 const FONDOS = { blanco: '#ffffff', negro: '#16202a', color: '' };   // '' = color de la paleta
-function abrirEditorFoto(src) {
+function abrirEditorFoto(src, destino) {
   const V = 260, w = src.width, h = src.height;
   const sMin = V / Math.max(w, h), sCov = V / Math.min(w, h), sMax = sCov * 4;
   // El deslizador va de 0 a 100 en escala logarítmica: 0 = imagen completa, el inicio = llena el círculo.
   const t0 = sMax > sMin ? Math.round(100 * Math.log(sCov / sMin) / Math.log(sMax / sMin)) : 0;
-  FOTO_ED = { src, V, w, h, sMin, sMax, s: sCov, cx: 0, cy: 0, fondo: 'blanco' };
-  modal(`<h2>📷 Tu foto o logo</h2><p class="small mute" style="margin:0">Arrastra la imagen para encuadrarla y usa el zoom. Así se verá en las listas.</p>
+  const pich = destino === 'pichanga';
+  FOTO_ED = { src, V, w, h, sMin, sMax, s: sCov, cx: 0, cy: 0, fondo: 'blanco', destino: pich ? 'pichanga' : 'yo' };
+  modal(`<h2>📷 ${pich ? 'Logo de la pichanga' : 'Tu foto o logo'}</h2><p class="small mute" style="margin:0">Arrastra la imagen para encuadrarla y usa el zoom. ${pich ? 'Así se verá en la pestaña Pichanga.' : 'Así se verá en las listas.'}</p>
     <canvas id="fe_cv" class="fotoEd" width="${V * 2}" height="${V * 2}" aria-label="Vista previa"></canvas>
     <label>Zoom<input id="fe_zoom" type="range" min="0" max="100" step="1" value="${t0}" oninput="A.fotoZoom(this.value)"></label>
     <label>Fondo <span class="small">(se ve si la imagen no llena el círculo, ej. un logo)</span></label>
@@ -624,9 +812,10 @@ A.guardarFoto = () => {
   if (!FOTO_ED) return;
   const u = fotoFinal();
   if (!u) return toast('No se pudo achicar la imagen. Prueba con otra.', 'err');
+  const pich = FOTO_ED.destino === 'pichanga';
   run(async () => {
-    const r = await call('guardarFoto', { foto: u });
-    FOTOS[S.d.me.id] = { v: r.fotoV, u }; guardarFotosCache();   // la propia no se vuelve a descargar
+    const r = await call(pich ? 'logoPichanga' : 'guardarFoto', { foto: u });
+    FOTOS[pich ? LOGO_ID : S.d.me.id] = { v: r.fotoV, u }; guardarFotosCache();   // la propia no se vuelve a descargar
     FOTO_ED = null; closeModal(); toast(r.mensaje);
     await load(true);
   });
@@ -653,9 +842,10 @@ function render() {
   if (!S.token) { app.innerHTML = viewLogin(); return; }
   if (!S.d) { app.innerHTML = `<div class="splash"><div class="center">${LOGO.replace('class="logo"', 'class="logo" style="width:150px"')}<p>Cargando…</p></div></div>`; return; }
   if (S.tab === 'admin' && !isAdmin()) S.tab = 'partidos';
-  const views = { partidos: viewPartidos, cuenta: viewCuenta, admin: viewAdmin, perfil: viewPerfil };
+  const views = { partidos: viewPartidos, cuenta: viewCuenta, pichanga: viewPichanga, admin: viewAdmin, perfil: viewPerfil };
   const nl = sinLeer();
-  app.innerHTML = `<header class="top"><img class="mini" src="icon-192.png" alt=""><h1>${esc(S.d.config.nombreGrupo)} ${DEMO ? '<span class="tag">DEMO</span>' : ''}</h1>
+  app.innerHTML = `<header class="top"><img class="mini" src="${esc(fotoDe(LOGO_ID) || 'icon-192.png')}" alt="" onclick="A.tab('pichanga')" style="cursor:pointer">
+      <h1 onclick="A.tab('pichanga')">${esc(S.d.config.nombreGrupo)} ${DEMO ? '<span class="tag">DEMO</span>' : ''}</h1>
       <button class="ic" id="bell" onclick="A.notifs()" aria-label="Notificaciones">🔔${nl ? `<span class="badge">${nl}</span>` : ''}</button>
       <button class="ic" onclick="load()" aria-label="Actualizar">⟳</button></header>
     <main>${views[S.tab]()}</main>${viewNav()}`;
@@ -665,7 +855,11 @@ function render() {
 function viewNav() {
   const pend = isAdmin() ? S.d.movimientos.filter(m => m.estado === 'pendiente').length : 0;
   const t = (id, e, label, badge) => `<button class="${S.tab === id ? 'on' : ''}" onclick="A.tab('${id}')"><span class="e">${e}</span>${label}${badge ? `<span class="badge">${badge}</span>` : ''}</button>`;
-  return `<nav>${t('partidos', '⚽', 'Partidos')}${t('cuenta', '💰', 'Mi cuenta', deudaCerrada(S.d.saldo) > 0 ? '!' : '')}${isAdmin() ? t('admin', '🛠️', 'Admin', pend) : ''}${t('perfil', fotoDe(S.d.me.id) ? avatar(S.d.me.id, S.d.me.nombre, 'nav') : '👤', 'Perfil')}</nav>`;
+  // v3: "Pichanga" va al centro y destaca (con el logo del grupo si lo tiene).
+  const logo = fotoDe(LOGO_ID);
+  const pich = `<button class="pich ${S.tab === 'pichanga' ? 'on' : ''}" onclick="A.tab('pichanga')"><span class="ball">${logo ? `<img src="${esc(logo)}" alt="">` : '🏟️'}</span>Pichanga</button>`;
+  return `<nav><div class="ng">${t('partidos', '⚽', 'Partidos')}${t('cuenta', '💰', 'Mi cuenta', deudaCerrada(S.d.saldo) > 0 ? '!' : '')}</div>${pich}
+    <div class="ng">${isAdmin() ? t('admin', '🛠️', 'Admin', pend) : ''}${t('perfil', fotoDe(S.d.me.id) ? avatar(S.d.me.id, S.d.me.nombre, 'nav') : '👤', 'Perfil')}</div></nav>`;
 }
 A.tab = t => { S.tab = t; render(); scrollTo(0, 0); };
 
@@ -735,7 +929,7 @@ function viewPartidos() {
   // Primero los próximos; los ya jugados que el admin aún no cierra van al final.
   const abiertos = S.d.partidos.filter(p => p.estado === 'abierto').sort((a, b) => empezo(a) - empezo(b) || asc(a, b));
   const prev = S.d.partidos.filter(p => p.estado !== 'abierto').sort((a, b) => asc(b, a));
-  let h = bannerInstalar() + bannerNotif();
+  let h = bannerInstalar() + bannerNotif() + cardDeudaTotal();
   if (!abiertos.length) h += `<div class="card empty"><div class="e">⚽</div><p><b>No hay partidos programados</b></p>
     ${isAdmin() ? `<button class="btn pri" onclick="A.nuevoPartido()">Crear partido</button>` : '<p class="small">Cuando el administrador cree uno aparecerá aquí.</p>'}</div>`;
   else h += `<h3 class="sec">Próximos partidos</h3>` + (isAdmin() ? `<button class="btn pri full" style="margin-bottom:14px" onclick="A.nuevoPartido()">➕ Crear partido</button>` : '');
@@ -746,12 +940,33 @@ function viewPartidos() {
       const cob = insOf(p.id).filter(i => i.pago), pag = cob.filter(i => i.pago === 'pagado').length;
       const yo = mia ? { titular: 'Jugaste', cancelado_tarde: 'Cancelaste tarde', espera: 'En espera', cancelado: 'Cancelaste' }[mia.estado] : '';
       const miPago = mia && mia.pago ? ' ' + PAGO[mia.pago].e : '';
-      return `<div class="li tap" onclick="A.plantilla('${p.id}')"><div class="grow"><div class="t">${fechaCorta(p.fecha)} · ${esc(p.hora)}${p.videos.length ? ' 🎥' : ''}</div>
+      const h = (S.d.historial || []).find(x => x.id === p.id), r = h ? resultadoDe(h, S.d.me.id) : '';
+      return `<div class="li tap" onclick="A.plantilla('${p.id}')"><div class="grow"><div class="t">${fechaCorta(p.fecha)} · ${esc(p.hora)}${p.videos.length ? ' 🎥' : ''}
+          ${p.goles ? `<span class="small" style="margin-left:4px">⚪ ${p.goles[0]}–${p.goles[1]} ⚫</span>` : ''}${r ? ` <span class="res ${r}">${RES[r]}</span>` : ''}</div>
         <div class="small mute">${p.estado === 'suspendido' ? '🚫 Suspendido' : `${pag}/${cob.length} pagaron · ${money(p.precio)}`}${yo ? ' · ' + yo + miPago : ''}</div></div><span class="mute">›</span></div>`;
     }).join('') + `</div>`;
   }
   return h;
 }
+/** v3: deuda total de los partidos cerrados, a la vista de todos. Al tocarla se ve el detalle por partido. */
+function cardDeudaTotal() {
+  const d = S.d.deudaPartidos || { total: 0, revision: 0, partidos: [] };
+  if (!d.total && !d.revision) return '';
+  const n = d.partidos.filter(x => x.debe > 0).length;
+  return `<div class="card row tap go" style="cursor:pointer" onclick="A.deudaTotal()"><div style="font-size:30px">💰</div><div class="grow">
+      <div class="small mute" style="font-weight:700;text-transform:uppercase;letter-spacing:.05em">Deuda total de los partidos</div>
+      <div class="amt ${d.total > 0 ? 'neg' : 'pos'}" style="font-size:24px">${d.total > 0 ? money(d.total) : 'Al día ✅'}</div>
+      <div class="small mute">${n ? `${n} partido${n === 1 ? '' : 's'} cerrado${n === 1 ? '' : 's'} con deuda` : ''}${d.revision > 0 ? `${n ? ' · ' : ''}⏳ ${money(d.revision)} en revisión` : ''}</div></div></div>`;
+}
+A.deudaTotal = () => {
+  const d = S.d.deudaPartidos;
+  modal(`<h2>💰 Deuda total de los partidos</h2><p class="mute" style="margin:0">Lo que falta pagar de los partidos ya cerrados. Toca un partido para ver quién debe.</p>
+    <div class="resumen"><div class="${d.total > 0 ? 'bad' : 'ok'}"><b>${money(d.total)}</b>por cobrar</div><div><b>${money(d.revision)}</b>en revisión</div></div>
+    <div class="list" style="padding:0">${d.partidos.map(x => `<div class="li tap" onclick="${partidoById(x.id) ? `A.plantilla('${x.id}','debe')` : `toast('Partido antiguo: revisa el detalle con un admin')`}">
+      <div class="grow"><div class="t">${esc(x.nombre)}</div><div class="small mute">${fechaLarga(x.fecha)}${x.revision > 0 ? ' · ⏳ ' + money(x.revision) + ' en revisión' : ''}</div></div>
+      <div class="amt ${x.debe > 0 ? 'neg' : 'pos'}">${x.debe > 0 ? money(x.debe) : '✅'}</div><span class="mute">›</span></div>`).join('')}</div>
+    ${S.d.saldo.deudaCerrada > 0 ? `<button class="btn pri full" style="margin-top:12px" onclick="A.pagar()">💸 Informar mi pago</button>` : ''}`);
+};
 
 const RECORDATORIO_ANTICIPADO = 'Recuerda que puedes pagar tu partido de forma anticipada';
 const activa = i => i.estado === 'titular' || i.estado === 'espera';
@@ -768,18 +983,19 @@ function cardPartido(p) {
   const agenda = cerradoAgenda(p);
   const w = started ? 'Jugado · pendiente de cierre' : agenda ? 'Próximamente' : cuando(p.fecha);
   let status = '';
-  if (mia && mia.estado === 'titular') status = `<div class="status ok">✅ Estás anotado · ${money(p.precio)} sumados a tu cuenta${mia.pago === 'pagado' ? ' · 💵 pagado por anticipado' : ''}</div>`;
+  if (mia && mia.estado === 'titular') status = `<div class="status ok go" onclick="A.tab('cuenta')">✅ Estás anotado · ${money(p.precio)} sumados a tu cuenta${mia.pago === 'pagado' ? ' · 💵 pagado por anticipado' : ''}</div>`;
   else if (mia && mia.estado === 'espera') status = `<div class="status warn">⏳ Estás en lista de espera (#${esp.indexOf(mia) + 1}) · se cobra sólo si entras</div>`;
-  else if (mia && mia.estado === 'cancelado_tarde') status = `<div class="status bad">⚠️ Cancelaste el mismo día: igual debes pagar ${money(p.precio)}</div>`;
+  else if (mia && mia.estado === 'cancelado_tarde') status = `<div class="status bad go" onclick="A.tab('cuenta')">⚠️ Cancelaste el mismo día: igual debes pagar ${money(p.precio)}</div>`;
   let accion;
   if (started) accion = `<p class="mute small center">El partido ya comenzó.${isAdmin() ? ' Ciérralo para confirmar quién paga.' : ''}</p>`;
   else if (mia && activa(mia)) accion = `<button class="btn red full" onclick="A.cancelar('${p.id}')">Cancelar mi cupo</button>`;
   else if (agenda) accion = `<div class="status info">🔒 Se puede agendar desde el ${fechaLarga(p.abreEl).toLowerCase()}</div>`;
-  else if (yoBloqueado(p)) accion = `<div class="status bad">🚫 Debes ${money(S.d.saldo.deudaBloqueo)}: más de ${S.d.config.maxPartidosDeuda} partidos.
+  else if (yoBloqueado(p)) accion = `<div class="status bad go" onclick="A.tab('cuenta')">🚫 Debes ${money(S.d.saldo.deudaBloqueo)}: más de ${S.d.config.maxPartidosDeuda} partidos.
       Para anotarte, paga e informa tu pago (o pide a un administrador que te habilite).</div>
     <button class="btn pri full big" onclick="A.pagar()">💸 Informar un pago</button>`;
   else accion = `<button class="btn pri full big" onclick="A.anotar('${p.id}')">${lleno ? '⏳ Anotarme en lista de espera' : '⚽ Me anoto'}</button>`;
-  const li = (i, cls) => `<li class="${i.jugadorId === me || i.invitadoPor === me ? 'me ' : ''}${cls || ''}">${avIns(i, 'xs')}${nombreListaAv(i)}${i.jugadorId === me ? '<span style="flex:none;padding-left:4px">(tú)</span>' : ''}${markPago(i, p)}</li>`;
+  // v3: tocar a un jugador abre su perfil (tocar una galleta, el de quien la invitó).
+  const li = (i, cls) => `<li class="tap ${i.jugadorId === me || i.invitadoPor === me ? 'me ' : ''}${cls || ''}" onclick="A.perfil('${i.galleta ? i.invitadoPor : i.jugadorId}')">${avIns(i, 'xs')}${nombreListaAv(i)}${i.jugadorId === me ? '<span style="flex:none;padding-left:4px">(tú)</span>' : ''}${markPago(i, p)}</li>`;
   // Mis galletas (si el admin las permite en este partido)
   const mias = L.filter(i => i.invitadoPor === me && activa(i));
   const galletas = p.galletas && !started && !agenda ? `<div class="galletas">
@@ -849,53 +1065,109 @@ function filasPago(pid) {
   const falta = cob.reduce((s, i) => s + (i.debe || 0), 0);
   return { cob, nocob, pag, rev, falta };
 }
-A.plantilla = pid => {
+const jugado = p => p.estado === 'cerrado' || (p.estado === 'abierto' && empezo(p));
+const histDe = pid => (S.d.historial || []).find(h => h.id === pid);
+/** Equipos (⚪ blanco / ⚫ negro) y marcador del partido. Cada jugador se puede tocar. */
+function bloqueEquipos(p) {
+  const L = insOf(p.id).filter(i => i.estado === 'titular' && EQ[i.equipo]);
+  if (!L.length && !p.goles) return '';
+  const col = e => `<div><div class="h">${EQ[e].e} ${EQ[e].t}${p.goles ? ` · ${p.goles[e === 'blanco' ? 0 : 1]} goles` : ''}</div>
+    ${L.filter(i => i.equipo === e).map(i => `<div class="j" onclick="A.perfil('${i.galleta ? i.invitadoPor : i.jugadorId}')">${avIns(i, 'xs')}<span>${esc(nombreIns(i))}</span></div>`).join('') || '<div class="small mute">—</div>'}</div>`;
+  return (p.goles ? `<div class="marcador"><span>⚪ Blanco</span><b>${p.goles[0]} – ${p.goles[1]}</b><span>Negro ⚫</span></div>` : '') +
+    (L.length ? `<div class="eqs">${col('blanco')}${col('negro')}</div>` : '');
+}
+/** El más crack y las notas del día (promedios anónimos). */
+function bloqueNotas(p) {
+  const h = histDe(p.id);
+  if (!h) return '';
+  const L = Object.entries(h.notas).filter(([, x]) => x[1]).sort((a, b) => b[1][0] - a[1][0] || b[1][1] - a[1][1]);
+  const cr = cracksDe(h);
+  if (!L.length && !cr.length) return '';
+  return `${cr.length ? `<div class="status" style="background:#fff4c2;color:#5a4300;margin-bottom:0">🏆 <b>El más crack del partido:</b> ${cr.map(id => pl(id, `${avatar(id, nombreDe(id), 'xs')}<b>${esc(nombreDe(id))}</b>`)).join(' y ')}
+      <span class="small">(${h.notas[cr[0]][2]} voto${h.notas[cr[0]][2] === 1 ? '' : 's'})</span></div>` : ''}
+    ${L.length ? `<details style="margin-top:8px"><summary>👑 Notas del partido (${L.length})</summary><div class="list" style="padding:0">${L.map(([id, x]) =>
+      `<div class="li tap" onclick="A.perfil('${id}')">${avatar(id, nombreDe(id), 'sm')}<div class="grow"><div class="t">${esc(nombreDe(id))}${cr.includes(id) ? ' 🏆' : ''}</div>
+        <div class="small mute">${x[1]} nota${x[1] === 1 ? '' : 's'}</div></div><span class="nota">👑 ${notaTxt(x[0])}</span></div>`).join('')}</div>
+      <p class="small mute" style="margin:6px 0 0">Las notas son anónimas: sólo se ve el promedio. Cuentan cuando el admin aprueba el pago de quien califica.</p></details>` : ''}`;
+}
+/** Botón para calificar / elegir equipo en este partido (si jugué y todavía puedo). */
+function bloqueCalificar(p) {
+  const x = porCalificar().find(c => c.h.id === p.id), voto = (S.d.misVotos || {})[p.id];
+  const yo = insOf(p.id).find(i => i.jugadorId === S.d.me.id && i.estado === 'titular');
+  let h = '';
+  if (x && x.votar && yo) h = yo.pago === 'pagado' || yo.pago === 'revision'
+    ? `<button class="btn pri full" style="margin-top:12px" onclick="A.calificar('${p.id}')">👑 ¿Qué tan crack estuvieron tus compañeros?</button>`
+    : `<button class="btn pri full" style="margin-top:12px" onclick="A.pagar('${p.id}')">💸 Informa tu pago y califica a tus compañeros 👑</button>`;
+  else if (x && x.elegirEquipo && x.sinEquipo) h = `<button class="btn full" style="margin-top:12px" onclick="A.calificar('${p.id}')">⚪⚫ ¿En qué equipo jugaste?</button>`;
+  if (voto === 'pendiente') h += `<p class="small mute center" style="margin:8px 0 0">👑 Tu calificación se suma cuando se apruebe tu pago.</p>`;
+  else if (voto === 'cuenta') h += `<p class="small mute center" style="margin:8px 0 0">👑 Ya calificaste este partido. ¡Gracias!</p>`;
+  return h;
+}
+const FILTROS_PAGO = { pagado: 'Pagaron', anticipado: 'Pagaron por anticipado', revision: 'En revisión', debe: 'Deben' };
+/** v3: tocar "pagaron / en revisión / por cobrar" filtra la lista (tocar de nuevo la muestra completa). */
+A.filtroPago = k => {
+  S.filtroPago = S.filtroPago === k ? '' : (k || '');
+  const f = S.filtroPago;
+  document.querySelectorAll('#modal [data-pg]').forEach(e => e.hidden = !!f && e.dataset.pg !== f);
+  document.querySelectorAll('#modal .resumen [data-f]').forEach(e => e.classList.toggle('sel', !!f && e.dataset.f === f));
+  const hnt = document.getElementById('pg_hint');
+  if (hnt) {
+    const n = f ? document.querySelectorAll(`#modal [data-pg="${f}"]`).length : 0;
+    hnt.innerHTML = f ? `Mostrando: <b>${FILTROS_PAGO[f]}</b> (${n}) · <span class="pl" style="color:var(--priInk)" onclick="A.filtroPago('')">ver todos</span>` : '';
+  }
+};
+A.plantilla = (pid, filtro) => {
   const p = partidoById(pid);
   if (!p) return;
   const { cob, nocob, pag, rev, falta } = filasPago(pid), me = S.d.me.id, abierto = p.estado === 'abierto';
   const estado = abierto ? (empezo(p) ? 'Jugado · por cerrar' : 'Abierto') : p.estado === 'cerrado' ? '✅ Cerrado' : '🚫 Suspendido';
+  const h = histDe(pid), cr = h ? cracksDe(h) : [];
   const fila = i => {
     const k = pagoVisible(i, p), x = k ? PAGO[k] : null;
     const txt = !x ? '' : k === 'debe' || k === 'parcial' ? `${x.t} ${money(i.debe)}` : x.t;
-    const mio = i.jugadorId === me || i.invitadoPor === me;
-    const sub = [i.galleta ? `Galleta de ${esc(i.invitadoPorNombre)} · la paga ${i.invitadoPor === me ? 'tú' : esc(i.invitadoPorNombre)}` : '',
-      i.estado === 'cancelado_tarde' ? 'Canceló el mismo día' : ''].filter(Boolean).join(' · ');
-    return `<div class="li">${avIns(i, 'sm')}<div class="grow"><div class="t"${mio ? ' style="color:var(--priInk)"' : ''}>${esc(i.nombre)}${letraPos(i)}${i.jugadorId === me ? ' (tú)' : ''}</div>
+    const mio = i.jugadorId === me || i.invitadoPor === me, nt = h && h.notas[i.jugadorId];
+    const sub = [i.galleta ? `Galleta de ${pl(i.invitadoPor, esc(i.invitadoPorNombre))} · la paga ${i.invitadoPor === me ? 'tú' : esc(i.invitadoPorNombre)}` : '',
+      i.estado === 'cancelado_tarde' ? 'Canceló el mismo día' : '', EQ[i.equipo] ? EQ[i.equipo].e + ' ' + EQ[i.equipo].t : '',
+      nt && nt[1] ? '👑 ' + notaTxt(nt[0]) + (cr.includes(i.jugadorId) ? ' · 🏆 el más crack' : '') : ''].filter(Boolean).join(' · ');
+    return `<div class="li tap" data-pg="${k === 'parcial' ? 'debe' : k}" onclick="A.perfil('${i.galleta ? i.invitadoPor : i.jugadorId}')">${avIns(i, 'sm')}<div class="grow"><div class="t"${mio ? ' style="color:var(--priInk)"' : ''}>${esc(i.nombre)}${letraPos(i)}${i.jugadorId === me ? ' (tú)' : ''}</div>
       ${sub ? `<div class="small mute">${sub}</div>` : ''}</div>${x ? `<span class="pill ${x.c}">${x.e} ${txt}</span>` : '<span class="small mute">—</span>'}</div>`;
   };
   const videos = p.videos.map((v, k) => `<a class="btn pri full" style="display:block;text-align:center;text-decoration:none;margin-top:8px" href="${esc(v)}" target="_blank" rel="noopener">🎥 Ver video${p.videos.length > 1 ? ' ' + (k + 1) : ' del partido'}</a>`).join('');
+  const nV = Math.max(2, p.videos.length);
   const adm = isAdmin() ? `<details style="margin-top:14px"${p.estado === 'cerrado' && !p.videos.length ? ' open' : ''}><summary>🛠️ Opciones de administrador</summary>
-      ${p.estado === 'cerrado' ? `<div class="sub">Videos del partido (${p.videos.length})</div>
-        ${p.videos.map((v, k) => `<div class="li"><div class="grow small" style="word-break:break-all">${k + 1}. ${esc(v)}</div>
-          <button class="btn sm red" onclick="A.quitarVideo('${pid}',${k})">Quitar</button></div>`).join('')}
-        <label>Agregar link de video<input id="v_url" type="url" inputmode="url" maxlength="500" placeholder="https://youtube.com/…"></label>
-        <button class="btn full" style="margin-top:8px" onclick="A.agregarVideo('${pid}')">➕ Agregar video</button>` : ''}
+      ${p.estado !== 'suspendido' ? `<button class="btn full" style="margin-top:8px" onclick="A.equipos('${pid}')">⚪⚫ Equipos y resultado</button>` : ''}
+      ${jugado(p) ? `<div class="sub">🎥 Videos del partido</div>
+        ${[...Array(nV)].map((_, k) => `<label>Link video ${k + 1}<input id="v_url${k}" type="url" inputmode="url" maxlength="500" value="${esc(p.videos[k] || '')}" placeholder="https://youtube.com/…"></label>`).join('')}
+        <button class="btn full" style="margin-top:8px" onclick="A.guardarVideos('${pid}',${nV})">💾 Guardar videos</button>` : ''}
       ${abierto ? `<button class="btn full" style="margin-top:8px" onclick="A.gestionar('${pid}')">🛠️ Gestionar partido</button>`
         : `<button class="btn full" style="margin-top:8px" onclick="A.gestionarCerrado('${pid}')">🏦 Cambiar datos para transferir</button>`}</details>` : '';
   const mioSinPagar = cob.some(i => (i.jugadorId === me || i.invitadoPor === me) && i.pago !== 'pagado' && i.pago !== 'revision');
+  const caja = (f, cls, n, t) => `<div class="${cls}" data-f="${f}" role="button" onclick="A.filtroPago('${f}')"><b>${n}</b>${t}</div>`;
   modal(`<h2>${esc(p.nombre)}</h2>
     <p class="mute" style="margin:0">${fechaLarga(p.fecha)} · ${esc(p.hora)}${p.lugar ? ' · 📍 ' + esc(p.lugar) : ''}</p>
-    <p class="small mute" style="margin:4px 0 0">${estado} · ${money(p.precio)} por jugador · solo lectura</p>
+    <p class="small mute" style="margin:4px 0 0">${estado} · ${money(p.precio)} por jugador</p>
     ${videos}
     ${p.estado === 'suspendido' ? '<p class="status ok">Partido suspendido: no se le cobra a nadie.</p>' : `
+    ${bloqueEquipos(p)}${bloqueNotas(p)}${bloqueCalificar(p)}
+    <div class="sub">💰 Pagos</div>
     ${abierto ? `<div class="status info">💡 ${RECORDATORIO_ANTICIPADO}</div>
-      <div class="resumen"><div class="ok"><b>${pag}</b>pagaron por anticipado</div><div><b>${rev}</b>en revisión</div><div><b>${cob.length}</b>con cobro</div></div>`
-      : `<div class="resumen"><div class="ok"><b>${pag}</b>pagaron</div><div><b>${rev}</b>en revisión</div><div class="${falta > 0 ? 'bad' : 'ok'}"><b>${money(falta)}</b>por cobrar</div></div>`}
+      <div class="resumen">${caja('anticipado', 'ok', pag, 'pagaron por anticipado')}${caja('revision', '', rev, 'en revisión')}${caja('', '', cob.length, 'con cobro')}</div>`
+      : `<div class="resumen">${caja('pagado', 'ok', pag, 'pagaron')}${caja('revision', '', rev, 'en revisión')}${caja('debe', falta > 0 ? 'bad' : 'ok', money(falta), 'por cobrar')}</div>`}
+    <p class="small mute" id="pg_hint" style="margin:0 0 4px"></p>
     <div class="list" style="padding:0">${cob.length ? cob.map(fila).join('') : '<p class="mute">Nadie tiene cobro en este partido.</p>'}</div>
-    ${nocob.length ? `<div class="sub">Sin cobro</div><p class="small mute" style="margin:4px 0">${nocob.map(i => esc(nombreIns(i))).join(' · ')}</p>` : ''}
+    ${nocob.length && isAdmin() ? `<div class="sub">Sin cobro (sólo lo ven los admins)</div><p class="small mute" style="margin:4px 0">${nocob.map(i => pl(i.galleta ? '' : i.jugadorId, esc(nombreIns(i)))).join(' · ')}</p>` : ''}
     ${p.datosTransferencia ? `<details style="margin-top:10px"><summary>🏦 Datos para transferir</summary><pre class="datos">${esc(p.datosTransferencia)}</pre>
       <button class="btn sm" onclick="A.copiar(partidoById('${pid}').datosTransferencia)">📋 Copiar datos</button></details>` : ''}
     <button class="btn full" style="margin-top:12px" onclick="A.recordarPagos('${pid}')">📲 Enviar recordatorio de pago</button>
-    ${mioSinPagar ? `<button class="btn pri full" style="margin-top:8px" onclick="A.pagar()">${abierto ? '💵 Pagar por anticipado' : '💸 Informar mi pago'}</button>` : ''}
-    <p class="small mute center">Se actualiza sola cuando el administrador aprueba los pagos. Los pagos se descuentan primero de la deuda más antigua.</p>`}
+    ${mioSinPagar ? `<button class="btn pri full" style="margin-top:8px" onclick="A.pagar('${pid}')">${abierto ? '💵 Pagar por anticipado' : '💸 Informar mi pago'}</button>` : ''}
+    <p class="small mute center">Toca <b>pagaron</b>, <b>en revisión</b> o <b>por cobrar</b> para filtrar. Se actualiza sola cuando el administrador aprueba los pagos.
+      Los pagos se descuentan primero de la deuda más antigua.</p>`}
     ${adm}`);
+  S.ultimo = { t: 'al partido', f: () => A.plantilla(pid) };
+  S.filtroPago = '';
+  if (filtro) A.filtroPago(filtro);
 };
-A.agregarVideo = pid => {
-  const v = val('v_url');
-  if (!v) return toast('Pega el link del video', 'err');
-  act('videoPartido', { id: pid, videos: partidoById(pid).videos.concat([v]) }, () => A.plantilla(pid));
-};
-A.quitarVideo = (pid, k) => act('videoPartido', { id: pid, videos: partidoById(pid).videos.filter((v, i) => i !== k) }, () => A.plantilla(pid));
+A.guardarVideos = (pid, n) => act('videoPartido', { id: pid, videos: [...Array(n)].map((_, k) => val('v_url' + k)).filter(Boolean) }, () => A.plantilla(pid));
 const compartirTexto = t => {
   if (navigator.share && /Android|iPhone|iPad/i.test(navigator.userAgent)) navigator.share({ text: t }).catch(() => { });
   else open(wa(t), '_blank');
@@ -947,7 +1219,7 @@ function heroSaldo(s) {
     <div class="lbl">${d > 0 ? 'Debes' : d < 0 ? 'Saldo a favor' : 'Estás al día'}</div>
     <div class="big">${d === 0 ? '✅' : money(Math.abs(d))}</div>
     ${s.deudaGalletas > 0 ? `<div class="small">🍪 incluye ${money(s.deudaGalletas)} de tus galletas</div>` : ''}
-    ${s.porJugar > 0 ? `<div class="small">📅 Próximos partidos: ${money(s.porJugar)} (puedes pagarlos por anticipado)</div>` : ''}
+    ${s.porJugar > 0 ? `<div class="small${s === S.d.saldo ? ' go" style="cursor:pointer" onclick="A.tab(\'partidos\')' : ''}">📅 Próximos partidos: ${money(s.porJugar)} (puedes pagarlos por anticipado)</div>` : ''}
     ${s.pendiente > 0 ? `<div class="small">⏳ ${money(s.pendiente)} en revisión</div>` : ''}</div>`;
 }
 const deudaCerrada = j => j.deudaCerrada != null ? j.deudaCerrada : j.deuda;
@@ -957,7 +1229,9 @@ function rowMov(m, adminView) {
   const titulo = cargo ? (m.nota || 'Cargo') : 'Pago' + (m.metodo ? ' · ' + cap(m.metodo) : '');
   const pill = { pendiente: '<span class="pill pend">en revisión</span>', rechazado: '<span class="pill rech">rechazado</span>', anulado: '<span class="pill anul">anulado</span>' }[m.estado] || '';
   const sub = [fechaHora(m.fecha), !cargo && m.nota ? esc(m.nota) : ''].filter(Boolean).join(' · ');
-  return `<div class="li"><div class="grow"><div class="t">${esc(titulo)}${pill}</div><div class="small mute">${sub}</div>
+  // v3: el cargo de un partido lleva al partido.
+  const tit = m.partidoId && partidoById(m.partidoId) ? `<span class="pl go" onclick="A.plantilla('${m.partidoId}')">${esc(titulo)}</span>` : esc(titulo);
+  return `<div class="li"><div class="grow"><div class="t">${tit}${pill}</div><div class="small mute">${sub}</div>
       ${m.comprobante || (adminView && !muerto) ? `<div class="row" style="gap:4px;margin-top:4px">
         ${m.comprobante ? `<button class="btn sm" onclick="A.verComp('${m.id}')">📎 Comprobante</button>` : ''}
         ${adminView && !muerto ? `<button class="btn sm" onclick="A.anular('${m.id}','${m.jugadorId}')">Anular</button>` : ''}</div>` : ''}</div>
@@ -985,7 +1259,7 @@ function viewCuenta() {
     (s.porJugar > 0 ? `<div class="status info">💡 ${RECORDATORIO_ANTICIPADO}</div>` : '') + `
     <button class="btn pri full big" onclick="A.pagar()">💸 Informar un pago</button>
     ${S.datos.length ? `<h3 class="sec">Datos para transferir</h3>` + S.datos.map((g, k) => `<div class="card">
-      ${g.partidos.length ? `<div class="small mute">Partido${g.partidos.length > 1 ? 's' : ''}: ${g.partidos.map(p => fechaCorta(p.fecha)).join(' · ')}</div>` : ''}
+      ${g.partidos.length ? `<div class="small mute">Partido${g.partidos.length > 1 ? 's' : ''}: ${g.partidos.map(p => `<span class="pl" style="color:var(--priInk);font-weight:600" onclick="A.plantilla('${p.id}')">${fechaCorta(p.fecha)}</span>`).join(' · ')}</div>` : ''}
       <pre class="datos">${esc(g.texto)}</pre><button class="btn sm" onclick="A.copiar(S.datos[${k}].texto)">📋 Copiar datos</button></div>`).join('') : ''}
     <h3 class="sec">Historial</h3>
     <div class="card list">${movs.length ? movs.map(m => rowMov(m, false)).join('') : '<p class="mute center">Aún no tienes movimientos.</p>'}</div>
@@ -999,7 +1273,66 @@ A.verDatos = pid => {
   modal(`<h2>${fechaLarga(p.fecha)}</h2><p class="mute">Datos para transferir de este partido</p><pre class="datos">${esc(p.datosTransferencia)}</pre>
     <button class="btn pri full" onclick="A.copiar(partidoById('${pid}').datosTransferencia)">📋 Copiar datos</button>`);
 };
-A.pagar = () => {
+/* ---------- v3: calificar (coronas de crack) y elegir equipo ----------
+ * Aparece al informar un pago (y en el partido, para quien ya lo pagó). La nota es anónima y se suma cuando el admin aprueba el pago. */
+let CAL = null;   // { pid, notas: { id: 1-5 }, crack: id, equipo }
+function cajaCalificar(pid) {
+  const L = porCalificar();
+  if (!L.length) { CAL = null; return ''; }
+  const x = L.find(c => c.h.id === pid) || L[0], h = x.h, me = S.d.me.id;
+  CAL = { pid: h.id, notas: {}, crack: '', equipo: h.equipo[me] || '' };
+  const compas = h.jugaron.filter(id => id !== me).sort((a, b) => {
+    const ea = h.equipo[a] === CAL.equipo ? 0 : 1, eb = h.equipo[b] === CAL.equipo ? 0 : 1;
+    return ea - eb || nombreDe(a).localeCompare(nombreDe(b));
+  });
+  const fila = id => `<div class="li" data-cal="${id}">${avatar(id, nombreDe(id), 'sm')}<div class="grow"><div class="t">${esc(nombreDe(id))}
+      ${EQ[h.equipo[id]] ? `<span class="small">${EQ[h.equipo[id]].e}</span>` : ''}</div>
+      <div class="coronas">${[1, 2, 3, 4, 5].map(n => `<button data-n="${n}" aria-label="${n} corona${n > 1 ? 's' : ''}" onclick="A.corona('${id}',${n})">👑</button>`).join('')}</div></div>
+      <button class="mvp" title="El más crack" aria-label="Votar como el más crack" onclick="A.votoCrack('${id}')">🏆</button></div>`;
+  return `<div class="calbox" id="cal_box">
+    ${L.length > 1 ? `<label>Partido<select id="cal_pid" onchange="A.cambiarPartidoCal(this.value)">${L.map(c => `<option value="${c.h.id}" ${c.h.id === h.id ? 'selected' : ''}>${esc(c.h.nombre)} · ${fechaCorta(c.h.fecha)}</option>`).join('')}</select></label>`
+      : `<div class="sub" style="margin-top:10px">⚽ ${esc(h.nombre)} · ${fechaCorta(h.fecha)}</div>`}
+    ${x.elegirEquipo ? `<label>¿En qué equipo jugaste?</label><div class="seg eq" id="cal_eq">${Object.keys(EQ).map(e =>
+      `<button class="${CAL.equipo === e ? 'on' : ''}" data-v="${e}" onclick="A.segT(this);CAL.equipo=segVal('cal_eq')">${EQ[e].e} ${EQ[e].t}</button>`).join('')}</div>` : ''}
+    ${x.votar ? `<h3 style="margin:16px 0 2px;font-size:17px">👑 ¿Qué tan crack estuvieron tus compañeros?</h3>
+      <p class="small mute" style="margin:0">De 1 a 5 coronas de crack. Toca 🏆 para votar por <b>el más crack del partido</b>.
+        Es anónimo${S.d.me.rol === 'admin' ? '' : ' y se suma cuando el admin apruebe tu pago'}. Puedes dejar a alguien sin nota.</p>
+      <div class="list" style="padding:0">${compas.map(fila).join('') || '<p class="mute small">No hay compañeros para calificar.</p>'}</div>`
+      : '<p class="small mute">👑 Ya calificaste este partido.</p>'}
+  </div>`;
+}
+A.cambiarPartidoCal = pid => { const b = document.getElementById('cal_box'); if (b) b.outerHTML = cajaCalificar(pid); };
+A.corona = (id, n) => {
+  CAL.notas[id] = CAL.notas[id] === n ? 0 : n;   // tocar la misma la quita
+  document.querySelectorAll(`[data-cal="${id}"] .coronas button`).forEach(b => b.classList.toggle('on', Number(b.dataset.n) <= CAL.notas[id]));
+};
+A.votoCrack = id => {
+  CAL.crack = CAL.crack === id ? '' : id;
+  document.querySelectorAll('[data-cal] .mvp').forEach(b => b.classList.toggle('on', b.closest('[data-cal]').dataset.cal === CAL.crack));
+};
+/** Lo que se manda al servidor (null si no eligió nada). */
+function votoArg() {
+  if (!CAL) return null;
+  const notas = {};
+  Object.keys(CAL.notas).forEach(id => { if (CAL.notas[id]) notas[id] = CAL.notas[id]; });
+  const x = porCalificar().find(c => c.h.id === CAL.pid);
+  const equipo = x && x.elegirEquipo && CAL.equipo && CAL.equipo !== x.h.equipo[S.d.me.id] ? CAL.equipo : '';
+  return Object.keys(notas).length || CAL.crack || equipo ? { partidoId: CAL.pid, notas, crack: CAL.crack, equipo } : null;
+}
+/** Calificar / elegir equipo sin informar un pago (quien ya pagó ese partido o lo tiene en revisión). */
+A.calificar = pid => {
+  const caja = cajaCalificar(pid);
+  if (!caja) return toast('No tienes partidos por calificar', 'err');
+  modal(`<h2>👑 Coronas de crack</h2><p class="mute small" style="margin:0">Vota por el más crack del partido.</p>${caja}
+    <button class="btn pri full big" style="margin-top:16px" onclick="A.enviarVoto()">Guardar</button>`);
+};
+A.enviarVoto = () => {
+  const v = votoArg();
+  if (!v) return toast('Califica a alguien, vota por el más crack o elige tu equipo', 'err');
+  act('calificar', v, () => { if (partidoById(v.partidoId)) A.plantilla(v.partidoId); });
+};
+/** Informar un pago. pid (opcional) = el partido que se propone calificar. */
+A.pagar = pid => {
   const d = S.d.saldo.deuda - S.d.saldo.pendiente;
   modal(`<h2>Informar un pago</h2><p class="mute small">El administrador lo revisará y quedará descontado de tu deuda.</p>
     <label>Monto${inputMonto('p_monto', d > 0 ? d : '')}</label>
@@ -1007,12 +1340,14 @@ A.pagar = () => {
     <div class="seg" id="p_met"><button class="on" data-v="transferencia" onclick="A.seg(this)">🏦 Transferencia</button><button data-v="efectivo" onclick="A.seg(this)">💵 Efectivo</button></div>
     ${campoArchivo('Comprobante <span class="small">(obligatorio en transferencias)</span>')}
     <label>Nota (opcional)<input id="p_nota" maxlength="200" placeholder="Ej: pago de 2 partidos"></label>
+    ${cajaCalificar(typeof pid === 'string' ? pid : '')}
     <button class="btn pri full big" style="margin-top:16px" onclick="A.enviarPago()">Enviar pago</button>`);
 };
 A.enviarPago = () => {
   const metodo = segVal('p_met');
   if (metodo === 'transferencia' && !FILE) return toast('Adjunta el comprobante de la transferencia', 'err');
-  act('informarPago', { monto: val('p_monto'), metodo, nota: val('p_nota'), archivo: archivoArg() });
+  const partido = votoArg();
+  act('informarPago', Object.assign({ monto: val('p_monto'), metodo, nota: val('p_nota'), archivo: archivoArg() }, partido ? { partido } : {}));
 };
 
 /* ---------- perfil ---------- */
@@ -1025,6 +1360,7 @@ function viewPerfil() {
       <div class="mute">${esc(fmtTel(me.telefono))} ${me.rol === 'admin' ? '<span class="tag">ADMIN</span>' : ''}</div></div></div>
       <div class="btns"><button class="btn sm" onclick="A.elegirFoto()">📷 ${conFoto ? 'Cambiar foto o logo' : 'Poner foto o logo'}</button>
         ${conFoto ? `<button class="btn sm red" style="flex:0 0 auto" onclick="A.quitarMiFoto()">Quitar</button>` : ''}</div>
+      <button class="btn sm full" style="margin-top:8px" onclick="A.perfil(S.d.me.id)">👁️ Ver mi perfil (como lo ven los demás)</button>
       <input type="file" id="ft_file" accept="image/*" hidden onchange="A.fotoElegida(this)">
       <p class="small mute">Tu foto o logo aparece junto a tu nombre en las listas. Ingresas con tu nombre y tu teléfono; si cambias de número, avísale a un administrador.</p></div>
     <h3 class="sec">Mi ficha de jugador</h3>${formFicha(me)}
@@ -1076,7 +1412,8 @@ A.guardarFicha = () => act('guardarPerfil', { nacimiento: val('pf_nac'), altura:
 A.notifs = () => {
   const L = S.d.notificaciones || [];
   modal(`<h2>🔔 Notificaciones</h2>
-    ${L.length ? `<div>${L.map(n => `<div class="notif${n.leida ? '' : ' nueva'}"><div class="t">${esc(n.texto)}</div><div class="small mute">${fechaHora(n.creado)}</div></div>`).join('')}</div>`
+    ${L.length ? `<div>${L.map(n => `<div class="notif${n.leida ? '' : ' nueva'}"${n.partidoId && partidoById(n.partidoId) ? ` style="cursor:pointer" onclick="A.plantilla('${n.partidoId}')"` : ''}>
+        <div class="t">${esc(n.texto)}${n.partidoId && partidoById(n.partidoId) ? ' <span class="mute">›</span>' : ''}</div><div class="small mute">${fechaHora(n.creado)}</div></div>`).join('')}</div>`
       : '<p class="mute">No tienes notificaciones. Cuando cierren un partido que debas, te avisamos aquí.</p>'}
     ${S.d.saldo.deuda > S.d.saldo.pendiente ? `<button class="btn pri full" style="margin-top:12px" onclick="closeModal();A.tab('cuenta');A.pagar()">💸 Informar un pago</button>` : ''}
     ${PUSH === 'off' ? `<button class="btn full" style="margin-top:8px" onclick="A.activarNotif()">Recibirlas en el celular</button>` : ''}`);
@@ -1187,10 +1524,10 @@ const nombreJ = id => { const j = jugadorById(id); return j ? j.nombre : '?'; };
 function admPagos() {
   const L = S.d.movimientos.filter(m => m.estado === 'pendiente').sort((a, b) => a.fecha.localeCompare(b.fecha));
   if (!L.length) return `<div class="card empty"><div class="e">🎉</div><p><b>No hay pagos por revisar</b></p><p class="small">Cuando un jugador informe un pago aparecerá aquí.</p></div>`;
-  return L.map(m => `<div class="card"><div class="row"><div class="grow"><div class="t" style="font-weight:700;font-size:18px">${esc(nombreJ(m.jugadorId))}</div>
+  return L.map(m => `<div class="card"><div class="row">${pl(m.jugadorId, avatar(m.jugadorId, nombreJ(m.jugadorId), 'sm'))}<div class="grow"><div class="t" style="font-weight:700;font-size:18px">${pl(m.jugadorId, esc(nombreJ(m.jugadorId)))}</div>
       <div class="small mute">${cap(m.metodo)} · ${fechaHora(m.fecha)}</div>${m.nota ? `<div class="small">“${esc(m.nota)}”</div>` : ''}</div>
       <div class="amt pos" style="font-size:22px">${money(m.monto)}</div></div>
-      <div class="small mute" style="margin-top:6px">Deuda actual: ${money((jugadorById(m.jugadorId) || {}).deuda)}</div>
+      <div class="small mute go" style="margin-top:6px" onclick="A.jugador('${m.jugadorId}')">Deuda actual: ${money((jugadorById(m.jugadorId) || {}).deuda)}</div>
       <div class="btns">${m.comprobante ? `<button class="btn" onclick="A.verComp('${m.id}')">📎 Ver</button>` : '<span class="small mute" style="align-self:center">Sin comprobante</span>'}
       <button class="btn red" onclick="A.rechazar('${m.id}')">Rechazar</button><button class="btn pri" onclick="A.aprobar('${m.id}')">Aprobar</button></div></div>`).join('');
 }
@@ -1230,8 +1567,9 @@ A.jugador = id => {
   const cobro = `Hola ${j.nombre} 👋 Tienes una deuda de ${money(deudaCerrada(j))} en ${S.d.config.nombreGrupo}. Puedes pagar e informar tu pago aquí: ${appUrl()}`;
   const ficha = fichaTxt(j);
   const maxP = S.d.config.maxPartidosDeuda;
-  modal(`<div class="row">${avatar(j.id, j.nombre, 'lg')}<div class="grow"><h2>${esc(j.nombre)}</h2><p class="mute" style="margin:0">📞 ${esc(fmtTel(j.telefono))} ${j.rol === 'admin' ? '<span class="tag">ADMIN</span>' : ''}
+  modal(`<div class="row">${pl(id, avatar(j.id, j.nombre, 'lg'))}<div class="grow"><h2>${pl(id, esc(j.nombre))}</h2><p class="mute" style="margin:0">📞 ${esc(fmtTel(j.telefono))} ${j.rol === 'admin' ? '<span class="tag">ADMIN</span>' : ''}
       · ${j.notificaciones ? '🔔 con notificaciones' : '🔕 sin notificaciones'}</p>
+      <button class="btn sm link" style="padding:4px 0" onclick="A.perfil('${id}')">👤 Ver perfil y estadísticas</button>
       ${tieneFoto(id) ? `<button class="btn sm link" style="padding:4px 0" onclick="A.quitarFotoDe('${id}')">🗑️ Quitar su foto</button>` : ''}</div></div>
     ${ficha.length ? `<div class="ficha">${ficha.map(f => `<span class="chip">${esc(f)}</span>`).join('')}</div>` : '<p class="small mute">Aún no completa su ficha de jugador.</p>'}
     <div style="margin-top:12px">${heroSaldo(j)}</div>
@@ -1249,6 +1587,7 @@ A.jugador = id => {
       <button class="btn full" style="margin-top:10px" onclick="act('editarJugador',{id:'${id}',nombre:val('e_nombre'),telefono:val('e_tel')},()=>A.jugador('${id}'))">Guardar nombre y teléfono</button>
       <button class="btn sm red" style="margin-top:10px" onclick="act('editarJugador',{id:'${id}',activo:${j.activo === 'si' ? 'false' : 'true'}})">${j.activo === 'si' ? 'Desactivar cuenta' : 'Activar cuenta'}</button>
       </details>`}`);
+  S.ultimo = { t: 'a su cuenta', f: () => A.jugador(id) };
 };
 A.movAdmin = (id, tipo) => {
   const j = jugadorById(id);
@@ -1297,6 +1636,8 @@ function formPartido(p) {
     <label>Se puede agendar desde <span class="small">(opcional · vacío = desde ya)</span><input id="n_abre" type="date" value="${esc(p.abreEl || '')}"></label>
     <label class="li" style="margin:8px 0 0;color:var(--ink);font-weight:400"><input type="checkbox" id="n_gal" ${p.galletas ? 'checked' : ''}>
       <div class="grow"><div class="t">🍪 Permitir galletas</div><div class="small mute">Cada jugador puede invitar hasta ${GALLETAS_MAX} (y las paga él).</div></div></label>
+    <label class="li" style="margin:0;color:var(--ink);font-weight:400"><input type="checkbox" id="n_eq" ${p.equipos !== 'admin' ? 'checked' : ''}>
+      <div class="grow"><div class="t">⚪⚫ Los jugadores eligen su equipo al pagar</div><div class="small mute">Si lo desmarcas, sólo los admins arman los equipos (blanco y negro). Igual puedes corregirlos siempre.</div></div></label>
     <label>Nota (opcional)<input id="n_nota" maxlength="200" value="${esc(p.nota || '')}" placeholder="Ej: traer camiseta blanca y oscura"></label>
     ${campoDatos('n_datos', p.datosTransferencia)}`;
 }
@@ -1309,14 +1650,16 @@ A.hintPrecio = () => {
   h.innerHTML = cupo && precio ? 'Si juegan ' + cupo + ': ' + cuentaCancha(cupo, precio, costo) : '';
 };
 const datosForm = () => ({ nombre: val('n_nombre'), fecha: val('n_fecha'), hora: val('n_hora'), lugar: val('n_lugar'), costoTotal: val('n_costo'), cupo: val('n_cupo'),
-  precio: val('n_precio'), nota: val('n_nota'), datosTransferencia: val('n_datos'), abreEl: val('n_abre'), galletas: !!(document.getElementById('n_gal') || {}).checked });
+  precio: val('n_precio'), nota: val('n_nota'), datosTransferencia: val('n_datos'), abreEl: val('n_abre'), galletas: !!(document.getElementById('n_gal') || {}).checked,
+  equipos: (document.getElementById('n_eq') || { checked: true }).checked ? '' : 'admin' });
 A.nuevoPartido = () => {
   const c = S.d.config;
   const ult = S.d.partidos.slice().sort(asc).pop();
   let fecha = ult ? addDays(ult.fecha, 7) : S.d.hoy;
   while (fecha < S.d.hoy) fecha = addDays(fecha, 7);
   const base = { nombrePropio: ult ? ult.nombrePropio : '', fecha, hora: ult ? ult.hora : c.hora, lugar: ult ? ult.lugar : c.lugar, costoTotal: c.costoCancha, cupo: c.cupo,
-    precio: precioDe(c.costoCancha), datosTransferencia: c.datosTransferencia, abreEl: '', galletas: ult ? ult.galletas : false };
+    precio: precioDe(c.costoCancha), datosTransferencia: c.datosTransferencia, abreEl: '', galletas: ult ? ult.galletas : false,
+    equipos: ult ? ult.equipos : 'jugadores' };
   modal(`<h2>Nuevo partido</h2>${formPartido(base)}
     <button class="btn pri full big" style="margin-top:16px" onclick="act('crearPartido', datosForm())">Crear partido</button>`);
   A.hintPrecio();
@@ -1332,7 +1675,8 @@ A.gestionar = pid => {
   modal(`<h2>${fechaLarga(p.fecha)} · ${esc(p.hora)}</h2><p class="mute">${activos.filter(i => i.estado === 'titular').length}/${p.cupo} titulares · ${money(p.precio)} c/u</p>
     <div class="btns" style="margin-top:4px"><button class="btn" onclick="A.editarPartido('${pid}')">✏️ Editar partido</button>
       <button class="btn pri" onclick="A.cerrar('${pid}')">✅ Cerrar partido</button></div>
-    <h3 class="sec">Inscritos</h3><div class="list" style="padding:0">${L.length ? L.map(i => `<div class="li"><div class="grow">${nombreLista(i)} ${etq[i.estado]}</div>
+    <div class="btns"><button class="btn sm" onclick="A.equipos('${pid}')">⚪⚫ Equipos${empezo(p) ? ' y resultado' : ''}</button><button class="btn sm" onclick="A.plantilla('${pid}')">💰 Pagos y detalle</button></div>
+    <h3 class="sec">Inscritos</h3><div class="list" style="padding:0">${L.length ? L.map(i => `<div class="li"><div class="grow">${pl(i.galleta ? i.invitadoPor : i.jugadorId, nombreLista(i))} ${etq[i.estado]}</div>
       ${i.estado === 'titular' || i.estado === 'espera' ? `<button class="btn sm" onclick="act('adminQuitar',{partidoId:'${pid}',jugadorId:'${i.jugadorId}'},()=>A.gestionar('${pid}'))">Quitar</button>` : ''}</div>`).join('') : '<p class="mute">Nadie anotado todavía.</p>'}</div>
     ${libres.length ? `<label>Anotar a un jugador</label><div class="row"><select id="g_add" class="grow">${libres.map(j => `<option value="${j.id}">${esc(j.nombre)}</option>`).join('')}</select>
       <button class="btn" style="margin-top:6px" onclick="act('adminInscribir',{partidoId:'${pid}',jugadorId:val('g_add')},()=>A.gestionar('${pid}'))">Anotar</button></div>` : ''}
@@ -1365,7 +1709,7 @@ A.cerrar = pid => {
   modal(`<h2>Cerrar partido</h2><p class="mute">Los anotados ya tienen cargado <b>${money(p.precio)}</b>. Marca quiénes pagan: vienen marcados los titulares
     y los que cancelaron el mismo día. <b>Si desmarcas a alguien, se le anula el cobro.</b></p>
     <div class="list" style="padding:0">${L.map(i => `<label class="li" style="margin:0;color:var(--ink);font-weight:400"><input type="checkbox" class="cb" value="${i.jugadorId}" ${i.estado === 'titular' || i.estado === 'cancelado_tarde' ? 'checked' : ''} onchange="A.totCierre(${p.precio},${p.costoTotal || 0})">
-      <div class="grow"><div class="t">${esc(nombreIns(i))}</div><div class="small mute">${lbl[i.estado]}${i.galleta ? ' · galleta de ' + esc(i.invitadoPorNombre) + ' (la paga él)' : ''}</div></div></label>`).join('')}</div>
+      <div class="grow"><div class="t">${pl(i.galleta ? '' : i.jugadorId, esc(nombreIns(i)))}</div><div class="small mute">${lbl[i.estado]}${i.galleta ? ' · galleta de ' + pl(i.invitadoPor, esc(i.invitadoPorNombre)) + ' (la paga él)' : ''}</div></div></label>`).join('')}</div>
     <p id="c_tot" class="center"></p>
     <button class="btn pri full big" onclick="act('cerrarPartido',{id:'${pid}',cobrar:[...document.querySelectorAll('.cb:checked')].map(e=>e.value)})">Confirmar cierre</button>
     <p class="small mute center">Esto no se puede deshacer, pero puedes anular cargos individuales desde la ficha del jugador.</p>`);
@@ -1376,6 +1720,141 @@ A.totCierre = (precio, costo) => {
   document.getElementById('c_tot').innerHTML = `Pagan ${n} jugador${n === 1 ? '' : 'es'}:<br>${cuentaCancha(n, precio, costo || 0)}`;
 };
 A.suspender = async pid => { if (await ask('¿Suspender partido?', 'Se anula el cobro de todos los anotados y desaparece de los partidos abiertos.', 'Suspender', true)) act('suspenderPartido', { id: pid }); };
+
+/* ---------- v3: equipos y resultado (admin; partidos abiertos y cerrados) ---------- */
+A.equipos = pid => {
+  const p = partidoById(pid);
+  if (!p) return;
+  const L = insOf(pid).filter(i => i.estado === 'titular');
+  const seg = i => `<div class="seg eq" data-j="${i.jugadorId}" style="flex:0 0 112px;margin:0">${Object.keys(EQ).map(e =>
+    `<button class="${i.equipo === e ? 'on' : ''}" data-v="${e}" onclick="A.segT(this)" aria-label="${EQ[e].t}">${EQ[e].e}</button>`).join('')}</div>`;
+  modal(`<h2>⚪⚫ Equipos y resultado</h2><p class="mute small" style="margin:0">${esc(p.nombre)} · ${fechaLarga(p.fecha)}</p>
+    ${jugado(p) ? `<div class="grid2"><label>⚪ Goles Blanco<input id="eq_gb" type="text" inputmode="numeric" maxlength="2" value="${p.goles ? p.goles[0] : ''}" placeholder="0"></label>
+      <label>⚫ Goles Negro<input id="eq_gn" type="text" inputmode="numeric" maxlength="2" value="${p.goles ? p.goles[1] : ''}" placeholder="0"></label></div>
+      <p class="small mute" style="margin:6px 0 0">Deja ambos vacíos si no hay resultado.</p>`
+      : '<p class="status info small">El resultado se pone cuando el partido ya se jugó. Los equipos los puedes armar desde ya.</p>'}
+    <div class="row" style="margin-top:14px"><div class="sub grow" style="margin:0">Jugadores (${L.length})</div>
+      ${L.length > 1 ? `<button class="btn sm" onclick="A.sortearEquipos()">🎲 Sortear</button>` : ''}</div>
+    <div class="list" style="padding:0">${L.map(i => `<div class="li">${avIns(i, 'sm')}<div class="grow"><div class="t">${pl(i.galleta ? '' : i.jugadorId, esc(nombreIns(i)))}${letraPos(i)}</div></div>${seg(i)}</div>`).join('')
+      || '<p class="mute">Nadie anotado todavía.</p>'}</div>
+    <p class="small mute">Toca de nuevo un color para dejarlo sin equipo.${p.equipos !== 'admin' ? ' Los jugadores también eligen el suyo al informar su pago.' : ' En este partido sólo los admins arman los equipos.'}</p>
+    <button class="btn pri full big" style="margin-top:8px" onclick="A.guardarEquipos('${pid}')">Guardar</button>`);
+};
+/** Reparte al azar: mitad blanco, mitad negro. */
+A.sortearEquipos = () => {
+  const S2 = [...document.querySelectorAll('#modal [data-j]')].sort(() => Math.random() - .5);
+  S2.forEach((s, k) => s.querySelectorAll('button').forEach(b => b.classList.toggle('on', b.dataset.v === (k % 2 ? 'negro' : 'blanco'))));
+};
+A.guardarEquipos = pid => {
+  const equipos = {};
+  document.querySelectorAll('#modal [data-j]').forEach(s => { const b = s.querySelector('button.on'); equipos[s.dataset.j] = b ? b.dataset.v : ''; });
+  const args = { id: pid, equipos };
+  if (document.getElementById('eq_gb')) { args.golesBlanco = val('eq_gb'); args.golesNegro = val('eq_gn'); }
+  act('equiposPartido', args, () => A.plantilla(pid));
+};
+
+/* =====================================================================
+ *  v3 · Pichanga: el grupo, sus jugadores, el top 3 y las estadísticas
+ * ===================================================================== */
+const MEDALLA = ['🥇', '🥈', '🥉'];
+const filaRk = (k, id, der, sub) => `<div class="li tap" onclick="A.perfil('${id}')"><span class="pos">${k < 3 ? MEDALLA[k] : k + 1}</span>${avatar(id, nombreDe(id), 'sm')}
+  <div class="grow"><div class="t">${esc(nombreDe(id))}</div>${sub ? `<div class="small mute">${sub}</div>` : ''}</div>${der}</div>`;
+const plural = (n, s, p) => n + ' ' + (n === 1 ? s : (p || s + 's'));
+/** Lista con los 3 primeros a la vista y el resto en "Ver todos". */
+function top3(L, fila, vacio) {
+  if (!L.length) return `<p class="small mute" style="margin:8px 0">${vacio}</p>`;
+  return L.slice(0, 3).map(fila).join('') + (L.length > 3 ? `<details><summary>Ver todos (${L.length})</summary>${L.slice(3).map((x, k) => fila(x, k + 3)).join('')}</details>` : '');
+}
+function viewPichanga() {
+  const c = S.d.config, logo = fotoDe(LOGO_ID), per = S.rkPer || 'semana';
+  const js = (S.d.plantel || []).filter(j => j.activo).sort((a, b) => a.nombre.localeCompare(b.nombre));
+  const H = S.d.historial || [];
+  const rkH = ranking('historico'), top = rkH.slice(0, 3);
+  const pod = (r, k) => r ? `<div class="p${k + 1}" onclick="A.perfil('${r.id}')">${avatar(r.id, nombreDe(r.id), k ? 'lg' : 'xl')}
+      <span class="md">${MEDALLA[k]}</span><div class="nm">${esc(nombreDe(r.id))}</div><div class="vl">👑 ${notaTxt(r.prom)}</div></div>` : '<div style="background:none"></div>';
+  const cs = cracksPeriodo('semana')[0];
+  const sinNotas = 'Aún no hay calificaciones. Se suman cuando los jugadores informan su pago y el admin lo aprueba 👑';
+  return `<div class="pch">${isAdmin() ? `<button class="btn sm ed" onclick="A.editarPichanga()">✏️ Editar</button>` : ''}
+      <div class="lg" ${isAdmin() ? 'style="cursor:pointer" onclick="A.editarPichanga()"' : ''}>${logo ? `<img src="${esc(logo)}" alt="Logo">` : '🏟️'}</div>
+      <h2>${esc(c.nombreGrupo)}</h2>
+      <div class="small" style="opacity:.9;margin-top:4px">👥 ${plural(js.length, 'jugador', 'jugadores')} · ⚽ ${plural(H.length, 'partido jugado', 'partidos jugados')}</div></div>
+
+    <h3 class="sec">🏆 Top 3 de la pichanga</h3>
+    <div class="card">${top.length ? `<div class="podio">${pod(top[1], 1)}${pod(top[0], 0)}${pod(top[2], 2)}</div>
+      <p class="small mute center" style="margin:10px 0 0">Promedio de coronas de crack de todos los partidos. La 👑 la lleva el 1° del ranking de la semana.</p>` : `<p class="small mute center">${sinNotas}</p>`}</div>
+
+    <h3 class="sec">👑 Crack de la semana</h3>
+    <div class="card">${cs ? `<div class="crack" onclick="A.perfil('${cs.id}')">${avatar(cs.id, nombreDe(cs.id), 'lg')}<div class="grow">
+        <div class="t2">${esc(nombreDe(cs.id))}</div><div class="small mute">🏆 ${plural(cs.v, 'voto')} como el más crack · ${periodoTxt('semana')}</div></div><span class="mute">›</span></div>`
+      : '<p class="small mute" style="margin:0">Todavía nadie recibe votos como el más crack esta semana (de lunes a domingo).</p>'}</div>
+
+    <h3 class="sec">📊 Ranking de coronas</h3>
+    <div class="card"><div class="seg" style="margin:0 0 6px">${Object.keys(PERIODOS).map(k => `<button class="${per === k ? 'on' : ''}" onclick="A.rkPer('${k}')">${PERIODOS[k].t}</button>`).join('')}</div>
+      <div class="small mute center">${periodoTxt(per)}</div>
+      <div class="rk">${top3(ranking(per), (r, k) => filaRk(k, r.id, `<span class="nota">👑 ${notaTxt(r.prom)}</span>`, plural(r.pj, 'partido') + ' · ' + plural(r.votos, 'nota')), sinNotas)}</div></div>
+
+    <h3 class="sec">🏆 Más veces crack</h3>
+    <div class="card rk">${top3(vecesCrack(), (r, k) => filaRk(k, r.id, `<span class="nota">🏆 ${r.v}</span>`, plural(r.v, 'vez', 'veces') + ' el más crack del partido'), 'Aún nadie ha sido elegido el más crack de un partido.')}</div>
+
+    <h3 class="sec">⚽ Ganadores</h3>
+    <div class="card rk">${top3(ganadores(), (r, k) => filaRk(k, r.id, `<span class="nota">${r.G} G</span>`, `${plural(r.G, 'ganado')} · ${plural(r.E, 'empatado')} · ${plural(r.P, 'perdido')}`),
+      'Cuando los partidos tengan equipos (⚪ blanco / ⚫ negro) y resultado, aquí verás quién gana más.')}</div>
+
+    <h3 class="sec">👥 Jugadores (${js.length})</h3>
+    <div class="card gridj">${js.map(j => `<div onclick="A.perfil('${j.id}')">${avatar(j.id, j.nombre, 'lg')}<div class="nm">${esc(j.nombre)}</div></div>`).join('')}</div>
+    <p class="small mute center">Toca a cualquier jugador para ver su perfil. Las notas son anónimas: nadie ve quién calificó a quién.</p>`;
+}
+A.rkPer = k => { S.rkPer = k; render(); };
+
+/** Perfil de un jugador: lo pueden ver todos. Los admins además pueden administrar su cuenta. */
+A.perfil = id => {
+  const j = plantelById(id);
+  if (!j) return;
+  const volver = S.ultimo;   // la hoja que estaba abierta (ej: el partido) para poder volver
+  const s = statsJugador(id), pos = ranking('historico').findIndex(r => r.id === id), top = id === mejorEvaluado();
+  const ficha = [j.edad != null ? j.edad + ' años' : ''].concat(fichaTxt(Object.assign({}, j, { nacimiento: '' }))).filter(Boolean);
+  const fila = h => {
+    const e = h.equipo[id], r = resultadoDe(h, id), x = h.notas[id], cr = cracksDe(h).includes(id);
+    return `<div class="li${partidoById(h.id) ? ' tap" onclick="A.plantilla(\'' + h.id + '\')' : ''}"><div class="grow"><div class="t">${esc(h.nombre)}</div>
+      <div class="small mute">${fechaCorta(h.fecha)}${e ? ' · ' + EQ[e].e + ' ' + EQ[e].t : ''}${h.goles ? ` · ${h.goles[0]}–${h.goles[1]}` : ''}${cr ? ' · 🏆 el más crack' : ''}</div></div>
+      ${r ? `<span class="res ${r}">${RES[r]}</span>` : ''}${x && x[1] ? `<span class="nota" style="margin-left:6px">👑 ${notaTxt(x[0])}</span>` : ''}</div>`;
+  };
+  modal(`${volver ? `<button class="btn sm link" style="padding:0 0 4px" onclick="A.volver()">‹ Volver ${volver.t}</button>` : ''}
+    <div class="pf-head">${avatar(id, j.nombre, 'xl')}<h2>${esc(j.nombre)}</h2>
+      <div>${j.rol === 'admin' ? '<span class="tag">ADMIN</span> ' : ''}${j.arquero ? '<span class="tag">🧤 ARQUERO</span> ' : ''}${!j.activo ? '<span class="tag">INACTIVO</span>' : ''}</div></div>
+    ${top ? `<div class="status center" style="background:#fff4c2;color:#5a4300">👑 Mejor evaluado de la semana</div>` : ''}
+    ${ficha.length ? `<div class="ficha" style="justify-content:center">${ficha.map(f => `<span class="chip">${esc(f)}</span>`).join('')}</div>` : `<p class="small mute center">${id === S.d.me.id ? 'Completa tu ficha en Perfil.' : 'Aún no completa su ficha de jugador.'}</p>`}
+    <div class="stats"><div><b>${s.pj}</b>partidos</div><div><b>${notaTxt(s.prom)}</b>👑 nota</div><div><b>${s.cracks}</b>🏆 crack</div>
+      <div><b style="font-size:15px;line-height:1.75">${s.G}-${s.E}-${s.P}</b>G-E-P</div></div>
+    ${pos >= 0 ? `<p class="small center go" style="cursor:pointer;margin:0" onclick="closeModal();A.tab('pichanga')">#${pos + 1} del ranking histórico de coronas</p>` : ''}
+    <h3 class="sec">Últimos partidos</h3>
+    <div class="list" style="padding:0">${s.H.slice(0, 10).map(fila).join('') || '<p class="mute small">Todavía no juega partidos en la app.</p>'}</div>
+    ${id === S.d.me.id ? `<button class="btn full" style="margin-top:12px" onclick="closeModal();A.tab('perfil')">✏️ Editar mi foto y mi ficha</button>` : ''}
+    ${isAdmin() ? `<button class="btn full" style="margin-top:8px" onclick="A.jugador('${id}')">🛠️ Administrar cuenta y deuda</button>` : ''}`);
+  S.ultimo = { t: 'al perfil', f: () => A.perfil(id) };
+  S.volver = volver;
+};
+A.volver = () => { const v = S.volver; S.volver = null; if (v) v.f(); else closeModal(); };
+
+/** Nombre y logo de la pichanga (admins). */
+A.editarPichanga = () => {
+  const logo = fotoDe(LOGO_ID);
+  modal(`<h2>✏️ Tu pichanga</h2><p class="small mute" style="margin:0">El nombre y el logo los ven todos los jugadores (en la pestaña Pichanga y arriba en la app).</p>
+    <div class="center" style="margin-top:14px"><button class="avbtn" onclick="A.elegirFoto('pichanga')" aria-label="Cambiar logo"><span class="av xl" style="font-size:52px">${logo ? `<img src="${esc(logo)}" alt="">` : '🏟️'}</span><span class="cam">📷</span></button></div>
+    <div class="btns"><button class="btn sm" onclick="A.elegirFoto('pichanga')">📷 ${logo ? 'Cambiar logo o foto' : 'Poner logo o foto'}</button>
+      ${logo ? `<button class="btn sm red" style="flex:0 0 auto" onclick="A.quitarLogo()">Quitar</button>` : ''}</div>
+    <input type="file" id="ft_file" accept="image/*" hidden onchange="A.fotoElegida(this)">
+    <label>Nombre de la pichanga<input id="pi_nombre" maxlength="40" value="${esc(S.d.config.nombreGrupo)}"></label>
+    <button class="btn pri full big" style="margin-top:14px" onclick="act('guardarConfig',{config:{nombreGrupo:val('pi_nombre')}})">Guardar nombre</button>`);
+};
+A.quitarLogo = async () => {
+  if (!await ask('¿Quitar el logo?', 'La pichanga quedará con el ícono 🏟️.', 'Quitar', true)) return;
+  run(async () => {
+    const r = await call('logoPichanga', { foto: '' });
+    delete FOTOS[LOGO_ID]; guardarFotosCache(); toast(r.mensaje);
+    await load(true);
+  });
+};
 
 /* ---------- ajustes ---------- */
 function admAjustes() {
@@ -1435,7 +1914,7 @@ document.addEventListener('visibilitychange', () => {
   }
   // ?tab=cuenta: la usa la notificación para abrir directo en "Mi cuenta".
   const tab = new URLSearchParams(location.search).get('tab');
-  if (tab && /^(partidos|cuenta|admin|perfil)$/.test(tab)) S.tab = tab;
+  if (tab && TABS.includes(tab)) S.tab = tab;
   history.replaceState({ plp: 'base' }, ''); guardiaAtras();   // para manejar el botón atrás
   await estadoPush();
   await load();
