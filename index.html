@@ -277,6 +277,60 @@ nav .pich.on .ball{box-shadow:0 0 0 3px #f2b705,0 4px 14px rgba(0,0,0,.28)}
 .resumen div.sel{border-color:var(--ink)}
 .res{font-size:11px;font-weight:800;border-radius:6px;padding:1px 6px;color:#fff}
 .res.G{background:#2e7d32}.res.E{background:#757575}.res.P{background:#c62828}
+/* v3.1: volver a la hoja anterior */
+#modal .volver{padding:0 0 6px;font-weight:700}
+/* v3.1: el crack de la semana (destacado) y calificar */
+.btn.oro{background:linear-gradient(135deg,#ffe082,#f2b705);color:#3d2e00;border-color:#e0a800;box-shadow:0 2px 10px rgba(242,183,5,.45)}
+.crackhero{text-align:center;border-radius:24px;padding:18px 14px 16px;margin-bottom:14px;cursor:pointer;color:#3d2e00;position:relative;overflow:hidden;
+  background:radial-gradient(circle at 50% 35%,#fff7cf 0,#ffe082 45%,#f2b705 100%);box-shadow:0 6px 22px rgba(194,140,0,.35);border:2px solid #f7cd3a}
+.crackhero .tt{font-size:14px;font-weight:900;text-transform:uppercase;letter-spacing:.12em}
+.crackhero .copa{font-size:44px;line-height:1;margin:2px 0 6px;filter:drop-shadow(0 2px 2px rgba(0,0,0,.25))}
+.crackhero .nm{font-size:26px;font-weight:900;letter-spacing:-.02em;margin-top:8px}
+.crackhero .av{box-shadow:0 0 0 4px #fff,0 4px 14px rgba(0,0,0,.25)}
+.crackhero .btn{margin-top:12px}
+.calcta{display:flex;align-items:center;gap:12px;cursor:pointer;background:linear-gradient(135deg,#fff7cf,#ffe082);border-color:#f2b705}
+.calcta .e{font-size:34px}
+.paso{font-size:16px;margin:18px 0 4px}
+.paso b{display:inline-grid;place-items:center;width:24px;height:24px;border-radius:50%;background:var(--pri);color:var(--onPri);font-size:13px;margin-right:6px}
+.crackbox{margin-top:18px;border-radius:18px;padding:12px;background:linear-gradient(135deg,#fff7cf,#ffe9a6);border:2px solid #f2b705}
+.crackbox h3{font-size:18px;text-align:center;color:#3d2e00}
+.crackgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(76px,1fr));gap:8px;margin-top:10px}
+.crackgrid button{border:2px solid transparent;background:rgba(255,255,255,.7);border-radius:14px;padding:8px 2px 6px;cursor:pointer;min-width:0;font-size:12.5px;font-weight:650;color:#3d2e00}
+.crackgrid button .nm{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-top:4px}
+.crackgrid button.on{border-color:#c28c00;background:#fff;box-shadow:0 0 0 3px #f2b705}
+.crackgrid button.on::after{content:"🏆";display:block;font-size:18px;line-height:1;margin-top:2px}
+.confirma{margin-top:14px;border-radius:14px;padding:12px;background:var(--amberSoft);color:var(--amber)}
+/* v3.1: tops */
+.tops .j,.eqs .j{display:flex;align-items:center;gap:6px;padding:4px 0;font-size:14px;cursor:pointer;min-width:0}
+.tops .j .nm,.eqs .j .nm{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.tops .j .av,.eqs .j .av,.tops .j .avc,.eqs .j .avc{flex:none}
+.tops .j .nota,.eqs .j .nota{flex:none;margin-left:auto;font-size:13px;overflow:visible}
+.status.crk{background:#fff4c2;color:#5a4300}
+/* v3.1: line up del último partido (cancha 7 vs 7) */
+.cancha{position:relative;width:100%;aspect-ratio:3/4.6;border-radius:14px;overflow:hidden;margin-top:12px;border:3px solid #fff;box-shadow:0 0 0 1px var(--line);
+  background:repeating-linear-gradient(0deg,#2f8f40 0 6.25%,#37a04a 6.25% 12.5%)}
+.cancha>i{position:absolute;border:2px solid rgba(255,255,255,.75);pointer-events:none}
+.cancha .mc{left:-2px;right:-2px;top:50%;height:0;border-width:2px 0 0}
+.cancha .cc{left:50%;top:50%;width:28%;aspect-ratio:1;border-radius:50%;transform:translate(-50%,-50%)}
+.cancha .at,.cancha .ab{left:22%;right:22%;height:12%}
+.cancha .at{top:-2px;border-top:0}.cancha .ab{bottom:-2px;border-bottom:0}
+.cancha .gt,.cancha .gb{left:38%;right:38%;height:4.5%}
+.cancha .gt{top:-2px;border-top:0}.cancha .gb{bottom:-2px;border-bottom:0}
+.cancha .p{position:absolute;transform:translate(-50%,-50%);width:70px;text-align:center;cursor:pointer;z-index:1}
+.cancha .p .av,.cancha .p .avc{margin:0 auto}
+.cancha .p .av{width:42px;height:42px;font-size:15px;border:2px solid rgba(255,255,255,.9)}
+.cancha .p .avc>.av{border:0}
+.cancha .p .n{display:inline-block;max-width:70px;margin-top:2px;padding:1px 6px;border-radius:8px;font-size:11px;font-weight:750;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;vertical-align:top}
+.cancha .blanco .n{background:#fff;color:#16202a}.cancha .negro .n{background:#16202a;color:#fff}
+.cancha .p.oro .av{box-shadow:0 0 0 3px #f2b705,0 0 10px 2px rgba(242,183,5,.9)}
+.cancha .p.plata .av{box-shadow:0 0 0 3px #c9d1d9,0 0 10px 2px rgba(220,226,232,.9)}
+.cancha .p .nro{position:absolute;left:calc(50% + 12px);top:-5px;width:19px;height:19px;border-radius:50%;display:grid;place-items:center;font-size:11px;font-weight:900;font-style:normal;color:#3d2e00;background:#f2b705;border:2px solid #fff}
+.cancha .p.plata .nro{background:#c9d1d9;color:#2b2f33}
+.cancha .p .tr{position:absolute;right:calc(50% + 12px);top:-6px;font-size:15px;font-style:normal}
+.cancha .eqn{position:absolute;left:8px;font-size:11px;font-weight:800;padding:2px 7px;border-radius:8px;z-index:0}
+.cancha .eqn.t{top:8px;background:#16202a;color:#fff}.cancha .eqn.b{bottom:8px;background:#fff;color:#16202a}
+.leyenda{display:flex;flex-wrap:wrap;gap:4px 12px;font-size:12px;color:var(--mute);margin-top:8px}
+.leyenda i{display:inline-block;width:11px;height:11px;border-radius:50%;vertical-align:-1px;margin-right:4px}
 </style>
 </head>
 <body>
@@ -299,7 +353,7 @@ let installEvt = null;
 let loginMode = 'in';
 
 const APP = 'PLP: Paga la Pichanga';
-const VERSION_APP = '3.0';
+const VERSION_APP = '3.1';
 /** v3: equipos de cada partido */
 const EQ = { blanco: { e: '⚪', t: 'Blanco' }, negro: { e: '⚫', t: 'Negro' } };
 const LOGO_ID = 'PICHANGA';   // el logo de la pichanga viaja junto a las fotos con este id
@@ -347,7 +401,9 @@ A.paleta = n => { PAL = aplicarPaleta(n); localStorage.setItem('plp_paleta', PAL
 
 /* ---------- utilidades ---------- */
 const $ = s => document.querySelector(s);
-const val = id => { const e = document.getElementById(id); return e ? e.value.trim() : ''; };
+/** Elemento por id: primero el de la hoja abierta (puede repetir un id de la pestaña de abajo, ej: la ficha). */
+const elId = id => document.querySelector('#modal [id="' + id + '"]') || document.getElementById(id);
+const val = id => { const e = elId(id); return e ? e.value.trim() : ''; };
 const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const fmtMoney = new Intl.NumberFormat(MONEDA.locale, { style: 'currency', currency: MONEDA.currency, maximumFractionDigits: 0 });
 const money = n => fmtMoney.format(Math.round(n || 0));
@@ -440,16 +496,29 @@ function act(action, args, after) {
   });
 }
 
-/* ---------- modal ---------- */
-function modal(html) {
+/* ---------- modal ----------
+ * v3.1 · Lo que se toca se abre en una hoja encima, SIN cambiar de pestaña. Las hojas de información (partido, perfil,
+ * cuenta…) se registran con hoja = { key, t, f }: si desde una se abre otra, la anterior queda en PILA y la nueva muestra
+ * "‹ Volver …". El botón atrás del celular también vuelve a la hoja anterior; al cerrar se vuelve a la pestaña tal como estaba. */
+let PILA = [], HOJA = null, VOLVIENDO = false;
+function modal(html, hoja) {
   const m = $('#modal');
-  S.ultimo = null;   // v3: la hoja que la abre puede dejar aquí cómo volver a ella (ej: del perfil al partido)
-  m.innerHTML = `<div class="bg" onclick="closeModal()"></div><div class="sheet" role="dialog"><div class="grab" onclick="cerrarHoja()" aria-label="Cerrar"></div>${html}</div>`;
+  if (modalAbierto() && HOJA && !VOLVIENDO && !(hoja && hoja.key === HOJA.key)) PILA.push(HOJA);
+  HOJA = hoja || null;
+  const atras = PILA.length ? `<button class="btn sm link volver" onclick="A.volver()">‹ Volver ${esc(PILA[PILA.length - 1].t)}</button>` : '';
+  m.innerHTML = `<div class="bg" onclick="closeModal()"></div><div class="sheet" role="dialog"><div class="grab" onclick="cerrarHoja()" aria-label="Cerrar"></div>${atras}${html}</div>`;
   m.className = 'on';
   arrastrable(m.querySelector('.sheet'));
   if (salirT) { clearTimeout(salirT); salirT = null; guardiaAtras(); }   // pulsó atrás una vez y luego abrió algo
 }
-function closeModal() { const m = $('#modal'); m.className = ''; m.innerHTML = ''; FILE = null; FOTO_ED = null; CAL = null; S.ultimo = null; }
+function closeModal() { const m = $('#modal'); m.className = ''; m.innerHTML = ''; FILE = null; FOTO_ED = null; CAL = null; PILA = []; HOJA = null; }
+/** Vuelve a la hoja anterior (o cierra si no hay). */
+A.volver = () => {
+  const v = PILA.pop();
+  if (!v) return cerrarHoja();
+  VOLVIENDO = true;
+  try { v.f(); } finally { VOLVIENDO = false; }
+};
 const modalAbierto = () => $('#modal').classList.contains('on');
 /** Cierra la hoja con animación hacia abajo. */
 function cerrarHoja() {
@@ -484,7 +553,7 @@ function arrastrable(s) {
 let salirT = null;
 function guardiaAtras() { history.pushState({ plp: 'app' }, ''); }
 addEventListener('popstate', () => {
-  if (modalAbierto()) { cerrarHoja(); guardiaAtras(); return; }
+  if (modalAbierto()) { A.volver(); guardiaAtras(); return; }
   if (salirT) return;   // segunda pulsación: ya estamos en "base", la siguiente sale de la app
   toast('Pulsa atrás otra vez para salir');
   // Si no vuelve a pulsar en 2 segundos, se restaura la protección.
@@ -499,7 +568,7 @@ function ask(title, text, ok, danger) {
   });
 }
 A.seg = el => { [...el.parentNode.children].forEach(b => b.classList.toggle('on', b === el)); if (el.dataset.on) A[el.dataset.on](el.dataset.v); };
-const segVal = id => { const b = document.querySelector('#' + id + ' button.on'); return b ? b.dataset.v : ''; };
+const segVal = id => { const s = elId(id), b = s && s.querySelector('button.on'); return b ? b.dataset.v : ''; };
 
 /* ---------- comprobantes ---------- */
 async function leerArchivo(f) {
@@ -577,8 +646,12 @@ function fichaTxt(j) {
 }
 
 /* ---------- v3: perfiles públicos, calificaciones (coronas de crack) y estadísticas ----------
- * S.d.plantel = perfil público de todos · S.d.historial = partidos jugados con equipos, resultado y notas
- * (sólo promedios: nadie ve quién calificó a quién). */
+ * S.d.plantel = perfil público de todos · S.d.historial = partidos jugados con equipos, resultado, top 3 y crack
+ * (nadie ve quién calificó a quién; v3.1: sólo se ve la nota de los top 3 y del crack de la semana). */
+/** v3.1 · Lo que le falta a la ficha de un jugador (para el line up y el aviso de perfil incompleto). */
+const CAMPOS_FICHA = { nacimiento: 'fecha de nacimiento', altura: 'altura', peso: 'peso', posicionA: 'posición', posicionB: 'lado de la cancha', pie: 'pie hábil' };
+const fichaFalta = j => Object.keys(CAMPOS_FICHA).filter(k => !j[k]).map(k => CAMPOS_FICHA[k]);
+const listaY = L => L.length > 1 ? L.slice(0, -1).join(', ') + ' y ' + L[L.length - 1] : L.join('');
 const plantelById = id => (S.d.plantel || []).find(j => j.id === id);
 const nombreDe = id => { const j = plantelById(id); return j ? j.nombre : '?'; };
 const activoJ = id => { const j = plantelById(id); return !!(j && j.activo); };
@@ -588,12 +661,14 @@ const pl = (id, html) => id && !/^G/.test(id) && plantelById(id)
 const notaTxt = n => n ? Number(n).toLocaleString('es', { minimumFractionDigits: 1, maximumFractionDigits: 1 }) : '—';
 let MEMO = { d: null };
 function memo(k, fn) { if (MEMO.d !== S.d) MEMO = { d: S.d }; return k in MEMO ? MEMO[k] : (MEMO[k] = fn()); }
-/** Los más votados como "el más crack" de un partido (empate: el de mejor nota; si siguen empatados, todos). */
-function cracksDe(h) {
-  const L = Object.entries(h.notas || {}), max = Math.max(0, ...L.map(([, x]) => x[2]));
-  if (!max) return [];
-  const c = L.filter(([, x]) => x[2] === max), mn = Math.max(...c.map(([, x]) => x[0]));
-  return c.filter(([, x]) => x[0] === mn).map(([id]) => id);
+/** El crack de la semana votado en un partido (lo calcula el servidor; si empatan en votos y nota, todos). */
+const cracksDe = h => h.crack || [];
+/** v3.1 · Puesto de un jugador en el top 3 de un partido: el de su equipo (o el del partido si no hay equipos).
+ *  { k: 0-2, n: nota, e: 'blanco'|'negro'|'' } o null. La nota de los que no están en un top 3 no la manda el servidor. */
+function puestoEn(h, id) {
+  const t = h.top || {}, e = h.equipo && h.equipo[id];
+  const L = (e && t[e] && t[e].length ? t[e] : t.todos) || [], k = L.findIndex(x => x[0] === id);
+  return k < 0 ? null : { k, n: L[k][1], e: e && t[e] && t[e].length ? e : '' };
 }
 /** Resultado de un jugador en un partido: 'G' ganó · 'E' empató · 'P' perdió · '' sin equipo o sin resultado. */
 function resultadoDe(h, id) {
@@ -603,46 +678,25 @@ function resultadoDe(h, id) {
   return mios > otros ? 'G' : mios < otros ? 'P' : 'E';
 }
 const RES = { G: 'Ganó', E: 'Empató', P: 'Perdió' };
-/* Períodos de calendario: la semana va de lunes a domingo y el mes es el mes calendario. */
+/* Períodos de calendario: la semana va de lunes a domingo y el mes es el mes calendario.
+ * v3.1: los rankings los calcula el servidor (S.d.rankings) y sólo manda el top 3: la nota de los demás queda oculta. */
 const PERIODOS = { semana: { t: 'Semana' }, mes: { t: 'Mes' }, historico: { t: 'Histórico' } };
-const lunesDe = f => addDays(f, -((dParse(f).getDay() + 6) % 7));
-const claveP = (per, f) => per === 'semana' ? lunesDe(f) : per === 'mes' ? f.slice(0, 7) : '';
-/** Semana o mes que se muestra: el actual; si todavía no tiene notas (ej: lunes), el último que tuvo. */
-const periodoVig = per => per === 'historico' ? '' : memo('pv_' + per, () => {
-  const act = claveP(per, S.d.hoy);
-  const K = (S.d.historial || []).filter(h => Object.values(h.notas || {}).some(x => x[1])).map(h => claveP(per, h.fecha)).filter(k => k <= act).sort();
-  return K.includes(act) || !K.length ? act : K[K.length - 1];
-});
-/** Texto del período: "esta semana · Lun 30 nov – Dom 6 dic", "semana pasada · …", "este mes · diciembre de 2026"… */
+const rankingDe = per => ((S.d.rankings || {})[per] || {}).top || [];
+/** Texto del período: "esta semana · Lun 30 nov – Dom 6 dic", "semana pasada · …", "este mes · diciembre de 2026"…
+ *  (si la semana o el mes en curso aún no tiene notas, el servidor manda el último que tuvo). */
 function periodoTxt(per) {
-  if (per === 'historico') return 'todos los partidos';
-  const k = periodoVig(per), act = claveP(per, S.d.hoy);
+  const r = (S.d.rankings || {})[per];
+  if (per === 'historico' || !r) return 'todos los partidos';
+  const k = r.k, act = r.act;
   if (per === 'mes') return (k === act ? 'este mes · ' : '') + dParse(k + '-01').toLocaleDateString('es', { month: 'long', year: 'numeric' });
   return (k === act ? 'esta semana' : k === addDays(act, -7) ? 'semana pasada' : 'semana') + ` · ${fechaCorta(k)} – ${fechaCorta(addDays(k, 6))}`;
 }
-const enPeriodo = (h, per) => per === 'historico' || claveP(per, h.fecha) === periodoVig(per);
 const porNombre = (x, y) => nombreDe(x.id).localeCompare(nombreDe(y.id));
-/** Ranking de coronas: promedio de las notas del día de cada partido del período. */
-const ranking = per => memo('rk_' + per, () => {
-  const a = {};
-  (S.d.historial || []).filter(h => enPeriodo(h, per)).forEach(h => Object.entries(h.notas).forEach(([id, x]) => {
-    if (!x[1] || !activoJ(id)) return;
-    const o = a[id] || (a[id] = { id, s: 0, pj: 0, votos: 0 });
-    o.s += x[0]; o.pj++; o.votos += x[1];
-  }));
-  return Object.values(a).map(o => Object.assign(o, { prom: Math.round(o.s / o.pj * 100) / 100 }))
-    .sort((x, y) => y.prom - x.prom || y.pj - x.pj || y.votos - x.votos || porNombre(x, y));
-});
 /** El nº 1 del ranking de la semana (calendario): lleva la corona en su avatar. */
-const mejorEvaluado = () => S.d && S.d.historial ? memo('top', () => (ranking('semana')[0] || {}).id || '') : '';
-/** Votos de "el más crack" sumados en el período (el crack de la semana). Empate: el de mejor nota del período. */
-const cracksPeriodo = per => memo('cp_' + per, () => {
-  const a = {}, rk = ranking(per).map(r => r.id);
-  (S.d.historial || []).filter(h => enPeriodo(h, per)).forEach(h => Object.entries(h.notas).forEach(([id, x]) => { if (x[2] && activoJ(id)) a[id] = (a[id] || 0) + x[2]; }));
-  const pos = id => { const k = rk.indexOf(id); return k < 0 ? 999 : k; };
-  return Object.entries(a).map(([id, v]) => ({ id, v })).sort((x, y) => y.v - x.v || pos(x.id) - pos(y.id) || porNombre(x, y));
-});
-/** Cuántas veces cada uno fue el más crack del partido. */
+const mejorEvaluado = () => S.d && S.d.rankings ? S.d.rankings.corona || '' : '';
+/** El crack de la semana: { id, votos, prom } o null. */
+const crackSemana = () => (S.d && S.d.rankings && S.d.rankings.crack) || null;
+/** Cuántas veces cada uno fue el crack de la semana en un partido. */
 const vecesCrack = () => memo('vc', () => {
   const a = {};
   (S.d.historial || []).forEach(h => cracksDe(h).forEach(id => { if (activoJ(id)) a[id] = (a[id] || 0) + 1; }));
@@ -662,24 +716,19 @@ const ganadores = () => memo('gan', () => {
 /** Estadísticas de un jugador (su perfil). */
 function statsJugador(id) {
   const H = (S.d.historial || []).filter(h => h.jugaron.includes(id));
-  const o = { pj: H.length, G: 0, E: 0, P: 0, cracks: 0, s: 0, n: 0, H };
+  const o = { pj: H.length, G: 0, E: 0, P: 0, cracks: 0, tops: 0, H };
   H.forEach(h => {
-    const r = resultadoDe(h, id), x = h.notas[id];
+    const r = resultadoDe(h, id);
     if (r) o[r]++;
     if (cracksDe(h).includes(id)) o.cracks++;
-    if (x && x[1]) { o.s += x[0]; o.n++; }
+    if (puestoEn(h, id)) o.tops++;
   });
-  o.prom = o.n ? Math.round(o.s / o.n * 100) / 100 : 0;
   return o;
 }
-/** Partidos que jugué (de los últimos N días) en que todavía puedo calificar a mis compañeros o elegir mi equipo. */
-function porCalificar() {
-  const me = S.d.me.id, lim = addDays(S.d.hoy, -(S.d.config.diasCalificar || 30));
-  return (S.d.historial || []).filter(h => h.jugaron.includes(me) && h.fecha >= lim).map(h => {
-    const p = partidoById(h.id) || {}, voto = (S.d.misVotos || {})[h.id];
-    return { h, p, votar: !voto || voto === 'nula', elegirEquipo: p.equipos !== 'admin', sinEquipo: !h.equipo[me] };
-  }).filter(x => x.votar || (x.elegirEquipo && x.sinEquipo));
-}
+/** v3.1 · Partidos que jugué y todavía no califico: [{ partidoId, puede }] (puede = ya lo pagué o está en revisión).
+ *  Del más nuevo al más antiguo. Se califica una sola vez y sin plazo. */
+const porCalificar = () => S.d.porCalificar || [];
+const calificable = pid => porCalificar().find(c => c.partidoId === pid);
 
 /* ---------- foto o logo de cada jugador (v2.2) ----------
  * El servidor manda en "estado" sólo la versión de cada foto (S.d.fotos = { id: versión }).
@@ -859,7 +908,7 @@ function viewNav() {
   const logo = fotoDe(LOGO_ID);
   const pich = `<button class="pich ${S.tab === 'pichanga' ? 'on' : ''}" onclick="A.tab('pichanga')"><span class="ball">${logo ? `<img src="${esc(logo)}" alt="">` : '🏟️'}</span>Pichanga</button>`;
   return `<nav><div class="ng">${t('partidos', '⚽', 'Partidos')}${t('cuenta', '💰', 'Mi cuenta', deudaCerrada(S.d.saldo) > 0 ? '!' : '')}</div>${pich}
-    <div class="ng">${isAdmin() ? t('admin', '🛠️', 'Admin', pend) : ''}${t('perfil', fotoDe(S.d.me.id) ? avatar(S.d.me.id, S.d.me.nombre, 'nav') : '👤', 'Perfil')}</div></nav>`;
+    <div class="ng">${isAdmin() ? t('admin', '🛠️', 'Admin', pend) : ''}${t('perfil', fotoDe(S.d.me.id) ? avatar(S.d.me.id, S.d.me.nombre, 'nav') : '👤', 'Perfil', fichaFalta(S.d.me).length ? '!' : '')}</div></nav>`;
 }
 A.tab = t => { S.tab = t; render(); scrollTo(0, 0); };
 
@@ -929,7 +978,7 @@ function viewPartidos() {
   // Primero los próximos; los ya jugados que el admin aún no cierra van al final.
   const abiertos = S.d.partidos.filter(p => p.estado === 'abierto').sort((a, b) => empezo(a) - empezo(b) || asc(a, b));
   const prev = S.d.partidos.filter(p => p.estado !== 'abierto').sort((a, b) => asc(b, a));
-  let h = bannerInstalar() + bannerNotif() + cardDeudaTotal();
+  let h = bannerInstalar() + bannerNotif() + cardCalificar() + cardDeudaTotal();
   if (!abiertos.length) h += `<div class="card empty"><div class="e">⚽</div><p><b>No hay partidos programados</b></p>
     ${isAdmin() ? `<button class="btn pri" onclick="A.nuevoPartido()">Crear partido</button>` : '<p class="small">Cuando el administrador cree uno aparecerá aquí.</p>'}</div>`;
   else h += `<h3 class="sec">Próximos partidos</h3>` + (isAdmin() ? `<button class="btn pri full" style="margin-bottom:14px" onclick="A.nuevoPartido()">➕ Crear partido</button>` : '');
@@ -948,6 +997,14 @@ function viewPartidos() {
   }
   return h;
 }
+/** v3.1 · Aviso destacado: el último partido que jugué, pagué y todavía no califico → calificar y elegir al crack de la semana. */
+function cardCalificar() {
+  const x = porCalificar().find(c => c.puede), h = x && histDe(x.partidoId);
+  if (!h) return '';
+  return `<div class="card calcta" onclick="A.calificar('${h.id}')"><div class="e">🏆</div><div class="grow">
+      <div style="font-weight:850;font-size:17px">¿Quién es el crack de la semana?</div>
+      <div class="small">Califica a tus compañeros de ${esc(h.nombre)} · ${fechaCorta(h.fecha)} y elige a <b>el crack de la semana</b>.</div></div><span style="font-size:22px">›</span></div>`;
+}
 /** v3: deuda total de los partidos cerrados, a la vista de todos. Al tocarla se ve el detalle por partido. */
 function cardDeudaTotal() {
   const d = S.d.deudaPartidos || { total: 0, revision: 0, partidos: [] };
@@ -965,7 +1022,8 @@ A.deudaTotal = () => {
     <div class="list" style="padding:0">${d.partidos.map(x => `<div class="li tap" onclick="${partidoById(x.id) ? `A.plantilla('${x.id}','debe')` : `toast('Partido antiguo: revisa el detalle con un admin')`}">
       <div class="grow"><div class="t">${esc(x.nombre)}</div><div class="small mute">${fechaLarga(x.fecha)}${x.revision > 0 ? ' · ⏳ ' + money(x.revision) + ' en revisión' : ''}</div></div>
       <div class="amt ${x.debe > 0 ? 'neg' : 'pos'}">${x.debe > 0 ? money(x.debe) : '✅'}</div><span class="mute">›</span></div>`).join('')}</div>
-    ${S.d.saldo.deudaCerrada > 0 ? `<button class="btn pri full" style="margin-top:12px" onclick="A.pagar()">💸 Informar mi pago</button>` : ''}`);
+    ${S.d.saldo.deudaCerrada > 0 ? `<button class="btn pri full" style="margin-top:12px" onclick="A.pagar()">💸 Informar mi pago</button>` : ''}`,
+    { key: 'deuda', t: 'a la deuda total', f: () => A.deudaTotal() });
 };
 
 const RECORDATORIO_ANTICIPADO = 'Recuerda que puedes pagar tu partido de forma anticipada';
@@ -983,14 +1041,14 @@ function cardPartido(p) {
   const agenda = cerradoAgenda(p);
   const w = started ? 'Jugado · pendiente de cierre' : agenda ? 'Próximamente' : cuando(p.fecha);
   let status = '';
-  if (mia && mia.estado === 'titular') status = `<div class="status ok go" onclick="A.tab('cuenta')">✅ Estás anotado · ${money(p.precio)} sumados a tu cuenta${mia.pago === 'pagado' ? ' · 💵 pagado por anticipado' : ''}</div>`;
+  if (mia && mia.estado === 'titular') status = `<div class="status ok go" onclick="A.miCuenta()">✅ Estás anotado · ${money(p.precio)} sumados a tu cuenta${mia.pago === 'pagado' ? ' · 💵 pagado por anticipado' : ''}</div>`;
   else if (mia && mia.estado === 'espera') status = `<div class="status warn">⏳ Estás en lista de espera (#${esp.indexOf(mia) + 1}) · se cobra sólo si entras</div>`;
-  else if (mia && mia.estado === 'cancelado_tarde') status = `<div class="status bad go" onclick="A.tab('cuenta')">⚠️ Cancelaste el mismo día: igual debes pagar ${money(p.precio)}</div>`;
+  else if (mia && mia.estado === 'cancelado_tarde') status = `<div class="status bad go" onclick="A.miCuenta()">⚠️ Cancelaste el mismo día: igual debes pagar ${money(p.precio)}</div>`;
   let accion;
   if (started) accion = `<p class="mute small center">El partido ya comenzó.${isAdmin() ? ' Ciérralo para confirmar quién paga.' : ''}</p>`;
   else if (mia && activa(mia)) accion = `<button class="btn red full" onclick="A.cancelar('${p.id}')">Cancelar mi cupo</button>`;
   else if (agenda) accion = `<div class="status info">🔒 Se puede agendar desde el ${fechaLarga(p.abreEl).toLowerCase()}</div>`;
-  else if (yoBloqueado(p)) accion = `<div class="status bad go" onclick="A.tab('cuenta')">🚫 Debes ${money(S.d.saldo.deudaBloqueo)}: más de ${S.d.config.maxPartidosDeuda} partidos.
+  else if (yoBloqueado(p)) accion = `<div class="status bad go" onclick="A.miCuenta()">🚫 Debes ${money(S.d.saldo.deudaBloqueo)}: más de ${S.d.config.maxPartidosDeuda} partidos.
       Para anotarte, paga e informa tu pago (o pide a un administrador que te habilite).</div>
     <button class="btn pri full big" onclick="A.pagar()">💸 Informar un pago</button>`;
   else accion = `<button class="btn pri full big" onclick="A.anotar('${p.id}')">${lleno ? '⏳ Anotarme en lista de espera' : '⚽ Me anoto'}</button>`;
@@ -1076,32 +1134,31 @@ function bloqueEquipos(p) {
   return (p.goles ? `<div class="marcador"><span>⚪ Blanco</span><b>${p.goles[0]} – ${p.goles[1]}</b><span>Negro ⚫</span></div>` : '') +
     (L.length ? `<div class="eqs">${col('blanco')}${col('negro')}</div>` : '');
 }
-/** El más crack y las notas del día (promedios anónimos). */
-function bloqueNotas(p) {
-  const h = histDe(p.id);
+/** v3.1 · El crack de la semana votado en el partido y los top 3 (del partido y de cada equipo), con su nota.
+ *  La nota de los demás no se muestra (el servidor ni la manda). Si no hay equipos, sólo el top del partido. */
+function bloqueTops(h) {
   if (!h) return '';
-  const L = Object.entries(h.notas).filter(([, x]) => x[1]).sort((a, b) => b[1][0] - a[1][0] || b[1][1] - a[1][1]);
-  const cr = cracksDe(h);
-  if (!L.length && !cr.length) return '';
-  return `${cr.length ? `<div class="status" style="background:#fff4c2;color:#5a4300;margin-bottom:0">🏆 <b>El más crack del partido:</b> ${cr.map(id => pl(id, `${avatar(id, nombreDe(id), 'xs')}<b>${esc(nombreDe(id))}</b>`)).join(' y ')}
-      <span class="small">(${h.notas[cr[0]][2]} voto${h.notas[cr[0]][2] === 1 ? '' : 's'})</span></div>` : ''}
-    ${L.length ? `<details style="margin-top:8px"><summary>👑 Notas del partido (${L.length})</summary><div class="list" style="padding:0">${L.map(([id, x]) =>
-      `<div class="li tap" onclick="A.perfil('${id}')">${avatar(id, nombreDe(id), 'sm')}<div class="grow"><div class="t">${esc(nombreDe(id))}${cr.includes(id) ? ' 🏆' : ''}</div>
-        <div class="small mute">${x[1]} nota${x[1] === 1 ? '' : 's'}</div></div><span class="nota">👑 ${notaTxt(x[0])}</span></div>`).join('')}</div>
-      <p class="small mute" style="margin:6px 0 0">Las notas son anónimas: sólo se ve el promedio. Cuentan cuando el admin aprueba el pago de quien califica.</p></details>` : ''}`;
+  const t = h.top || {}, cr = cracksDe(h);
+  const fila = (L, foto) => L.map(([id, n], k) => `<div class="j" onclick="A.perfil('${id}')">${MEDALLA[k]} ${foto ? avatar(id, nombreDe(id), 'xs') : ''}<span class="nm">${esc(nombreDe(id))}</span><span class="nota">👑 ${notaTxt(n)}</span></div>`).join('');
+  const hayEq = (t.blanco || []).length || (t.negro || []).length;
+  let s = '';
+  if (cr.length) s += `<div class="status crk" style="margin-bottom:0">🏆 <b>El crack de la semana</b> en este partido: ${cr.map(id => pl(id, `${avatar(id, nombreDe(id), 'xs')}<b>${esc(nombreDe(id))}</b>`)).join(' y ')}
+      <span class="small">(${plural(h.votosCrack || 0, 'voto')})</span></div>`;
+  if ((t.todos || []).length) s += `<div class="sub">🏅 Top 3 del partido</div><div class="tops">${fila(t.todos, true)}</div>`;
+  if (hayEq) s += `<div class="eqs">${Object.keys(EQ).map(e => `<div><div class="h">${EQ[e].e} Top 3 ${EQ[e].t}</div>${fila(t[e] || []) || '<div class="small mute">—</div>'}</div>`).join('')}</div>`;
+  if (s) s += `<p class="small mute" style="margin:6px 0 0">Las notas son anónimas y sólo se ven las de los top 3. Cuentan cuando se aprueba el pago de quien califica.</p>`;
+  return s;
 }
-/** Botón para calificar / elegir equipo en este partido (si jugué y todavía puedo). */
+/** v3.1 · Calificar este partido (si lo jugué): una sola vez, después de pagarlo. */
 function bloqueCalificar(p) {
-  const x = porCalificar().find(c => c.h.id === p.id), voto = (S.d.misVotos || {})[p.id];
-  const yo = insOf(p.id).find(i => i.jugadorId === S.d.me.id && i.estado === 'titular');
-  let h = '';
-  if (x && x.votar && yo) h = yo.pago === 'pagado' || yo.pago === 'revision'
-    ? `<button class="btn pri full" style="margin-top:12px" onclick="A.calificar('${p.id}')">👑 ¿Qué tan crack estuvieron tus compañeros?</button>`
-    : `<button class="btn pri full" style="margin-top:12px" onclick="A.pagar('${p.id}')">💸 Informa tu pago y califica a tus compañeros 👑</button>`;
-  else if (x && x.elegirEquipo && x.sinEquipo) h = `<button class="btn full" style="margin-top:12px" onclick="A.calificar('${p.id}')">⚪⚫ ¿En qué equipo jugaste?</button>`;
-  if (voto === 'pendiente') h += `<p class="small mute center" style="margin:8px 0 0">👑 Tu calificación se suma cuando se apruebe tu pago.</p>`;
-  else if (voto === 'cuenta') h += `<p class="small mute center" style="margin:8px 0 0">👑 Ya calificaste este partido. ¡Gracias!</p>`;
-  return h;
+  const h = histDe(p.id), me = S.d.me.id;
+  if (!h || !h.jugaron.includes(me)) return '';
+  const voto = (S.d.misVotos || {})[p.id], x = calificable(p.id);
+  if (voto) return `<p class="small mute center" style="margin:10px 0 0">✅ Ya calificaste este partido${voto === 'pendiente' ? ' · se suma cuando se apruebe tu pago' : ''}. La calificación no se puede cambiar.</p>`;
+  if (!x) return '';
+  return x.puede ? `<button class="btn oro full big" style="margin-top:12px" onclick="A.calificar('${p.id}')">👑 Califica a tus compañeros<br><span style="font-size:15px">y elige a 🏆 el crack de la semana</span></button>`
+    : `<button class="btn pri full" style="margin-top:12px" onclick="A.pagar()">💸 Informa tu pago para calificar a tus compañeros 👑</button>
+      <p class="small mute center" style="margin:6px 0 0">Calificas una vez que pagas este partido (o tu pago está en revisión).</p>`;
 }
 const FILTROS_PAGO = { pagado: 'Pagaron', anticipado: 'Pagaron por anticipado', revision: 'En revisión', debe: 'Deben' };
 /** v3: tocar "pagaron / en revisión / por cobrar" filtra la lista (tocar de nuevo la muestra completa). */
@@ -1125,10 +1182,10 @@ A.plantilla = (pid, filtro) => {
   const fila = i => {
     const k = pagoVisible(i, p), x = k ? PAGO[k] : null;
     const txt = !x ? '' : k === 'debe' || k === 'parcial' ? `${x.t} ${money(i.debe)}` : x.t;
-    const mio = i.jugadorId === me || i.invitadoPor === me, nt = h && h.notas[i.jugadorId];
+    const mio = i.jugadorId === me || i.invitadoPor === me, pu = h && puestoEn(h, i.jugadorId);
     const sub = [i.galleta ? `Galleta de ${pl(i.invitadoPor, esc(i.invitadoPorNombre))} · la paga ${i.invitadoPor === me ? 'tú' : esc(i.invitadoPorNombre)}` : '',
       i.estado === 'cancelado_tarde' ? 'Canceló el mismo día' : '', EQ[i.equipo] ? EQ[i.equipo].e + ' ' + EQ[i.equipo].t : '',
-      nt && nt[1] ? '👑 ' + notaTxt(nt[0]) + (cr.includes(i.jugadorId) ? ' · 🏆 el más crack' : '') : ''].filter(Boolean).join(' · ');
+      pu ? `${MEDALLA[pu.k]} top 3${pu.e ? ' ' + EQ[pu.e].t.toLowerCase() : ''} · 👑 ${notaTxt(pu.n)}` : '', cr.includes(i.jugadorId) ? '🏆 crack de la semana' : ''].filter(Boolean).join(' · ');
     return `<div class="li tap" data-pg="${k === 'parcial' ? 'debe' : k}" onclick="A.perfil('${i.galleta ? i.invitadoPor : i.jugadorId}')">${avIns(i, 'sm')}<div class="grow"><div class="t"${mio ? ' style="color:var(--priInk)"' : ''}>${esc(i.nombre)}${letraPos(i)}${i.jugadorId === me ? ' (tú)' : ''}</div>
       ${sub ? `<div class="small mute">${sub}</div>` : ''}</div>${x ? `<span class="pill ${x.c}">${x.e} ${txt}</span>` : '<span class="small mute">—</span>'}</div>`;
   };
@@ -1148,7 +1205,7 @@ A.plantilla = (pid, filtro) => {
     <p class="small mute" style="margin:4px 0 0">${estado} · ${money(p.precio)} por jugador</p>
     ${videos}
     ${p.estado === 'suspendido' ? '<p class="status ok">Partido suspendido: no se le cobra a nadie.</p>' : `
-    ${bloqueEquipos(p)}${bloqueNotas(p)}${bloqueCalificar(p)}
+    ${bloqueEquipos(p)}${bloqueTops(h)}${bloqueCalificar(p)}
     <div class="sub">💰 Pagos</div>
     ${abierto ? `<div class="status info">💡 ${RECORDATORIO_ANTICIPADO}</div>
       <div class="resumen">${caja('anticipado', 'ok', pag, 'pagaron por anticipado')}${caja('revision', '', rev, 'en revisión')}${caja('', '', cob.length, 'con cobro')}</div>`
@@ -1162,8 +1219,7 @@ A.plantilla = (pid, filtro) => {
     ${mioSinPagar ? `<button class="btn pri full" style="margin-top:8px" onclick="A.pagar('${pid}')">${abierto ? '💵 Pagar por anticipado' : '💸 Informar mi pago'}</button>` : ''}
     <p class="small mute center">Toca <b>pagaron</b>, <b>en revisión</b> o <b>por cobrar</b> para filtrar. Se actualiza sola cuando el administrador aprueba los pagos.
       Los pagos se descuentan primero de la deuda más antigua.</p>`}
-    ${adm}`);
-  S.ultimo = { t: 'al partido', f: () => A.plantilla(pid) };
+    ${adm}`, { key: 'p:' + pid, t: 'al partido', f: () => A.plantilla(pid) });
   S.filtroPago = '';
   if (filtro) A.filtroPago(filtro);
 };
@@ -1219,10 +1275,15 @@ function heroSaldo(s) {
     <div class="lbl">${d > 0 ? 'Debes' : d < 0 ? 'Saldo a favor' : 'Estás al día'}</div>
     <div class="big">${d === 0 ? '✅' : money(Math.abs(d))}</div>
     ${s.deudaGalletas > 0 ? `<div class="small">🍪 incluye ${money(s.deudaGalletas)} de tus galletas</div>` : ''}
-    ${s.porJugar > 0 ? `<div class="small${s === S.d.saldo ? ' go" style="cursor:pointer" onclick="A.tab(\'partidos\')' : ''}">📅 Próximos partidos: ${money(s.porJugar)} (puedes pagarlos por anticipado)</div>` : ''}
+    ${s.porJugar > 0 ? `<div class="small${s === S.d.saldo && proximoMio() ? ` go" style="cursor:pointer" onclick="A.plantilla('${proximoMio().id}')` : ''}">📅 Próximos partidos: ${money(s.porJugar)} (puedes pagarlos por anticipado)</div>` : ''}
     ${s.pendiente > 0 ? `<div class="small">⏳ ${money(s.pendiente)} en revisión</div>` : ''}</div>`;
 }
 const deudaCerrada = j => j.deudaCerrada != null ? j.deudaCerrada : j.deuda;
+/** El próximo partido abierto donde tengo algo por pagar (yo o mis galletas). */
+const proximoMio = () => S.d.partidos.filter(p => p.estado === 'abierto' && insOf(p.id).some(i => (i.jugadorId === S.d.me.id || i.invitadoPor === S.d.me.id)
+  && i.estado === 'titular' && i.pago !== 'pagado' && i.pago !== 'revision')).sort(asc)[0];
+/** v3.1 · Mi cuenta en una hoja (sin salir de la pestaña en que estoy). */
+A.miCuenta = () => modal(`<h2>💰 Mi cuenta</h2>${viewCuenta()}`, { key: 'cuenta', t: 'a mi cuenta', f: () => A.miCuenta() });
 function rowMov(m, adminView) {
   const cargo = m.tipo === 'cargo';
   const muerto = m.estado === 'anulado' || m.estado === 'rechazado';
@@ -1273,66 +1334,80 @@ A.verDatos = pid => {
   modal(`<h2>${fechaLarga(p.fecha)}</h2><p class="mute">Datos para transferir de este partido</p><pre class="datos">${esc(p.datosTransferencia)}</pre>
     <button class="btn pri full" onclick="A.copiar(partidoById('${pid}').datosTransferencia)">📋 Copiar datos</button>`);
 };
-/* ---------- v3: calificar (coronas de crack) y elegir equipo ----------
- * Aparece al informar un pago (y en el partido, para quien ya lo pagó). La nota es anónima y se suma cuando el admin aprueba el pago. */
-let CAL = null;   // { pid, notas: { id: 1-5 }, crack: id, equipo }
-function cajaCalificar(pid) {
-  const L = porCalificar();
-  if (!L.length) { CAL = null; return ''; }
-  const x = L.find(c => c.h.id === pid) || L[0], h = x.h, me = S.d.me.id;
-  CAL = { pid: h.id, notas: {}, crack: '', equipo: h.equipo[me] || '' };
+/* ---------- v3.1: calificar (coronas de crack), elegir equipo y EL CRACK DE LA SEMANA ----------
+ * Después de pagar el partido (o con el pago en revisión). Todo va junto y UNA sola vez: no se puede cambiar.
+ * La nota es anónima y se suma cuando se aprueba el pago. */
+let CAL = null;   // { pid, notas: { id: 1-5 }, crack: id, equipo, elegir: ¿elige su equipo? }
+A.calificar = pid => {
+  const x = calificable(pid), h = histDe(pid), me = S.d.me.id;
+  if (!x || !h) return toast((S.d.misVotos || {})[pid] ? 'Ya calificaste este partido' : 'No tienes este partido por calificar', 'err');
+  if (!x.puede) return modal(`<h2>👑 Califica a tus compañeros</h2><p class="mute">${esc(h.nombre)} · ${fechaLarga(h.fecha)}</p>
+    <div class="status warn">💸 Primero informa tu pago de este partido. Después calificas a tus compañeros y eliges al crack de la semana.</div>
+    <button class="btn pri full big" onclick="A.pagar()">💸 Informar un pago</button>`);
+  const elegir = h.modo !== 'admin';
+  CAL = { pid, notas: {}, crack: '', equipo: h.equipo[me] || '', elegir };
   const compas = h.jugaron.filter(id => id !== me).sort((a, b) => {
-    const ea = h.equipo[a] === CAL.equipo ? 0 : 1, eb = h.equipo[b] === CAL.equipo ? 0 : 1;
+    const ea = CAL.equipo && h.equipo[a] === CAL.equipo ? 0 : 1, eb = CAL.equipo && h.equipo[b] === CAL.equipo ? 0 : 1;
     return ea - eb || nombreDe(a).localeCompare(nombreDe(b));
   });
+  let n = 0;
   const fila = id => `<div class="li" data-cal="${id}">${avatar(id, nombreDe(id), 'sm')}<div class="grow"><div class="t">${esc(nombreDe(id))}
       ${EQ[h.equipo[id]] ? `<span class="small">${EQ[h.equipo[id]].e}</span>` : ''}</div>
-      <div class="coronas">${[1, 2, 3, 4, 5].map(n => `<button data-n="${n}" aria-label="${n} corona${n > 1 ? 's' : ''}" onclick="A.corona('${id}',${n})">👑</button>`).join('')}</div></div>
-      <button class="mvp" title="El más crack" aria-label="Votar como el más crack" onclick="A.votoCrack('${id}')">🏆</button></div>`;
-  return `<div class="calbox" id="cal_box">
-    ${L.length > 1 ? `<label>Partido<select id="cal_pid" onchange="A.cambiarPartidoCal(this.value)">${L.map(c => `<option value="${c.h.id}" ${c.h.id === h.id ? 'selected' : ''}>${esc(c.h.nombre)} · ${fechaCorta(c.h.fecha)}</option>`).join('')}</select></label>`
-      : `<div class="sub" style="margin-top:10px">⚽ ${esc(h.nombre)} · ${fechaCorta(h.fecha)}</div>`}
-    ${x.elegirEquipo ? `<label>¿En qué equipo jugaste?</label><div class="seg eq" id="cal_eq">${Object.keys(EQ).map(e =>
-      `<button class="${CAL.equipo === e ? 'on' : ''}" data-v="${e}" onclick="A.segT(this);CAL.equipo=segVal('cal_eq')">${EQ[e].e} ${EQ[e].t}</button>`).join('')}</div>` : ''}
-    ${x.votar ? `<h3 style="margin:16px 0 2px;font-size:17px">👑 ¿Qué tan crack estuvieron tus compañeros?</h3>
-      <p class="small mute" style="margin:0">De 1 a 5 coronas de crack. Toca 🏆 para votar por <b>el más crack del partido</b>.
-        Es anónimo${S.d.me.rol === 'admin' ? '' : ' y se suma cuando el admin apruebe tu pago'}. Puedes dejar a alguien sin nota.</p>
-      <div class="list" style="padding:0">${compas.map(fila).join('') || '<p class="mute small">No hay compañeros para calificar.</p>'}</div>`
-      : '<p class="small mute">👑 Ya calificaste este partido.</p>'}
-  </div>`;
-}
-A.cambiarPartidoCal = pid => { const b = document.getElementById('cal_box'); if (b) b.outerHTML = cajaCalificar(pid); };
+      <div class="coronas">${[1, 2, 3, 4, 5].map(k => `<button data-n="${k}" aria-label="${k} corona${k > 1 ? 's' : ''}" onclick="A.corona('${id}',${k})">👑</button>`).join('')}</div></div></div>`;
+  modal(`<h2>👑 Califica el partido</h2><p class="mute" style="margin:0">${esc(h.nombre)} · ${fechaLarga(h.fecha)}</p>
+    <div class="status warn small">⚠️ Se envía <b>una sola vez</b> y después <b>no se puede cambiar</b>. Es anónima.</div>
+    ${elegir ? `<h3 class="paso"><b>${++n}</b>¿En qué equipo jugaste?</h3><div class="seg eq" id="cal_eq">${Object.keys(EQ).map(e =>
+      `<button class="${CAL.equipo === e ? 'on' : ''}" data-v="${e}" onclick="A.segT(this);CAL.equipo=segVal('cal_eq');A.enviarVoto(true)">${EQ[e].e} ${EQ[e].t}</button>`).join('')}</div>` : ''}
+    <h3 class="paso"><b>${++n}</b>¿Qué tan crack estuvieron tus compañeros?</h3>
+    <p class="small mute" style="margin:0">De 1 a 5 coronas de crack 👑. Puedes dejar a alguien sin nota.</p>
+    <div class="list" style="padding:0">${compas.map(fila).join('') || '<p class="mute small">No hay compañeros para calificar.</p>'}</div>
+    <div class="crackbox"><h3>🏆 <span style="font-size:13px;vertical-align:2px">${++n}.</span> Elige a<br><span style="font-size:24px;font-weight:900;letter-spacing:-.01em">EL CRACK DE LA SEMANA</span></h3>
+      <p class="small center" style="margin:4px 0 0;color:#5a4300">El mejor de la cancha. Toca su foto.</p>
+      <div class="crackgrid">${compas.map(id => `<button data-crack="${id}" onclick="A.votoCrack('${id}')">${avatar(id, nombreDe(id), 'lg')}<span class="nm">${esc(nombreDe(id))}</span></button>`).join('')}</div></div>
+    <div id="cal_ok"></div>
+    <button class="btn oro full big" id="cal_enviar" style="margin-top:16px" onclick="A.enviarVoto()">Enviar calificación</button>`, { key: 'cal:' + pid, t: 'a calificar', f: () => A.calificar(pid) });
+};
 A.corona = (id, n) => {
   CAL.notas[id] = CAL.notas[id] === n ? 0 : n;   // tocar la misma la quita
   document.querySelectorAll(`[data-cal="${id}"] .coronas button`).forEach(b => b.classList.toggle('on', Number(b.dataset.n) <= CAL.notas[id]));
+  A.enviarVoto(true);
 };
 A.votoCrack = id => {
   CAL.crack = CAL.crack === id ? '' : id;
-  document.querySelectorAll('[data-cal] .mvp').forEach(b => b.classList.toggle('on', b.closest('[data-cal]').dataset.cal === CAL.crack));
+  document.querySelectorAll('#modal [data-crack]').forEach(b => b.classList.toggle('on', b.dataset.crack === CAL.crack));
+  A.enviarVoto(true);
 };
-/** Lo que se manda al servidor (null si no eligió nada). */
+/** Lo que se manda al servidor. */
 function votoArg() {
-  if (!CAL) return null;
   const notas = {};
   Object.keys(CAL.notas).forEach(id => { if (CAL.notas[id]) notas[id] = CAL.notas[id]; });
-  const x = porCalificar().find(c => c.h.id === CAL.pid);
-  const equipo = x && x.elegirEquipo && CAL.equipo && CAL.equipo !== x.h.equipo[S.d.me.id] ? CAL.equipo : '';
-  return Object.keys(notas).length || CAL.crack || equipo ? { partidoId: CAL.pid, notas, crack: CAL.crack, equipo } : null;
+  return { partidoId: CAL.pid, notas, crack: CAL.crack, equipo: CAL.elegir ? CAL.equipo : '' };
 }
-/** Calificar / elegir equipo sin informar un pago (quien ya pagó ese partido o lo tiene en revisión). */
-A.calificar = pid => {
-  const caja = cajaCalificar(pid);
-  if (!caja) return toast('No tienes partidos por calificar', 'err');
-  modal(`<h2>👑 Coronas de crack</h2><p class="mute small" style="margin:0">Vota por el más crack del partido.</p>${caja}
-    <button class="btn pri full big" style="margin-top:16px" onclick="A.enviarVoto()">Guardar</button>`);
+/** 1er toque: revisa y pide confirmar (no se puede cambiar) · 2do toque ("Sí, enviar"): la envía. reset = cambió algo: vuelve a pedir confirmar. */
+A.enviarVoto = reset => {
+  const box = document.getElementById('cal_ok'), btn = document.getElementById('cal_enviar');
+  if (!CAL || !box) return;
+  if (reset === true) { box.innerHTML = ''; btn.textContent = 'Enviar calificación'; CAL.listo = false; return; }
+  const v = votoArg(), n = Object.keys(v.notas).length;
+  if (CAL.elegir && !CAL.equipo) return toast('Elige en qué equipo jugaste ⚪⚫', 'err');
+  if (!n) return toast('Califica al menos a un compañero con coronas 👑', 'err');
+  if (!v.crack) return toast('Elige al crack de la semana 🏆', 'err');
+  if (!CAL.listo) {
+    CAL.listo = true;
+    box.innerHTML = `<div class="confirma">✋ <b>¿Enviar?</b> Calificaste a ${plural(n, 'compañero')}${CAL.elegir ? ` · jugaste en ${EQ[CAL.equipo].e} ${EQ[CAL.equipo].t}` : ''} ·
+      🏆 crack de la semana: <b>${esc(nombreDe(v.crack))}</b>.<br>Después no se puede cambiar.</div>`;
+    btn.textContent = '✅ Sí, enviar calificación';
+    return;
+  }
+  act('calificar', v);
 };
-A.enviarVoto = () => {
-  const v = votoArg();
-  if (!v) return toast('Califica a alguien, vota por el más crack o elige tu equipo', 'err');
-  act('calificar', v, () => { if (partidoById(v.partidoId)) A.plantilla(v.partidoId); });
-};
-/** Informar un pago. pid (opcional) = el partido que se propone calificar. */
-A.pagar = pid => {
+/** Después de informar un pago: si ya puedo calificar mi último partido, se abre para calificarlo. */
+function ofrecerCalificar() {
+  const x = porCalificar().find(c => c.puede);
+  if (x && histDe(x.partidoId)) A.calificar(x.partidoId);
+}
+/** Informar un pago. v3.1: la calificación va después (si queda pagado o en revisión el último partido que jugué, se ofrece). */
+A.pagar = () => {
   const d = S.d.saldo.deuda - S.d.saldo.pendiente;
   modal(`<h2>Informar un pago</h2><p class="mute small">El administrador lo revisará y quedará descontado de tu deuda.</p>
     <label>Monto${inputMonto('p_monto', d > 0 ? d : '')}</label>
@@ -1340,14 +1415,13 @@ A.pagar = pid => {
     <div class="seg" id="p_met"><button class="on" data-v="transferencia" onclick="A.seg(this)">🏦 Transferencia</button><button data-v="efectivo" onclick="A.seg(this)">💵 Efectivo</button></div>
     ${campoArchivo('Comprobante <span class="small">(obligatorio en transferencias)</span>')}
     <label>Nota (opcional)<input id="p_nota" maxlength="200" placeholder="Ej: pago de 2 partidos"></label>
-    ${cajaCalificar(typeof pid === 'string' ? pid : '')}
-    <button class="btn pri full big" style="margin-top:16px" onclick="A.enviarPago()">Enviar pago</button>`);
+    <button class="btn pri full big" style="margin-top:16px" onclick="A.enviarPago()">Enviar pago</button>
+    <p class="small mute center">👑 Después de pagar calificas a tus compañeros y eliges al crack de la semana.</p>`);
 };
 A.enviarPago = () => {
   const metodo = segVal('p_met');
   if (metodo === 'transferencia' && !FILE) return toast('Adjunta el comprobante de la transferencia', 'err');
-  const partido = votoArg();
-  act('informarPago', Object.assign({ monto: val('p_monto'), metodo, nota: val('p_nota'), archivo: archivoArg() }, partido ? { partido } : {}));
+  act('informarPago', { monto: val('p_monto'), metodo, nota: val('p_nota'), archivo: archivoArg() }, ofrecerCalificar);
 };
 
 /* ---------- perfil ---------- */
@@ -1355,7 +1429,7 @@ function viewPerfil() {
   const me = S.d.me;
   const ios = /iPhone|iPad|iPod/i.test(navigator.userAgent);
   const conFoto = tieneFoto(me.id);
-  return `<div class="card"><div class="row"><button class="avbtn" onclick="A.elegirFoto()" aria-label="${conFoto ? 'Cambiar' : 'Poner'} foto o logo">${avatar(me.id, me.nombre, 'lg')}<span class="cam">📷</span></button><div class="grow">
+  return avisoFicha(true) + `<div class="card"><div class="row"><button class="avbtn" onclick="A.elegirFoto()" aria-label="${conFoto ? 'Cambiar' : 'Poner'} foto o logo">${avatar(me.id, me.nombre, 'lg')}<span class="cam">📷</span></button><div class="grow">
       <div class="t" style="font-size:20px;font-weight:750">${esc(me.nombre)}</div>
       <div class="mute">${esc(fmtTel(me.telefono))} ${me.rol === 'admin' ? '<span class="tag">ADMIN</span>' : ''}</div></div></div>
       <div class="btns"><button class="btn sm" onclick="A.elegirFoto()">📷 ${conFoto ? 'Cambiar foto o logo' : 'Poner foto o logo'}</button>
@@ -1363,7 +1437,7 @@ function viewPerfil() {
       <button class="btn sm full" style="margin-top:8px" onclick="A.perfil(S.d.me.id)">👁️ Ver mi perfil (como lo ven los demás)</button>
       <input type="file" id="ft_file" accept="image/*" hidden onchange="A.fotoElegida(this)">
       <p class="small mute">Tu foto o logo aparece junto a tu nombre en las listas. Ingresas con tu nombre y tu teléfono; si cambias de número, avísale a un administrador.</p></div>
-    <h3 class="sec">Mi ficha de jugador</h3>${formFicha(me)}
+    <h3 class="sec" id="sec_ficha">Mi ficha de jugador</h3>${formFicha(me)}
     <h3 class="sec">Notificaciones</h3><div class="card">${cardNotif()}</div>
     <h3 class="sec">Colores</h3><div class="card"><div class="small mute">Elige la paleta de la app (sólo cambia en este celular).</div>
       <div class="pals">${Object.keys(PALETAS).map(n => `<button class="pal ${PAL === n ? 'on' : ''}" onclick="A.paleta('${n}')" aria-label="Paleta ${PALETAS[n].nombre}">
@@ -1379,6 +1453,22 @@ function viewPerfil() {
     <p class="small mute center">${APP} · versión ${VERSION_APP}</p>`;
 }
 
+/** v3.1 · Aviso de ficha incompleta (en Perfil; también lo recibe como notificación). enTab = ir a la ficha de esta pestaña. */
+function avisoFicha(enTab) {
+  const f = fichaFalta(S.d.me);
+  if (!f.length) return '';
+  return `<div class="status warn go" onclick="${enTab ? `document.getElementById('sec_ficha').scrollIntoView({behavior:'smooth'})` : 'A.editarFicha()'}">📋 <b>Completa tu perfil de jugador.</b>
+    Te falta: ${esc(listaY(f))}. Con tu posición te ubicamos en la cancha del line up ⚽</div>`;
+}
+/** v3.1 · Mi foto y mi ficha en una hoja (sin salir de la pestaña en que estoy). */
+A.editarFicha = () => {
+  const me = S.d.me, conFoto = tieneFoto(me.id);
+  modal(`<h2>📋 Mi perfil de jugador</h2>${avisoFicha(false).replace(' go" onclick="A.editarFicha()"', '"')}
+    <div class="row" style="margin-top:10px"><button class="avbtn" onclick="A.elegirFoto()" aria-label="Foto o logo">${avatar(me.id, me.nombre, 'lg')}<span class="cam">📷</span></button>
+      <div class="grow"><button class="btn sm" onclick="A.elegirFoto()">📷 ${conFoto ? 'Cambiar foto o logo' : 'Poner foto o logo'}</button></div></div>
+    <input type="file" id="ft_file" accept="image/*" hidden onchange="A.fotoElegida(this)">
+    <div style="margin-top:10px">${formFicha(me)}</div>`, { key: 'ficha', t: 'a tu perfil', f: () => A.editarFicha() });
+};
 /* ---------- mi ficha de jugador ---------- */
 function segOpc(id, opciones, actual) {
   return `<div class="seg" id="${id}">${Object.keys(opciones).map(k =>
@@ -1403,20 +1493,25 @@ function formFicha(j) {
 }
 A.edadHint = () => {
   const v = val('pf_nac'), e = v ? edad(v) : null;
-  document.getElementById('pf_edad').textContent = e != null && e >= 0 ? e + ' años' : '—';
+  elId('pf_edad').textContent = e != null && e >= 0 ? e + ' años' : '—';
 };
 A.guardarFicha = () => act('guardarPerfil', { nacimiento: val('pf_nac'), altura: val('pf_alt'), peso: val('pf_peso'),
-  posicionA: segVal('pf_posA'), posicionB: segVal('pf_posB'), pie: segVal('pf_pie'), arquero: document.getElementById('pf_arq').checked });
+  posicionA: segVal('pf_posA'), posicionB: segVal('pf_posB'), pie: segVal('pf_pie'), arquero: elId('pf_arq').checked });
 
 /* ---------- notificaciones ---------- */
 A.notifs = () => {
   const L = S.d.notificaciones || [];
   modal(`<h2>🔔 Notificaciones</h2>
-    ${L.length ? `<div>${L.map(n => `<div class="notif${n.leida ? '' : ' nueva'}"${n.partidoId && partidoById(n.partidoId) ? ` style="cursor:pointer" onclick="A.plantilla('${n.partidoId}')"` : ''}>
-        <div class="t">${esc(n.texto)}${n.partidoId && partidoById(n.partidoId) ? ' <span class="mute">›</span>' : ''}</div><div class="small mute">${fechaHora(n.creado)}</div></div>`).join('')}</div>`
+    ${L.length ? `<div>${L.map(n => {
+      // v3.1: cada aviso lleva a lo suyo (el partido, o la ficha si es de perfil incompleto)
+      const ir = n.tipo === 'perfil' ? 'A.editarFicha()' : n.partidoId && partidoById(n.partidoId) ? `A.plantilla('${n.partidoId}')` : '';
+      return `<div class="notif${n.leida ? '' : ' nueva'}"${ir ? ` style="cursor:pointer" onclick="${ir}"` : ''}>
+        <div class="t">${esc(n.texto)}${ir ? ' <span class="mute">›</span>' : ''}</div><div class="small mute">${fechaHora(n.creado)}</div></div>`;
+    }).join('')}</div>`
       : '<p class="mute">No tienes notificaciones. Cuando cierren un partido que debas, te avisamos aquí.</p>'}
-    ${S.d.saldo.deuda > S.d.saldo.pendiente ? `<button class="btn pri full" style="margin-top:12px" onclick="closeModal();A.tab('cuenta');A.pagar()">💸 Informar un pago</button>` : ''}
-    ${PUSH === 'off' ? `<button class="btn full" style="margin-top:8px" onclick="A.activarNotif()">Recibirlas en el celular</button>` : ''}`);
+    ${S.d.saldo.deuda > S.d.saldo.pendiente ? `<button class="btn pri full" style="margin-top:12px" onclick="A.pagar()">💸 Informar un pago</button>` : ''}
+    ${PUSH === 'off' ? `<button class="btn full" style="margin-top:8px" onclick="A.activarNotif()">Recibirlas en el celular</button>` : ''}`,
+    { key: 'notifs', t: 'a notificaciones', f: () => A.notifs() });
   if (sinLeer()) {
     call('leerNotificaciones').then(() => { S.d.notificaciones.forEach(n => n.leida = true); const b = document.querySelector('#bell .badge'); if (b) b.remove(); }).catch(() => { });
   }
@@ -1586,8 +1681,7 @@ A.jugador = id => {
       <label>Teléfono (su clave)${campoTel('e_tel', tel9(j.telefono))}</label>
       <button class="btn full" style="margin-top:10px" onclick="act('editarJugador',{id:'${id}',nombre:val('e_nombre'),telefono:val('e_tel')},()=>A.jugador('${id}'))">Guardar nombre y teléfono</button>
       <button class="btn sm red" style="margin-top:10px" onclick="act('editarJugador',{id:'${id}',activo:${j.activo === 'si' ? 'false' : 'true'}})">${j.activo === 'si' ? 'Desactivar cuenta' : 'Activar cuenta'}</button>
-      </details>`}`);
-  S.ultimo = { t: 'a su cuenta', f: () => A.jugador(id) };
+      </details>`}`, { key: 'c:' + id, t: 'a su cuenta', f: () => A.jugador(id) });
 };
 A.movAdmin = (id, tipo) => {
   const j = jugadorById(id);
@@ -1637,7 +1731,7 @@ function formPartido(p) {
     <label class="li" style="margin:8px 0 0;color:var(--ink);font-weight:400"><input type="checkbox" id="n_gal" ${p.galletas ? 'checked' : ''}>
       <div class="grow"><div class="t">🍪 Permitir galletas</div><div class="small mute">Cada jugador puede invitar hasta ${GALLETAS_MAX} (y las paga él).</div></div></label>
     <label class="li" style="margin:0;color:var(--ink);font-weight:400"><input type="checkbox" id="n_eq" ${p.equipos !== 'admin' ? 'checked' : ''}>
-      <div class="grow"><div class="t">⚪⚫ Los jugadores eligen su equipo al pagar</div><div class="small mute">Si lo desmarcas, sólo los admins arman los equipos (blanco y negro). Igual puedes corregirlos siempre.</div></div></label>
+      <div class="grow"><div class="t">⚪⚫ Los jugadores eligen su equipo (al calificar, después de pagar)</div><div class="small mute">Si lo desmarcas, sólo los admins arman los equipos (blanco y negro). Igual puedes corregirlos siempre.</div></div></label>
     <label>Nota (opcional)<input id="n_nota" maxlength="200" value="${esc(p.nota || '')}" placeholder="Ej: traer camiseta blanca y oscura"></label>
     ${campoDatos('n_datos', p.datosTransferencia)}`;
 }
@@ -1680,7 +1774,8 @@ A.gestionar = pid => {
       ${i.estado === 'titular' || i.estado === 'espera' ? `<button class="btn sm" onclick="act('adminQuitar',{partidoId:'${pid}',jugadorId:'${i.jugadorId}'},()=>A.gestionar('${pid}'))">Quitar</button>` : ''}</div>`).join('') : '<p class="mute">Nadie anotado todavía.</p>'}</div>
     ${libres.length ? `<label>Anotar a un jugador</label><div class="row"><select id="g_add" class="grow">${libres.map(j => `<option value="${j.id}">${esc(j.nombre)}</option>`).join('')}</select>
       <button class="btn" style="margin-top:6px" onclick="act('adminInscribir',{partidoId:'${pid}',jugadorId:val('g_add')},()=>A.gestionar('${pid}'))">Anotar</button></div>` : ''}
-    <button class="btn red full" style="margin-top:14px" onclick="A.suspender('${pid}')">🚫 Suspender partido</button>`);
+    <button class="btn red full" style="margin-top:14px" onclick="A.suspender('${pid}')">🚫 Suspender partido</button>`,
+    { key: 'g:' + pid, t: 'a gestionar', f: () => A.gestionar(pid) });
 };
 /** Editar todos los datos del partido (mientras no esté cerrado). */
 A.editarPartido = pid => {
@@ -1737,7 +1832,7 @@ A.equipos = pid => {
       ${L.length > 1 ? `<button class="btn sm" onclick="A.sortearEquipos()">🎲 Sortear</button>` : ''}</div>
     <div class="list" style="padding:0">${L.map(i => `<div class="li">${avIns(i, 'sm')}<div class="grow"><div class="t">${pl(i.galleta ? '' : i.jugadorId, esc(nombreIns(i)))}${letraPos(i)}</div></div>${seg(i)}</div>`).join('')
       || '<p class="mute">Nadie anotado todavía.</p>'}</div>
-    <p class="small mute">Toca de nuevo un color para dejarlo sin equipo.${p.equipos !== 'admin' ? ' Los jugadores también eligen el suyo al informar su pago.' : ' En este partido sólo los admins arman los equipos.'}</p>
+    <p class="small mute">Toca de nuevo un color para dejarlo sin equipo.${p.equipos !== 'admin' ? ' Los jugadores también eligen el suyo al calificar (después de pagar).' : ' En este partido sólo los admins arman los equipos.'}</p>
     <button class="btn pri full big" style="margin-top:8px" onclick="A.guardarEquipos('${pid}')">Guardar</button>`);
 };
 /** Reparte al azar: mitad blanco, mitad negro. */
@@ -1765,36 +1860,116 @@ function top3(L, fila, vacio) {
   if (!L.length) return `<p class="small mute" style="margin:8px 0">${vacio}</p>`;
   return L.slice(0, 3).map(fila).join('') + (L.length > 3 ? `<details><summary>Ver todos (${L.length})</summary>${L.slice(3).map((x, k) => fila(x, k + 3)).join('')}</details>` : '');
 }
+/* ---------- v3.1 · Line up del último partido: cancha de 7 vs 7 ----------
+ * Molde por equipo: 1 arquero + 2 defensas + 3 medios + 1 delantero (7). Cada jugador va al lugar que mejor calza con
+ * su ficha (🧤 arquero, posición y lado); los que no tienen ficha quedan al azar (un azar fijo por partido, para que no
+ * cambie cada vez que se abre). Con más de 7 en un equipo, los que sobran quedan de suplentes. */
+const MOLDE = [   // y: 0 = el arco propio · 100 = la mitad de la cancha. w = prioridad del puesto si faltan jugadores
+  { l: 'arquero', s: 'centro', x: 50, y: 15, w: 10 },
+  { l: 'defensa', s: 'izquierda', x: 28, y: 34, w: .25 }, { l: 'defensa', s: 'derecha', x: 72, y: 34, w: .25 },
+  { l: 'medio', s: 'izquierda', x: 15, y: 61, w: .1 }, { l: 'medio', s: 'centro', x: 50, y: 58, w: .3 }, { l: 'medio', s: 'derecha', x: 85, y: 61, w: .1 },
+  { l: 'delantero', s: 'centro', x: 50, y: 85, w: .2 }];
+/** Número "al azar" pero fijo para cada texto (0 a 1). */
+function azarFijo(s) { let h = 2166136261; for (const c of String(s)) { h ^= c.charCodeAt(0); h = Math.imul(h, 16777619); } return (h >>> 0) / 4294967296; }
+/** Qué tan bien calza un jugador en un puesto del molde. */
+function calce(j, m) {
+  if (m.l === 'arquero') return m.w + (j.arq ? 5 : 0) - (j.l ? .5 : 0);
+  return m.w + (j.l === m.l ? 3 : 0) + (j.s && j.s === m.s ? 1 : j.s === 'centro' && m.l === 'defensa' ? .5 : 0) - (j.arq && !j.l ? 1 : 0);
+}
+/** Arma un equipo: { pos: [{ j, m }], banca: [j] }. Prueba todas las combinaciones (hasta 9 jugadores). */
+function alinear(h, ids) {
+  const J = ids.map(id => {
+    const g = h.galletas && h.galletas[id];
+    if (g) return { id, nombre: g[0] || 'Galleta', galleta: true, host: g[2], arq: g[1] === 'arquero', l: g[1] === 'arquero' ? '' : g[1], s: '', r: azarFijo(h.id + id) };
+    const p = plantelById(id) || {};
+    return { id, nombre: nombreDe(id), arq: !!p.arquero, l: p.posicionA || '', s: p.posicionB || '', r: azarFijo(h.id + id) };
+  }).sort((a, b) => (b.arq - a.arq) || a.r - b.r);
+  const C = J.slice(0, 9).sort((a, b) => a.r - b.r), extra = J.slice(9), sobran = Math.max(0, C.length - MOLDE.length);
+  let mejor = -1, asig = null;
+  const cur = [], usado = MOLDE.map(() => false);
+  (function prueba(i, pts, banca) {
+    if (i === C.length) { if (pts > mejor) { mejor = pts; asig = cur.slice(); } return; }
+    MOLDE.forEach((m, k) => { if (!usado[k]) { usado[k] = true; cur[i] = k; prueba(i + 1, pts + calce(C[i], m), banca); usado[k] = false; } });
+    if (banca < sobran) { cur[i] = -1; prueba(i + 1, pts, banca + 1); }
+  })(0, 0, 0);
+  const pos = [], banca = extra.slice();
+  C.forEach((j, i) => { if (asig[i] >= 0) pos.push({ j, m: MOLDE[asig[i]] }); else banca.push(j); });
+  return { pos, banca };
+}
+const nombreCorto = n => String(n || '').trim().split(/\s+/)[0];
+/** La cancha con los dos equipos: ⚫ negro arriba (ataca hacia abajo) y ⚪ blanco abajo. Dorado: top 3 del ganador;
+ *  plateado: top 3 del que perdió (si empatan o aún no hay resultado, los dos en dorado). */
+function lineup(h) {
+  const gan = h.goles ? (h.goles[0] > h.goles[1] ? 'blanco' : h.goles[0] < h.goles[1] ? 'negro' : '') : '';
+  let fichas = '';
+  const banca = [];
+  ['negro', 'blanco'].forEach(e => {
+    const { pos, banca: b } = alinear(h, Object.keys(h.equipo).filter(id => h.equipo[id] === e));
+    const top = ((h.top || {})[e] || []).map(x => x[0]), brillo = gan && gan !== e ? 'plata' : 'oro';
+    pos.forEach(({ j, m }) => {
+      const x = e === 'blanco' ? m.x : 100 - m.x, y = e === 'blanco' ? 100 - m.y / 2 : m.y / 2, k = top.indexOf(j.id);
+      fichas += `<div class="p ${e}${k >= 0 ? ' ' + brillo : ''}" style="left:${x}%;top:${y}%" onclick="A.perfil('${j.galleta ? j.host : j.id}')"
+        title="${esc(j.nombre)}${m.l === 'arquero' ? ' · 🧤' : ''}">${avatar(j.id, j.nombre, '', j.galleta)}${k >= 0 ? `<i class="nro">${k + 1}</i>` : ''}${cracksDe(h).includes(j.id) ? '<i class="tr">🏆</i>' : ''}<br><span class="n">${esc(nombreCorto(j.nombre))}</span></div>`;
+    });
+    b.forEach(j => banca.push(EQ[e].e + ' ' + esc(j.nombre)));
+  });
+  const sinEq = h.jugaron.filter(id => !h.equipo[id]);
+  return `<div class="cancha"><i class="mc"></i><i class="cc"></i><i class="at"></i><i class="ab"></i><i class="gt"></i><i class="gb"></i>
+      <span class="eqn t">⚫ Negro</span><span class="eqn b">⚪ Blanco</span>${fichas}</div>
+    <div class="leyenda"><span><i style="background:#f2b705"></i>Top 3 ${gan ? 'del ganador' : ''}</span>${gan ? '<span><i style="background:#c9d1d9"></i>Top 3 del que perdió</span>' : ''}<span>🏆 crack de la semana</span></div>
+    ${banca.length ? `<p class="small mute" style="margin:6px 0 0">Suplentes: ${banca.join(' · ')}</p>` : ''}
+    ${sinEq.length ? `<p class="small mute" style="margin:6px 0 0">Sin equipo: ${sinEq.map(id => pl(id, esc(nombreDe(id)))).join(' · ')}</p>` : ''}`;
+}
+/** El último partido jugado: resultado, line up y top 3. */
+function cardUltimo() {
+  const h = (S.d.historial || [])[0];
+  if (!h) return '';
+  const hayEq = Object.keys(h.equipo).length > 0, g = h.goles;
+  const gan = g ? (g[0] > g[1] ? '⚪ Ganó Blanco' : g[0] < g[1] ? '⚫ Ganó Negro' : '🤝 Empate') : '';
+  return `<h3 class="sec">⚽ Último partido</h3><div class="card">
+    <div class="row${partidoById(h.id) ? ` go" style="cursor:pointer" onclick="A.plantilla('${h.id}')` : ''}"><div class="grow"><div class="t" style="font-weight:750">${esc(h.nombre)}</div>
+      <div class="small mute">${fechaLarga(h.fecha)} · ${esc(h.hora)}</div></div></div>
+    ${g ? `<div class="marcador"><span>⚪ Blanco</span><b>${g[0]} – ${g[1]}</b><span>Negro ⚫</span></div><div class="center small" style="font-weight:800;margin-top:6px">${gan}</div>`
+      : '<p class="small mute center" style="margin:10px 0 0">Resultado pendiente</p>'}
+    ${hayEq ? lineup(h) : '<p class="small mute">Los equipos todavía no se arman: este es el top del partido.</p>'}
+    ${bloqueTops(h) || '<p class="small mute" style="margin:10px 0 0">Todavía no hay calificaciones de este partido.</p>'}</div>`;
+}
 function viewPichanga() {
   const c = S.d.config, logo = fotoDe(LOGO_ID), per = S.rkPer || 'semana';
   const js = (S.d.plantel || []).filter(j => j.activo).sort((a, b) => a.nombre.localeCompare(b.nombre));
   const H = S.d.historial || [];
-  const rkH = ranking('historico'), top = rkH.slice(0, 3);
+  const top = rankingDe('historico');
   const pod = (r, k) => r ? `<div class="p${k + 1}" onclick="A.perfil('${r.id}')">${avatar(r.id, nombreDe(r.id), k ? 'lg' : 'xl')}
       <span class="md">${MEDALLA[k]}</span><div class="nm">${esc(nombreDe(r.id))}</div><div class="vl">👑 ${notaTxt(r.prom)}</div></div>` : '<div style="background:none"></div>';
-  const cs = cracksPeriodo('semana')[0];
-  const sinNotas = 'Aún no hay calificaciones. Se suman cuando los jugadores informan su pago y el admin lo aprueba 👑';
+  const cs = crackSemana(), yo = porCalificar().find(x => x.puede);
+  const sinNotas = 'Aún no hay calificaciones. Los jugadores califican después de pagar y cuentan cuando se aprueba el pago 👑';
   return `<div class="pch">${isAdmin() ? `<button class="btn sm ed" onclick="A.editarPichanga()">✏️ Editar</button>` : ''}
       <div class="lg" ${isAdmin() ? 'style="cursor:pointer" onclick="A.editarPichanga()"' : ''}>${logo ? `<img src="${esc(logo)}" alt="Logo">` : '🏟️'}</div>
       <h2>${esc(c.nombreGrupo)}</h2>
       <div class="small" style="opacity:.9;margin-top:4px">👥 ${plural(js.length, 'jugador', 'jugadores')} · ⚽ ${plural(H.length, 'partido jugado', 'partidos jugados')}</div></div>
 
+    ${cs ? `<div class="crackhero" onclick="A.perfil('${cs.id}')"><div class="tt">El crack de la semana</div><div class="copa">🏆</div>
+        ${avatar(cs.id, nombreDe(cs.id), 'xl')}<div class="nm">${esc(nombreDe(cs.id))}</div>
+        <div class="small" style="font-weight:650">${plural(cs.votos, 'voto')}${cs.prom ? ` · 👑 ${notaTxt(cs.prom)}` : ''} · ${periodoTxt('semana')}</div>
+        ${yo ? `<button class="btn full" onclick="event.stopPropagation();A.calificar('${yo.partidoId}')">🗳️ Califica y vota tú también</button>` : ''}</div>`
+      : `<div class="crackhero" style="cursor:default"><div class="tt">El crack de la semana</div><div class="copa">🏆</div>
+        <p style="margin:4px 0 0;font-weight:650">Todavía nadie recibe votos esta semana (de lunes a domingo).</p>
+        ${yo ? `<button class="btn full" onclick="A.calificar('${yo.partidoId}')">🗳️ Elige al crack de la semana</button>` : ''}</div>`}
+
+    ${cardUltimo()}
+
     <h3 class="sec">🏆 Top 3 de la pichanga</h3>
     <div class="card">${top.length ? `<div class="podio">${pod(top[1], 1)}${pod(top[0], 0)}${pod(top[2], 2)}</div>
       <p class="small mute center" style="margin:10px 0 0">Promedio de coronas de crack de todos los partidos. La 👑 la lleva el 1° del ranking de la semana.</p>` : `<p class="small mute center">${sinNotas}</p>`}</div>
 
-    <h3 class="sec">👑 Crack de la semana</h3>
-    <div class="card">${cs ? `<div class="crack" onclick="A.perfil('${cs.id}')">${avatar(cs.id, nombreDe(cs.id), 'lg')}<div class="grow">
-        <div class="t2">${esc(nombreDe(cs.id))}</div><div class="small mute">🏆 ${plural(cs.v, 'voto')} como el más crack · ${periodoTxt('semana')}</div></div><span class="mute">›</span></div>`
-      : '<p class="small mute" style="margin:0">Todavía nadie recibe votos como el más crack esta semana (de lunes a domingo).</p>'}</div>
-
     <h3 class="sec">📊 Ranking de coronas</h3>
     <div class="card"><div class="seg" style="margin:0 0 6px">${Object.keys(PERIODOS).map(k => `<button class="${per === k ? 'on' : ''}" onclick="A.rkPer('${k}')">${PERIODOS[k].t}</button>`).join('')}</div>
       <div class="small mute center">${periodoTxt(per)}</div>
-      <div class="rk">${top3(ranking(per), (r, k) => filaRk(k, r.id, `<span class="nota">👑 ${notaTxt(r.prom)}</span>`, plural(r.pj, 'partido') + ' · ' + plural(r.votos, 'nota')), sinNotas)}</div></div>
+      <div class="rk">${top3(rankingDe(per), (r, k) => filaRk(k, r.id, `<span class="nota">👑 ${notaTxt(r.prom)}</span>`, plural(r.pj, 'partido')), sinNotas)}</div>
+      <p class="small mute center" style="margin:6px 0 0">Sólo se muestra la nota del top 3.</p></div>
 
-    <h3 class="sec">🏆 Más veces crack</h3>
-    <div class="card rk">${top3(vecesCrack(), (r, k) => filaRk(k, r.id, `<span class="nota">🏆 ${r.v}</span>`, plural(r.v, 'vez', 'veces') + ' el más crack del partido'), 'Aún nadie ha sido elegido el más crack de un partido.')}</div>
+    <h3 class="sec">🏆 Más veces crack de la semana</h3>
+    <div class="card rk">${top3(vecesCrack(), (r, k) => filaRk(k, r.id, `<span class="nota">🏆 ${r.v}</span>`, plural(r.v, 'vez', 'veces') + ' el crack de la semana'), 'Aún nadie ha sido elegido el crack de la semana.')}</div>
 
     <h3 class="sec">⚽ Ganadores</h3>
     <div class="card rk">${top3(ganadores(), (r, k) => filaRk(k, r.id, `<span class="nota">${r.G} G</span>`, `${plural(r.G, 'ganado')} · ${plural(r.E, 'empatado')} · ${plural(r.P, 'perdido')}`),
@@ -1810,31 +1985,30 @@ A.rkPer = k => { S.rkPer = k; render(); };
 A.perfil = id => {
   const j = plantelById(id);
   if (!j) return;
-  const volver = S.ultimo;   // la hoja que estaba abierta (ej: el partido) para poder volver
-  const s = statsJugador(id), pos = ranking('historico').findIndex(r => r.id === id), top = id === mejorEvaluado();
+  const s = statsJugador(id), top = id === mejorEvaluado(), cs = crackSemana();
+  const pos = rankingDe('historico').findIndex(r => r.id === id);   // sólo viene el top 3: la nota de los demás es oculta
   const ficha = [j.edad != null ? j.edad + ' años' : ''].concat(fichaTxt(Object.assign({}, j, { nacimiento: '' }))).filter(Boolean);
   const fila = h => {
-    const e = h.equipo[id], r = resultadoDe(h, id), x = h.notas[id], cr = cracksDe(h).includes(id);
+    const e = h.equipo[id], r = resultadoDe(h, id), pu = puestoEn(h, id), cr = cracksDe(h).includes(id);
     return `<div class="li${partidoById(h.id) ? ' tap" onclick="A.plantilla(\'' + h.id + '\')' : ''}"><div class="grow"><div class="t">${esc(h.nombre)}</div>
-      <div class="small mute">${fechaCorta(h.fecha)}${e ? ' · ' + EQ[e].e + ' ' + EQ[e].t : ''}${h.goles ? ` · ${h.goles[0]}–${h.goles[1]}` : ''}${cr ? ' · 🏆 el más crack' : ''}</div></div>
-      ${r ? `<span class="res ${r}">${RES[r]}</span>` : ''}${x && x[1] ? `<span class="nota" style="margin-left:6px">👑 ${notaTxt(x[0])}</span>` : ''}</div>`;
+      <div class="small mute">${fechaCorta(h.fecha)}${e ? ' · ' + EQ[e].e + ' ' + EQ[e].t : ''}${h.goles ? ` · ${h.goles[0]}–${h.goles[1]}` : ''}${cr ? ' · 🏆 crack de la semana' : ''}</div></div>
+      ${r ? `<span class="res ${r}">${RES[r]}</span>` : ''}${pu ? `<span class="nota" style="margin-left:6px">${MEDALLA[pu.k]} ${notaTxt(pu.n)}</span>` : ''}</div>`;
   };
-  modal(`${volver ? `<button class="btn sm link" style="padding:0 0 4px" onclick="A.volver()">‹ Volver ${volver.t}</button>` : ''}
-    <div class="pf-head">${avatar(id, j.nombre, 'xl')}<h2>${esc(j.nombre)}</h2>
+  modal(`<div class="pf-head">${avatar(id, j.nombre, 'xl')}<h2>${esc(j.nombre)}</h2>
       <div>${j.rol === 'admin' ? '<span class="tag">ADMIN</span> ' : ''}${j.arquero ? '<span class="tag">🧤 ARQUERO</span> ' : ''}${!j.activo ? '<span class="tag">INACTIVO</span>' : ''}</div></div>
-    ${top ? `<div class="status center" style="background:#fff4c2;color:#5a4300">👑 Mejor evaluado de la semana</div>` : ''}
-    ${ficha.length ? `<div class="ficha" style="justify-content:center">${ficha.map(f => `<span class="chip">${esc(f)}</span>`).join('')}</div>` : `<p class="small mute center">${id === S.d.me.id ? 'Completa tu ficha en Perfil.' : 'Aún no completa su ficha de jugador.'}</p>`}
-    <div class="stats"><div><b>${s.pj}</b>partidos</div><div><b>${notaTxt(s.prom)}</b>👑 nota</div><div><b>${s.cracks}</b>🏆 crack</div>
+    ${cs && cs.id === id ? `<div class="status center crk">🏆 <b>El crack de la semana</b></div>` : ''}
+    ${top ? `<div class="status center crk">👑 Mejor evaluado de la semana</div>` : ''}
+    ${ficha.length ? `<div class="ficha" style="justify-content:center">${ficha.map(f => `<span class="chip">${esc(f)}</span>`).join('')}</div>` : `<p class="small mute center">${id === S.d.me.id ? 'Completa tu ficha de jugador.' : 'Aún no completa su ficha de jugador.'}</p>`}
+    <div class="stats"><div><b>${s.pj}</b>partidos</div><div><b>${s.tops}</b>🏅 top 3</div><div><b>${s.cracks}</b>🏆 crack</div>
       <div><b style="font-size:15px;line-height:1.75">${s.G}-${s.E}-${s.P}</b>G-E-P</div></div>
-    ${pos >= 0 ? `<p class="small center go" style="cursor:pointer;margin:0" onclick="closeModal();A.tab('pichanga')">#${pos + 1} del ranking histórico de coronas</p>` : ''}
+    ${pos >= 0 ? `<p class="small center" style="margin:0;font-weight:700">${MEDALLA[pos]} #${pos + 1} del ranking histórico · 👑 ${notaTxt(rankingDe('historico')[pos].prom)}</p>` : ''}
+    <p class="small mute center" style="margin:4px 0 0">🏅 veces en el top 3 de su equipo (o del partido). La nota de cada jugador es oculta.</p>
     <h3 class="sec">Últimos partidos</h3>
     <div class="list" style="padding:0">${s.H.slice(0, 10).map(fila).join('') || '<p class="mute small">Todavía no juega partidos en la app.</p>'}</div>
-    ${id === S.d.me.id ? `<button class="btn full" style="margin-top:12px" onclick="closeModal();A.tab('perfil')">✏️ Editar mi foto y mi ficha</button>` : ''}
-    ${isAdmin() ? `<button class="btn full" style="margin-top:8px" onclick="A.jugador('${id}')">🛠️ Administrar cuenta y deuda</button>` : ''}`);
-  S.ultimo = { t: 'al perfil', f: () => A.perfil(id) };
-  S.volver = volver;
+    ${id === S.d.me.id ? `<button class="btn full" style="margin-top:12px" onclick="A.editarFicha()">✏️ Editar mi foto y mi ficha</button>` : ''}
+    ${isAdmin() ? `<button class="btn full" style="margin-top:8px" onclick="A.jugador('${id}')">🛠️ Administrar cuenta y deuda</button>` : ''}`,
+    { key: 'j:' + id, t: 'al perfil', f: () => A.perfil(id) });
 };
-A.volver = () => { const v = S.volver; S.volver = null; if (v) v.f(); else closeModal(); };
 
 /** Nombre y logo de la pichanga (admins). */
 A.editarPichanga = () => {

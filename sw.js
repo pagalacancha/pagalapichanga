@@ -2,7 +2,7 @@
  * Guarda la app para que abra rápido y funcione como app instalada.
  * Los datos siempre se piden en línea a Apps Script (no se guardan aquí).
  * Si cambias index.html, sube el número de versión para forzar la actualización. */
-const VERSION = 'plp-v9';   // v3.0 (semana y mes de calendario, corona semanal)
+const VERSION = 'plp-v10';   // v3.1 (calificar después de pagar, el crack de la semana, line up, hojas con "Volver")
 const SESION = 'plp-sesion';   // la app guarda aquí su sesión para que el aviso pueda pedir el texto
 const SHELL = ['./', './index.html', './manifest.json', './logo.png', './icon-192.png', './icon-512.png', './icon-maskable-512.png'];
 
